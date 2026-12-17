@@ -6,6 +6,8 @@ Personal portfolio of **Seung Ho Bae**, an AI Platform Engineer at KB Kookmin Ba
 - **GitHub:** https://github.com/BaeDoge
 - **Primary focus:** AI services, backend engineering, cloud infrastructure, and product-minded development
 
+![Portfolio home page](https://raw.githubusercontent.com/BaeDoge/backup/main/261217_images_and_trouble/portpolio/main.png)
+
 ## What you can explore
 
 - **About:** Professional experience, education, technical skills, awards, and publications
@@ -56,6 +58,14 @@ Projects outside the professional-project list are presented as independent engi
 - **Internationalisation and content:** next-intl, Markdown, MDX
 - **Portfolio assistant:** Hugging Face Transformers.js embeddings, Supabase vector search, Groq streaming responses
 - **Deployment and integrations:** Vercel, Supabase, GitHub Actions
+
+## Architecture
+
+![Portfolio and assistant architecture](docs/diagrams/portfolio-architecture.svg)
+
+The portfolio is a localized Next.js application. Work and blog articles are maintained as MDX content, while shared components render code, tables, callouts, and figures. The optional portfolio assistant embeds a question, retrieves matching knowledge chunks from Supabase, and streams a response from Groq. Local profile documents under `kb/` provide a fallback when retrieval is unavailable.
+
+![Technical blog article](https://raw.githubusercontent.com/BaeDoge/backup/main/261217_images_and_trouble/portpolio/blog_post.png)
 
 ## Portfolio assistant
 
