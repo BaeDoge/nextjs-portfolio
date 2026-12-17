@@ -38,13 +38,13 @@ Receive the build arguments in the Dockerfile and reset them as environment vari
 </Step>
 </Steps>
 
-&lt;bash&gt;
+```bash
 # 1. Load .env file (convert to shell environment variables)
 source .env
 
 # 2. Pass build arguments
 docker build --build-arg VERSION=$VERSION --build-arg DATE=$DATE .
-&lt;/bash&gt;
+```
 
 ```dockerfile
 # Example Dockerfile
@@ -56,10 +56,10 @@ ENV version=$VERSION
 ENV date=$DATE
 ```
 
-&lt;bash&gt;
+```bash
 # Verify after execution
-docker run --rm &lt;image_name&gt; env | grep -E "version|date"
-&lt;/bash&gt;
+docker run --rm your-image:tag env | grep -E "version|date"
+```
 
 ## Alternative Solutions
 
@@ -78,14 +78,14 @@ This involves hardcoding values directly into the Dockerfile, such as `ENV VERSI
 `ARG` in a Dockerfile is only valid at build time. To reference the value inside the container at runtime, you must copy the `ARG` value using the `ENV` command. In the example above, we created **runtime environment variables** named `version` and `date` in lowercase.
 </Callout>
 
-&lt;bash&gt;
+```bash
 # Example script to reduce repetition when there are multiple variables
 while IFS='=' read -r key value; do
   export "$key=$value"
-done &lt; .env
+done < .env
 
 docker build $(grep -E 'VERSION|DATE' .env | sed 's/=.*/ --build-arg &/' | tr '\n' ' ') .
-&lt;/bash&gt;
+```
 
 ## Sources
 
