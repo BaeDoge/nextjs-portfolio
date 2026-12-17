@@ -76,7 +76,7 @@ export function CalloutBox({
   return (
     <div style={{
       margin: "16px 0", padding: "12px 16px",
-      background: styles.bg, borderRadius: "0 10px 10px 0",
+      background: styles.bg, color: "#253142", borderRadius: "0 10px 10px 0",
       borderLeft: `4px solid ${styles.border}`,
       fontSize: 13, lineHeight: 1.7,
     }}>
@@ -146,7 +146,8 @@ export function Callout({
         borderRadius: 14,
         border: "1px solid " + meta.accent + "35",
         borderLeft: "5px solid " + meta.accent,
-        background: "linear-gradient(120deg, " + meta.background + " 0%, var(--page-background, #fff) 100%)",
+        background: meta.background,
+        color: "#253142",
         boxShadow: "0 8px 22px rgba(30, 50, 40, 0.06)",
         lineHeight: 1.75,
       }}
