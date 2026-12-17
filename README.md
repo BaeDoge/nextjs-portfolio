@@ -8,6 +8,21 @@ Personal portfolio of **Seung Ho Bae**, an AI Platform Engineer at KB Kookmin Ba
 
 ![Portfolio home page](docs/images/portfolio-home.png)
 
+<details>
+<summary>More portfolio screenshots</summary>
+
+### Full portfolio overview
+A longer capture showing the portfolio layout and its main sections.
+
+![Full portfolio overview](docs/images/portfolio-full.png)
+
+### Technical blog article
+An example of a technical article page within the portfolio.
+
+![Technical blog article](docs/images/portfolio-blog-post.png)
+
+</details>
+
 ## What you can explore
 
 - **About:** Professional experience, education, technical skills, awards, and publications
@@ -64,8 +79,6 @@ Projects outside the professional-project list are presented as independent engi
 ![Portfolio and assistant architecture](docs/diagrams/portfolio-architecture.svg)
 
 The portfolio is a localized Next.js application. Work and blog articles are maintained as MDX content, while shared components render code, tables, callouts, and figures. The optional portfolio assistant embeds a question, retrieves matching knowledge chunks from Supabase, and streams a response from Groq. Local profile documents under `kb/` provide a fallback when retrieval is unavailable.
-
-![Technical blog article](docs/images/portfolio-article.png)
 
 ## Portfolio assistant
 
