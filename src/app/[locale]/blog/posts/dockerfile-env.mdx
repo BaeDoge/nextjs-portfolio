@@ -38,13 +38,13 @@ Dockerfile에서 빌드 인자를 받은 후 환경 변수로 재설정합니다
 </Step>
 </Steps>
 
-&lt;bash&gt;
+```bash
 # 1. .env 파일 로드 (셸 환경 변수로 변환)
 source .env
 
 # 2. 빌드 인자 전달
 docker build --build-arg VERSION=$VERSION --build-arg DATE=$DATE .
-&lt;/bash&gt;
+```
 
 ```dockerfile
 # Dockerfile 예시
@@ -56,10 +56,10 @@ ENV version=$VERSION
 ENV date=$DATE
 ```
 
-&lt;bash&gt;
+```bash
 # 실행 후 확인
-docker run --rm <이미지명> env | grep -E "version|date"
-&lt;/bash&gt;
+docker run --rm your-image:tag env | grep -E "version|date"
+```
 
 ## 다른 해결 방법
 
@@ -78,14 +78,14 @@ Compose 파일에서 `env_file` 지시어를 사용하면 `.env` 파일을 자�
 Dockerfile의 `ARG`는 빌드 시점에만 유효합니다. 런타임 시 컨테이너 내부에서 해당 값을 참조하려면 반드시 `ENV` 명령을 통해 `ARG` 값을 복사해야 합니다. 위 예시에서는 `version`과 `date`라는 소문자 변수명으로 **런타임 환경 변수**를 생성했습니다.
 </Callout>
 
-&lt;bash&gt;
+```bash
 # 다수의 변수가 있는 경우 반복을 줄이기 위한 스크립트 예시
 while IFS='=' read -r key value; do
   export "$key=$value"
-done &lt; .env
+done < .env
 
 docker build $(grep -E 'VERSION|DATE' .env | sed 's/=.*/ --build-arg &/' | tr '\n' ' ') .
-&lt;/bash&gt;
+```
 
 ## 출처
 
