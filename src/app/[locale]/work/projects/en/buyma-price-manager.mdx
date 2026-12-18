@@ -1,7 +1,7 @@
 ---
 title: "BUYMA Price Manager — Competitor Price Comparison and Controlled Updates"
 publishedAt: "2026-11-16"
-summary: "A Python automation tool that compares competitor prices from Google Sheets and applies configurable limits and exceptions before requesting listing price updates."
+summary: "A Python tool for the single BESTSHIP seller account that compares competitor prices from Google Sheets, validates product data and applies update limits before submitting price-change requests."
 images:
   - "/projects/(side)_buyma/main.png"
 tag: "Python / Automation"
@@ -14,7 +14,7 @@ link: "https://github.com/BaeDoge/python-buyma-management"
 
 Managing BUYMA listings involved repeatedly checking competitor prices and manually deciding whether a product price should be adjusted. As the number of listings grew, this took time and made it harder to apply consistent rules. It was also important to avoid reducing a price by more than an acceptable amount in a single run.
 
-I built this tool to connect competitor price comparison and controlled price updates, using Google Sheets as the source for product URLs and execution records.
+The current version is designed for one seller account, BESTSHIP, whose BUYMA OAuth connection is already configured. It does not provide a multi-store or multi-customer selector. Each run reads the current product URL list from Google Sheets and evaluates the corresponding seller listings.
 
 ## End-to-end Workflow
 
@@ -22,10 +22,12 @@ I built this tool to connect competitor price comparison and controlled price up
 Product URLs from Google Sheets
         │
         ▼
-Retrieve BUYMA competitor prices
+Read competitor prices from public BUYMA product pages
         │
         ▼
-Retrieve current BestShip listing price
+Deduplicate BESTSHIP listings by product ID and check current price
+        │
+        ├── Hold when URLs show conflicting current prices
         │
         ▼
 Evaluate pricing rules
@@ -76,6 +78,16 @@ reduction = current_price - target_price
 
 delta is the amount to undercut the lowest competitor price. max_change is the maximum reduction allowed in one run. Both values are managed in config.yaml.
 
+## BESTSHIP-only execution and safeguards
+
+- Reads the current Google Sheets URL list on every run and skips blank or duplicate URLs.
+- Groups multiple URLs for the same product by product ID so the listing is evaluated only once.
+- Holds an update when different URLs report conflicting current prices for the same product.
+- Separates preview from actual application; a real update requires explicit user confirmation.
+- BUYMA Product API updates require a complete product payload. If the stored product object is incomplete or cannot be validated, the tool does not guess missing values or submit the request.
+
+An HTTP 201 response and request_uid mean that the API accepted the request. They do not confirm that the final listing price has been updated on BUYMA. The resulting listing state must be checked separately against the account and product status.
+
 ## Application Features
 
 <AccordionGroup
@@ -109,9 +121,7 @@ delta is the amount to undercut the lowest competitor price. max_change is the m
 
 ## Reliability and Verification
 
-The automated test suite uses mocked HTTP responses and Google Sheets objects to verify price calculations, update eligibility, and error handling.
-
-Time-sale listings can be excluded according to configuration. The scheduler also avoids forcing an execution when additional authentication or an external service issue interrupts the process, and records the outcome for review.
+Automated tests cover price calculations, API payload validation, URL normalisation, and error handling using mocked external services. GitHub Actions passed the Python compile checks and unit tests; these tests do not submit live BUYMA price changes. A Windows executable build still requires validation on a native Windows environment.
 
 
 ## Takeaways
