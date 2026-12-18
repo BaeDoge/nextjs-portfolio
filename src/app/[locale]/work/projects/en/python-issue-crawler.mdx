@@ -1,0 +1,70 @@
+---
+title: "Python Issue Crawler — Evidence-based Technical Publishing"
+publishedAt: "2026-12-18"
+summary: "A Python content pipeline for researching troubleshooting, algorithms, open source, and papers, with role-based LLM review, code execution checks, bilingual translation, and controlled Git publishing."
+images:
+  - "/projects/python-issue-crawler/pipeline.svg"
+tag: "Python / LLM / Developer Tooling"
+link: "https://github.com/BaeDoge/python-issue-crawler"
+---
+
+<Feedback icon variant="success" title="At a glance" description="A technical publishing pipeline that validates source evidence, code, and document structure before an article can be published" />
+
+## Background
+
+Publishing technical articles repeatedly involves topic discovery, source research, drafting, fact checks, code validation, translation, and deployment. Generative AI can accelerate writing, but publishing an article with unclear sources or non-working examples creates more maintenance work than it saves.
+
+Python Issue Crawler automates research and editorial workflows for algorithms, troubleshooting, open-source analysis, and paper reviews. Its design goal is to prevent drafts from being published when they fail the relevant checks.
+
+## Content generation and publishing workflow
+
+![Python Issue Crawler workflow](/projects/python-issue-crawler/pipeline.svg)
+
+## What I built
+
+### 1. Topic discovery and duplicate prevention
+
+Topic-specific source adapters collect candidates from technical Q&A sites such as Stack Exchange, GitHub, LeetCode, OpenAlex, arXiv, and configured web sources. New candidates are compared with published articles and previous drafts to identify potential duplicates. A review flow can require explicit approval before a candidate enters the writing pipeline.
+
+### 2. Role-based LLM writing and review
+
+The workflow separates responsibilities across roles such as Scout, Writer, Verifier, Translator, and Repairer. A shared evidence bundle containing source metadata and content hashes lets the writer and reviewer work from the same collected material.
+
+When a review identifies a problem, the draft is revised and checked again. Retry decisions consider whether the content hash and validation issues have changed, preventing endless retries of an unchanged result. Per-draft diagnostic JSON and batch reports preserve the reasoning and outcome of each attempt.
+
+### 3. Topic-specific code and document checks
+
+The pipeline does not apply one generic rule set to every article type.
+
+- Algorithms: structured test cases are executed in isolated Python child processes with timeouts and restricted imports.
+- Troubleshooting: the reported problem, reproduction, cause, and correction are checked together; code, command, and configuration blocks are matched to the technology being investigated.
+- Open-source and paper reviews: source metadata, explanation consistency, MDX structure, and references are checked.
+- Images: an image is omitted when the configured vision model cannot give a conclusive review.
+
+### 4. Korean and English content synchronisation
+
+English translations are generated from reviewed Korean drafts. Validation checks preserve technical identifiers, code, versions, exception names, and command-line options. The translation workflow also checks the original MDX component structure and emphasis rather than introducing unnecessary visual changes.
+
+### 5. Publishing, status, and recovery
+
+Multiple Git repositories can be configured as publishing targets, each with its own Korean and English article directories and image paths. The pipeline can also remain local-only so drafts are reviewed before any push.
+
+The interactive management workflow includes publication status, remote-branch refresh, pending translation, ready-to-publish drafts, cleanup and recovery, and retries for previously failed items. The goal is to retain failure reasons and review history so work can resume safely.
+
+## Technology
+
+<TechStack items={["Python", "uv", "CrewAI", "OpenAI-compatible API", "OmniRoute", "Git", "MDX", "pytest"]} />
+
+## Run locally
+
+~~~bash
+uv sync
+cp .env.example .env
+uv run engine.py
+~~~
+
+On Windows Command Prompt, use copy .env.example .env. Configure the LLM endpoint and API key, then select the topic and publishing target from the menu. For initial operation, keep AUTO_PUSH=false and review local drafts before publishing.
+
+## Takeaways
+
+The important part of content automation is not the speed of generation; it is preventing incorrect material from advancing to publication. Topic-specific checks, executable code tests, MDX structure preservation, per-draft diagnostics, and retry history make generation and verification independent stages of the workflow.
