@@ -50,14 +50,14 @@ Projects outside the professional-project list are presented as independent engi
 
 | Project | Description |
 | --- | --- |
-| [Stay-at](https://github.com/BaeDoge/nextjs-hotel-platform) | Hotel curation platform combining cross-platform ratings and Korean-language review insights |
-| [Python Issue Crawler](https://github.com/BaeDoge/python-issue-crawler) | Research, validation, bilingual MDX generation, and publishing pipeline for technical articles |
-| [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Historical-source collection, date verification, and editorial card-news generation |
-| [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | Public technology-news collection and LLM-assisted PDF/XLSX reporting |
+| [Stay-at](https://github.com/BaeDoge/nextjs-hotel-platform) | Expedia tracked-link validation, multi-platform review quality gates, local-LLM analysis, and Supabase-backed publishing |
+| [Python Issue Crawler](https://github.com/BaeDoge/python-issue-crawler) | Evidence bundles, role-based LLM review, isolated code checks, bilingual MDX, and controlled multi-repository publishing |
+| [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Event-date evidence, image licence and EXIF checks, LLM editorial review, and source-attributed card rendering |
+| [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | RSS and GitHub collection, optional LLM analysis with fallback, PDF/XLSX/JSON reporting, and email delivery |
 | [Threads Carousel Studio](https://github.com/BaeDoge/python-image-generator) | Local GPU illustration generation and verification pipeline for six-card Threads carousels |
 | [Java 8 Offline Setup Kit](https://github.com/BaeDoge/java8-develop-env) | CMD-based Java 8 and Gradle toolchain preparation for restricted Windows environments |
 | [BAND NIGHT](https://github.com/BaeDoge/nextjs-band-concert-webpage) | Mobile-first concert invitation and audience participation platform |
-| [BUYMA Price Manager](https://github.com/BaeDoge/python-buyma-management) | Competitor price comparison and controlled price-update workflow |
+| [BUYMA Price Manager](https://github.com/BaeDoge/python-buyma-management) | BestShip listing price comparison, preview-first execution, full-payload validation, and request-history tracking |
 | [Baejoon](https://github.com/BaeDoge/nextjs-tech-blog) | Technical learning blog for algorithms, troubleshooting, papers, and open-source analysis |
 | [Team Calendar](https://github.com/BaeDoge/python-share-calender) | Shared team calendar, to-do, and work-document platform |
 | [Knowledge Vault](https://github.com/BaeDoge/python-knowledge-store) | Searchable knowledge base using FastAPI and SQLite FTS5 |
