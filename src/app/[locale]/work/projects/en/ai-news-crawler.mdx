@@ -1,0 +1,58 @@
+---
+title: "AI News Crawler — Technology News Analysis and Reporting"
+publishedAt: "2026-12-18"
+summary: "A Streamlit tool that collects public RSS and GitHub data, applies optional LLM analysis, and generates technology-trend reports in PDF, XLSX, and JSON formats."
+images:
+  - "/projects/ai-news-crawler/pipeline.svg"
+tag: "Python / Streamlit / Data Reporting"
+link: "https://github.com/BaeDoge/python-ai-news-crawler"
+---
+
+<Feedback icon variant="success" title="At a glance" description="A technology-news reporting pipeline that collects public sources, removes incomplete and duplicate records, and delivers analysis as documents and spreadsheets" />
+
+## Background
+
+Keeping up with technology trends often means checking multiple RSS feeds and developer platforms, then summarising interesting items for others. When collection and report preparation are separate tasks, sources can be lost and the same news can appear more than once.
+
+AI News Crawler collects public technology news and developer resources, optionally analyses them with an LLM, and organises the results into PDF and XLSX reports.
+
+## End-to-end pipeline
+
+![AI News Crawler workflow](/projects/ai-news-crawler/pipeline.svg)
+
+## What I built
+
+### 1. Public-source collection
+
+The application collects public technology news and developer resources through RSS feeds and the GitHub API. Sample data is also available so the Streamlit interface and report format can be reviewed when external sources are unavailable or live collection is not required.
+
+### 2. Normalisation and data quality
+
+After collection, URLs are normalised, required fields are validated, and duplicate records are removed. Incomplete records are kept out of the analysis stage so downstream reports use a consistent data structure.
+
+### 3. LLM analysis with rule-based fallback
+
+When an LLM endpoint is configured, the pipeline generates summaries, categories, keywords, and practical application points, then ranks items by importance. When the LLM request fails or is disabled, rule-based fallback insights can keep report generation available as long as usable source data remains.
+
+### 4. Multi-format reporting and delivery
+
+Each run creates a timestamped output directory containing a PDF technology-trend report, an XLSX workbook with collected and analysed items, and a JSON run log with source status, warnings, and execution metrics. When SMTP is configured, reports can be sent by email; otherwise, an EML file can be prepared for manual delivery.
+
+## Technology
+
+<TechStack items={["Python", "Streamlit", "Playwright", "BeautifulSoup", "Pandas", "ReportLab", "openpyxl", "OpenRouter API", "SMTP"]} />
+
+## Run the demo
+
+Use the demo script:
+
+~~~bash
+chmod +x scripts/run_demo.sh
+./scripts/run_demo.sh
+~~~
+
+The script prepares a virtual environment, installs dependencies, and starts the Streamlit app. Select Sample Data in the interface to review the UI and report format without collecting live materials. Configure an OpenRouter API key to enable LLM analysis.
+
+## Takeaways
+
+The focus was not only collecting news, but preparing source data in a form that could be used reliably in reports. URL normalisation, required-field validation, deduplication, fallback analysis when an LLM fails, and per-run logs create a reporting workflow that is less dependent on the state of external APIs and models.
