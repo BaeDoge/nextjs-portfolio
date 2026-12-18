@@ -25,9 +25,10 @@ Product URLs from Google Sheets
 Read competitor prices from public BUYMA product pages
         │
         ▼
-Deduplicate BESTSHIP listings by product ID and check current price
+Identify BESTSHIP listings by seller ID / name
         │
-        ├── Hold when URLs show conflicting current prices
+        ▼
+Compare listing price with public competitor prices
         │
         ▼
 Evaluate pricing rules
@@ -78,15 +79,16 @@ reduction = current_price - target_price
 
 delta is the amount to undercut the lowest competitor price. max_change is the maximum reduction allowed in one run. Both values are managed in config.yaml.
 
-## BESTSHIP-only execution and safeguards
+## BESTSHIP seller matching and update safeguards
 
-- Reads the current Google Sheets URL list on every run and skips blank or duplicate URLs.
-- Groups multiple URLs for the same product by product ID so the listing is evaluated only once.
-- Holds an update when different URLs report conflicting current prices for the same product.
-- Separates preview from actual application; a real update requires explicit user confirmation.
-- BUYMA Product API updates require a complete product payload. If the stored product object is incomplete or cannot be validated, the tool does not guess missing values or submit the request.
+- The example configuration uses the BESTSHIP seller name and seller ID to distinguish owned listings from competitors. Seller ID is checked first, with the seller name used as a fallback when the ID is unavailable.
+- The current Google Sheets URL list is read on every run; blank and duplicate URLs are skipped.
+- A single-product test searches public product cards for the requested product ID and then verifies seller ownership. A missing ID or a listing owned by another seller is not changed.
+- All-product comparison can run in DRY RUN mode. Actual updates use a separate menu option and require confirmation. For a single-product update, the program stops if the newly calculated price differs from the previewed price.
+- Before an update, the latest seller-side product data is retrieved again. Required API fields, product ID, listing status, options, images, shipping details, and price are validated. Unknown values are not invented to fill an incomplete payload.
+- When the public display price differs from the seller-side product price, the program checks for a discount or time-sale condition. Time-sale listings are excluded by default.
 
-An HTTP 201 response and request_uid mean that the API accepted the request. They do not confirm that the final listing price has been updated on BUYMA. The resulting listing state must be checked separately against the account and product status.
+An HTTP 201 response with a request_uid means that the BUYMA Product API accepted the request. Processing is asynchronous, so this is not confirmation that the final listing price has appeared on the product page. The execution history records the request identifier and acceptance time; the final listing state must be checked separately.
 
 ## Application Features
 
