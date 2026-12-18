@@ -1,0 +1,58 @@
+---
+title: "AI News Crawler — 기술 뉴스 분석 및 리포트 자동화"
+publishedAt: "2026-12-18"
+summary: "RSS와 GitHub 공개 자료를 수집·정규화하고, 선택적 LLM 분석을 거쳐 PDF·XLSX·JSON 기술 동향 리포트를 생성하는 Streamlit 기반 도구입니다."
+images:
+  - "/projects/ai-news-crawler/pipeline.svg"
+tag: "Python / Streamlit / Data Reporting"
+link: "https://github.com/BaeDoge/python-ai-news-crawler"
+---
+
+<Feedback icon variant="success" title="프로젝트 요약" description="여러 공개 기술 정보원을 수집해 중복과 누락을 정리하고, 분석 결과를 문서와 스프레드시트로 전달하는 기술 뉴스 리포팅 파이프라인" />
+
+## 프로젝트 배경
+
+기술 동향을 파악하려면 여러 RSS 피드와 개발자 플랫폼을 반복해서 확인하고, 관심 있는 내용을 요약해 공유해야 합니다. 자료 수집과 보고서 작성이 분리되어 있으면 출처가 누락되거나 같은 뉴스가 중복되는 문제가 발생할 수 있습니다.
+
+AI News Crawler는 공개 기술 뉴스와 개발자 리소스를 수집하고, 선택적으로 LLM을 활용해 요약·분류한 뒤 PDF와 XLSX 리포트로 정리하는 프로젝트입니다.
+
+## 전체 처리 파이프라인
+
+![AI News Crawler workflow](/projects/ai-news-crawler/pipeline.svg)
+
+## 주요 구현 영역
+
+### 1. 공개 자료 수집
+
+RSS 피드와 GitHub API를 통해 공개 기술 뉴스 및 개발자 자료를 수집합니다. 외부 네트워크나 특정 소스가 불안정한 상황에서도 샘플 데이터를 사용해 Streamlit 화면과 리포트 출력을 확인할 수 있습니다.
+
+### 2. 정규화와 데이터 품질 처리
+
+수집 이후 URL을 정규화하고 필수 필드를 검증하며 중복 항목을 제거합니다. 분석에 필요한 정보가 부족한 레코드는 다음 단계로 전달하지 않도록 전처리 과정을 분리했습니다.
+
+### 3. LLM 분석 및 규칙 기반 대체 처리
+
+LLM을 사용할 수 있는 환경에서는 항목별 요약, 카테고리, 키워드, 실무 적용 포인트를 생성하고 중요도에 따라 자료를 정렬합니다. LLM 요청이 실패하거나 비활성화된 경우에도 유효한 원천 데이터가 남아 있다면 규칙 기반 인사이트로 보고서 생성을 이어갈 수 있도록 구성했습니다.
+
+### 4. 여러 형식의 리포트와 전달
+
+실행별 결과 디렉터리에 PDF 기술 동향 리포트, 수집·분석 항목이 포함된 XLSX, 소스 상태와 경고 및 실행 지표를 담은 JSON 로그를 저장합니다. 메일 설정이 있으면 SMTP로 전송하고, 직접 전송하지 않을 때는 수동 발송을 위한 EML 파일을 만들 수 있습니다.
+
+## 기술 구성
+
+<TechStack items={["Python", "Streamlit", "Playwright", "BeautifulSoup", "Pandas", "ReportLab", "openpyxl", "OpenRouter API", "SMTP"]} />
+
+## 실행 방법
+
+저장소의 데모 실행 스크립트를 사용합니다.
+
+~~~bash
+chmod +x scripts/run_demo.sh
+./scripts/run_demo.sh
+~~~
+
+스크립트가 가상환경과 의존성을 준비하고 Streamlit 앱을 실행합니다. 화면의 Sample Data를 선택하면 외부 자료를 실시간 수집하지 않고도 UI와 보고서 형식을 확인할 수 있습니다. LLM 분석을 사용하려면 OpenRouter API 키를 설정합니다.
+
+## 프로젝트에서 얻은 경험
+
+이 프로젝트에서는 단순히 뉴스를 긁어오는 기능보다 수집된 데이터를 보고서에 사용할 수 있는 형태로 정리하는 과정에 집중했습니다. URL 정규화와 필수 필드 검증, 중복 제거, LLM 실패 시 대체 분석, 실행별 로그 저장을 분리해 외부 API와 모델 상태에 영향을 덜 받는 리포팅 흐름을 구성했습니다.
