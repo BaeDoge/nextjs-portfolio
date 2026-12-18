@@ -1,7 +1,7 @@
 ---
 title: "AI Learning Management Platform"
 publishedAt: "2026-04-01"
-summary: "Built an internal AI platform that integrates chatbot and callbot data, with a shared ontology model, query analytics, and Ragas-based response evaluation."
+summary: "An internal AI platform that unifies chatbot and callbot training-data operations through a FastAPI management application, a separate embedding inference service, and batch processing."
 images:
   - "/projects/kb-lms/main.jpg"
 tag: "Enterprise AI / Data Platform"
@@ -11,140 +11,130 @@ tag: "Enterprise AI / Data Platform"
   icon
   variant="success"
   title="Project summary"
-  description="An internal AI management platform that consolidates training data and operations across multiple customer-contact channels and provides query analytics"
+  description="An internal management platform that brings training data and operational workflows across customer-contact channels together, with query analytics and operational validation"
 />
 
 ## Background
 
-Multiple customer-contact channels—including the customer chatbot, employee chatbot, and callbot—were managed through separate engines and operating procedures. Training data and answer-management records were also scattered across channel-specific files and spreadsheets.
+The customer chatbot, employee chatbot, and callbot used different engines, data structures, and operating procedures. Training data and answer-change records were split across channel-specific files and spreadsheets. This led to repeated manual updates when products or answers changed, while channel-level operating status and query quality were difficult to review together.
 
-This made it difficult to maintain consistent answers to the same question across channels. When a new product launched or an answer changed, each channel owner had to repeat the same update manually.
-
-I worked on an integrated platform to centralise training data and operational information and analyse conversations across channels.
+I helped build an integrated platform that manages training data and conversation logs under shared standards and lets operators review change history and query-analysis results in one place.
 
 <Compare>
   <ComparePanel title="Previous operating model" tone="neutral">
     - Training data and management files separated by channel
-    - Repeated manual updates for new products and answer changes
-    - Limited visibility into differences in answers to the same query
-    - No unified view of change history and operating status
+    - Repeated manual work for new products and answer changes
+    - Data consistency and change history checked in separate places
+    - Conversation logs reviewed manually for analysis
   </ComparePanel>
   <ComparePanel title="Integrated platform" tone="good">
-    - Training data and operational information organised around shared standards
-    - Unified data lookup and management across channels
-    - Embedding-based query analysis and visualisation
-    - Change history and operational information in one place
+    - Channel data normalised around shared structures
+    - Centralised training-data and change-history management
+    - Embedding-based similar-query and consistency analysis
+    - Operational status and batch results available in one interface
   </ComparePanel>
 </Compare>
 
 ## My role and contribution
 
-This was an in-house project built with one junior developer in a two-person development team. I was responsible for most of the development work, spanning infrastructure and cloud environments, web services, data processing, AI models, and analytics features.
+This was a two-person development project with one junior developer. I was responsible for most of the core implementation, including the service structure and cloud environment, web and API services, data processing, embedding inference, and batch workflows.
 
 <MetricRow
   items={[
     { value: "2", label: "Developers on the project" },
-    { value: "Half", label: "Operational staff after launch" },
-    { value: "5", label: "Business users" },
-    { value: "1M+", label: "Customer queries on peak days" }
+    { value: "Half", label: "Operational staff after launch" }
   ]}
 />
 
 ## What I built
 
-### 1. Unified data model and processing
+### 1. Shared data model and processing flow
 
-I designed the data model and processing flow to handle training data and conversation logs that had previously been stored in different formats across channels.
+I organised channel-specific training data and conversation logs so they could be queried and processed under common standards.
 
-- ETL and normalisation of channel-specific source data
-- Unified ontology and data-model design
-- MySQL storage for training data and conversation logs
-- Redis for caching and temporary task data
+- Channel mapping for customer chatbots, employee chatbots, and callbots
+- ETL to normalise and load source data
+- MySQL for operational data, with SQLite support for local development
+- Redis for caching and asynchronous job status
+- Consistency checks and change-history management for training and operational data
 
-### 2. Embedding-based query analysis
+### 2. FastAPI operations application
 
-Rather than requiring operators to inspect large volumes of conversations manually, I developed sentence-embedding analysis to help identify similar and recurring queries.
+As operational requirements grew, I structured the web and API layer around FastAPI and a template-based application. Operators could manage data and launch analytics through the web interface without running separate analysis tools manually.
 
-The initial implementation was a single-page Flask dashboard. As operational requirements grew, I fine-tuned an embedding model using PEFT for sentence similarity and set up a separate inference server.
+- Current training-data lookup and historical change review
+- Training-data approval and consistency validation
+- Document and file management, plus satisfaction data
+- Query and log analysis, including unanswered and inappropriate queries
+- Training-data tuning and embedding visualisation
+- System status, API, and database administration screens
 
-### 3. Operations UI and APIs
+The operations interface uses HTMX and JavaScript, with Tabulator-based tables and Plotly charts to support data review and analysis.
 
-To make the application easier to extend as requirements grew, I redesigned the original single-page interface as a **FastAPI + HTMX + JavaScript multi-page application (MPA)**.
+### 3. Separate embedding inference service
 
-- REST APIs and backend business logic
-- HTMX-based multi-page operations UI
-- Tabulator for tabular data review and management
-- Plotly for statistics and analytics visualisation
+I separated embedding inference from the main web request flow to support similar-query retrieval and training-data consistency analysis.
+
+- Sentence Transformers for query embedding generation
+- Normalised vector storage and nearest-neighbour search with FAISS
+- Training-data consistency checks using similar sentences and intent labels
+- UMAP-based embedding dimensionality reduction and visualisation
+- Background job status tracking with Redis integration
+
+This helps operators inspect semantically similar queries and potential mismatches with existing training intents, instead of checking recurring questions one at a time.
+
+### 4. Batch processing and operations automation
+
+I separated scheduled data loading and analysis tasks into a batch service. The service manages execution locks and job status to prevent overlapping runs and to make task-level outcomes and errors visible.
+
+- Channel data loading and consistency checks
+- Training-data and query-log embedding cache generation
+- Refreshing dashboard statistics and document data
+- Batch status, execution locks, and health checks
+
+## Response validation during the generative chatbot transition
+
+During the transition to generative chatbots, operators needed to review legacy ML chatbot responses alongside generative responses and compare their quality. I connected this validation workflow to the operations platform so the team could inspect both response types for relevant queries and identify answers that needed improvement.
 
 ## System overview
 
-```text
+~~~text
 Operations team
-    ↓
-Web interface (HTMX / JavaScript)
-    ↓
-FastAPI REST API
+    │
+    ▼
+Operations UI (HTMX / JavaScript)
+    │
+    ▼
+FastAPI web/API service
     ├── Training data and conversation logs
     │     ├── MySQL
     │     └── Redis
-    │
-    ├── ETL and data normalisation
-    │
-    └── Embedding inference
-          └── Similar-query analysis
-    ↓
-Operations dashboard and analytics
-```
-
-
-
-## Key features
-
-<AccordionGroup
-  items={[
-    {
-      title: "Integrated operations dashboard",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">Provides a unified view of conversations and training-data operations across customer chatbots, employee chatbots, and callbots.</Text>
-    },
-    {
-      title: "Automatic clustering of similar queries",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">Uses sentence embeddings to group semantically similar questions and helps operators identify recurring inquiries and response inconsistencies across channels.</Text>
-    },
-    {
-      title: "Change-history management",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">Records changes to answers and training data so operators can trace updates and review differences over time.</Text>
-    },
-    {
-      title: "Statistics and data visualisation",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">Analyses operational data such as query volume by time, frequent inquiry types, and unanswered queries to help identify areas for improvement.</Text>
-    },
-    {
-      title: "Generative chatbot response evaluation",
-      content: <Text variant="body-default-s" onBackground="neutral-weak">Adds Ragas-based evaluation so legacy ML chatbot responses and generative chatbot responses can be reviewed and compared in the same platform.</Text>
-    }
-  ]}
-/>
-
-## Generative chatbot response evaluation
-
-After the transition to generative AI, operators also needed to review response quality alongside the existing ML chatbot. I added a Ragas-based evaluation feature so responses from the legacy ML chatbot and the generative chatbot could be reviewed and compared in the same platform. This gave the operations team another way to examine differences after the transition and identify areas that needed improvement.
+    ├── ETL and operational batch jobs
+    └── Embedding analysis requests
+              │
+              ▼
+       Separate FastAPI inference service
+              ├── Sentence Transformers
+              ├── FAISS similar-query search
+              └── UMAP embedding visualisation
+~~~
 
 ## Results
 
 | Area | Improvement |
 | --- | --- |
 | Operations | The number of operational staff was reduced to half of the previous level |
-| Business adoption | Five business users use the shared platform |
-| Data management | Channel-specific data managed under shared standards |
-| Product and answer updates | Less repeated work and traceable change history |
-| Operational analysis and evaluation | Similar queries, recurring inquiries, and ML/generative chatbot responses reviewed together |
+| Data management | Training data and conversation logs across channels managed under shared standards |
+| Change history | Training-data changes and approval workflows reviewed in one place |
+| Query analytics | Similar queries, training-intent consistency, and inappropriate queries analysed |
+| Operational automation | Data loading and embedding-cache tasks handled by a separate batch service |
 
 ## Technology
 
-<TechStack items={["Python", "FastAPI", "HTMX", "JavaScript", "MySQL", "Redis", "AWS EKS", "Kubernetes", "Docker", "ETL", "Embeddings", "PEFT", "Ragas", "Tabulator", "Plotly"]} />
+<TechStack items={["Python", "FastAPI", "HTMX", "JavaScript", "Jinja2", "MySQL", "SQLite", "Redis", "AWS EKS", "Kubernetes", "Docker", "Pandas", "Polars", "Sentence Transformers", "FAISS", "UMAP", "Tabulator", "Plotly"]} />
 
 ## What I learned
 
-The main challenge was not simply bringing information into one screen. It was standardising data produced by different channels and solutions, then connecting it to analytics that operators could use in their daily work.
+The main challenge was not simply moving information into one screen. It was standardising data produced by different channels and connecting it to functions that operators could use in their daily work.
 
-Working with customer data volumes that could exceed one million records on high-volume days, I standardised channel-specific schemas and connected data processing, embedding inference, the operations interface, and cloud infrastructure into one service.
+Separating the web/API application, embedding inference service, and batch workflows also gave me practical experience in designing an operational service around large volumes of conversation data.
