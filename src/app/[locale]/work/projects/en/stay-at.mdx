@@ -1,0 +1,102 @@
+---
+title: "Stay-at — Review-driven Hotel Research Platform"
+publishedAt: "2026-12-18"
+summary: "A hotel research service that connects Expedia Creator link validation, cross-platform review collection, local LLM analysis, publication quality checks, and Supabase."
+images:
+  - "/projects/stay-at/pipeline.svg"
+tag: "Next.js / Python / LLM"
+link: "https://github.com/BaeDoge/nextjs-hotel-platform"
+---
+
+<Feedback icon variant="success" title="At a glance" description="A hotel research platform designed to publish only properties with verified affiliate links and sufficient review evidence, rather than maximising the number of collected records" />
+
+## Background
+
+A booking-site rating alone does not explain what guests liked or found inconvenient. For overseas properties, accommodation details and reviews are spread across multiple reservation and review services, while Korean-language feedback can be difficult to identify separately.
+
+Stay-at starts hotel discovery with Expedia and brings ratings and review samples from multiple platforms into one research experience. It does not publish every collected result: both affiliate-link eligibility and review-sample quality must pass before a property can be registered.
+
+Live service: [naedonstay.vercel.app](https://naedonstay.vercel.app)
+
+## Collection and publishing workflow
+
+![Stay-at collection pipeline](/projects/stay-at/pipeline.svg)
+
+## What I built
+
+### 1. Expedia Creator link validation
+
+Collection begins with an Expedia property URL or destination discovery. Before a property can be registered, the pipeline generates a tracked link through the Expedia Creator Toolbox and confirms that the resulting URL is valid.
+
+- Single-property collection and destination-based discovery
+- Tracked-link generation through Expedia Creator Toolbox
+- Property collection only after the tracked URL is confirmed
+- Hold a candidate when the link cannot be verified or browser access is restricted
+
+A regular Expedia URL is never treated as an affiliate link. Properties without a confirmed tracked URL are not registered.
+
+### 2. Cross-platform ratings and review samples
+
+Matching a property by name alone can mix ratings from a different city when hotels share the same name. The collector therefore checks both property name and city before accepting a platform match. Candidates without enough evidence are not automatically collected.
+
+Supported sources include Expedia, ALL Accor, Booking.com, Trip.com, Agoda, Tripadvisor, Klook, Ikyu, and Google Maps. For each platform, the pipeline distinguishes the total review count displayed by the provider from the number of review texts actually collected.
+
+### 3. Korean and multilingual review analysis
+
+The pipeline keeps all-language review samples separate from Korean-language samples. Selected foreign-language reviews can be translated in batches through a configured local LLM endpoint. Translation and classification responses are validated, and repeated invalid JSON responses stop the remaining batch.
+
+Review classification considers the context of the full review and topic-level comments, rather than treating a single negative phrase as the sentiment of the entire review. Overall and topic-level sentiment are stored separately as positive, negative, mixed, or neutral. Korean-only metrics and all-language metrics remain separate because they represent different sample populations.
+
+### 4. Review quality gate before registration
+
+A property must meet every condition below before it can be registered:
+
+- At least three matched platforms with 20 or more displayed reviews each
+- At least three platforms with 20 or more collected review texts each
+- A collection success rate of at least 50% across eligible platforms
+- At least 100 review-text samples in total
+
+Results below the threshold are isolated under pipeline/out/quarantine/. Quarantined records are not written to website JSON or Supabase, and an existing valid record with the same property slug is preserved. This prevents properties with insufficient evidence from appearing as verified listings.
+
+### 5. Supabase operations and admin tools
+
+Supabase is the single source of truth for hotel data on the production website. A query error or a successful query returning zero rows does not silently fall back to local JSON. The JSON fallback is used only in local development when Supabase configuration is absent.
+
+The admin page supports property search, visibility changes, refresh requests, and inspection of queued and recently processed jobs. Refresh requests are stored in a Supabase job queue and processed by a local Python worker using Playwright and the configured local LLM. The production web server does not run browser collection itself.
+
+## Technology
+
+<TechStack items={["Next.js", "React", "TypeScript", "Python", "Playwright", "Supabase", "PostgreSQL", "Local LLM", "OpenAI-compatible API", "Vercel"]} />
+
+| Area | Implementation |
+| --- | --- |
+| Website | Next.js hotel discovery and detail pages |
+| Collection | Python and Playwright for property and review collection |
+| Affiliate links | Expedia Creator Toolbox tracked-link verification |
+| Review processing | Sample counts, language separation, local LLM translation and classification |
+| Data | Supabase for production data; local JSON and images for development and data management |
+| Operations | Supabase Auth admin page and local worker |
+| Deployment | Vercel and guarded hotel-data Git publishing |
+
+## Run and validate
+
+Run the collector from the pipeline/ directory:
+
+~~~bash
+uv sync
+uv run playwright install chromium
+uv run python manage.py
+~~~
+
+Run the website from the repository root:
+
+~~~bash
+npm ci
+npm run dev
+~~~
+
+Destination discovery defaults to a review-only test mode. Writing to the database or website data requires an explicit selection during execution. The test mode does not upload to Supabase, generate website JSON, download images, or push Git changes.
+
+## Takeaways
+
+Reliable collection is not just about increasing the number of successful requests. Incorrect property matches and insufficient review samples must be stopped before they enter production data. This project combines tracked-link validation, property-and-city matching, a review quality gate, quarantine storage, and a single Supabase data source to address data quality and operational reliability together.
