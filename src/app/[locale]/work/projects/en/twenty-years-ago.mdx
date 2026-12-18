@@ -1,0 +1,73 @@
+---
+title: "20years-ago — Evidence-based Historical Card News"
+publishedAt: "2026-12-18"
+summary: "A Python project that researches historical and cultural materials from twenty years before a target date, verifies event dates and image licences, and renders editorial cards."
+images:
+  - "/projects/twenty-years-ago/pipeline.svg"
+tag: "Python / LLM / Content Automation"
+link: "https://github.com/BaeDoge/python-20years-ago-platform"
+---
+
+<Feedback icon variant="success" title="At a glance" description="A local-first content tool connecting historical research, date-evidence checks, image-licence review, LLM editorial review, and card rendering" />
+
+## Background
+
+When creating content about a historical date, it is easy to confuse the publication date of a search result with the date an event actually happened. Finding an image is also not enough to establish when it was captured or whether it can be reused.
+
+20years-ago collects materials from twenty years before a target date, distinguishes event dates from source publication dates, and produces editorial card-news images after verification. Its categories include history and events, music, TV and entertainment, sports, technology and IT, and lifestyle and trends.
+
+## Editorial pipeline
+
+![20years-ago editorial workflow](/projects/twenty-years-ago/pipeline.svg)
+
+## What I built
+
+### 1. Date-based research
+
+The default target date is calculated in Korea Standard Time (KST), twenty calendar years before the current date. The pipeline searches Internet Archive and Wikimedia Commons in parallel, so an unavailable provider does not prevent collection from the other source. Category-specific CSV research lists can also be imported.
+
+### 2. Separate event dates from publication dates
+
+A search result's publication date is never assumed to be the event date. Collected metadata and supporting evidence are used to classify date accuracy.
+
+| Status | Meaning |
+| --- | --- |
+| EXACT | Evidence supports an event date matching the target date |
+| PERIOD | The target date falls within a supported period |
+| YEAR_ONLY | Only the year can be established |
+| PENDING | More date evidence is required |
+| UNKNOWN | Available metadata does not establish a usable date |
+
+Conflicting or insufficient date records remain in the review process. The LLM classifies collected metadata; it does not independently verify every original source URL.
+
+### 3. Writer and reviewer workflow
+
+Writer and Reviewer roles are separated for source classification and card-news draft review. The draft can be revised based on review feedback, followed by another check of the date evidence and wording. Both roles can use OpenAI-compatible endpoints and can be configured with different model IDs.
+
+### 4. Image licensing and capture-date checks
+
+The automatic image allowlist is limited to Public Domain, CC0, CC BY, and CC BY-SA. Non-commercial, no-derivatives, GFDL, and unknown licences are not automatically accepted.
+
+For automatically downloaded images, the pipeline checks whether EXIF DateTimeOriginal matches the target date. File modification or image-export timestamps are not treated as capture dates. Image subject, relevance, attribution, and licence information still require review before final publication.
+
+### 5. Card rendering and source records
+
+The project renders portrait PNG cards at 1080 × 1350 pixels. Each card set includes a sources.json file containing source URLs, image credits, and licence information so the final content can be traced back to its materials.
+
+## Technology
+
+<TechStack items={["Python", "uv", "SQLite", "Internet Archive", "Wikimedia Commons API", "CSV", "OpenAI-compatible LLM", "Pillow"]} />
+
+## Run locally
+
+~~~powershell
+uv sync --extra dev
+Copy-Item .env.example .env
+uv run main.py
+~~~
+
+Writer and reviewer model endpoints can be configured separately. The interactive menu supports target-date and category selection, source collection, automatic card creation, model connectivity checks, and external source diagnostics.
+
+## Takeaways
+
+For historical content generation, the important part is not just producing fluent copy. It is distinguishing the evidence for an event date from a publication date and validating the origin and licence of images. This project makes those checks explicit in the content-generation workflow.
