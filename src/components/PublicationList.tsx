@@ -290,7 +290,7 @@ export default function PublicationList() {
                 }}>
                   {isEn ? (pub.titleEn ?? pub.title) : pub.title}
                 </div>
-                {pub.titleEn && (
+                {pub.titleEn && !isEn && (
                   <div style={{
                     fontSize: 11, color: "var(--neutral-on-background-weak)",
                     fontStyle: "italic", marginTop: 3,
@@ -367,7 +367,7 @@ export default function PublicationList() {
                           />
                         </div>
                       ))}
-                      {/* 전체 보기 버튼 */}
+                      {/* {isEn ? "View all" : "전체 보기"} 버튼 */}
                       <button
                         onClick={() => setLightbox({ images: pub.paperImages!, idx: 0 })}
                         style={{
