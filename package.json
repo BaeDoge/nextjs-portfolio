@@ -5,10 +5,10 @@
     "dev": "next dev",
     "export": "next export",
     "build": "next build",
-    "biome-write": "npx @biomejs/biome format --write .",
     "start": "next start",
-    "lint": "next lint",
-    "test:groq": "node --env-file=.env scripts/test-groq.mjs"
+    "lint": "biome lint .",
+    "test:groq": "node --env-file=.env scripts/test-groq.mjs",
+    "format": "biome format --write ."
   },
   "engines": {
     "node": "24.x"
@@ -45,7 +45,6 @@
     "@types/node": "20.19.24",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "eslint": "9.39.0",
     "typescript": "5.9.3",
     "tzdata": "1.0.46"
   }
