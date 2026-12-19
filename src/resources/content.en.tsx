@@ -64,7 +64,7 @@ export const aboutEn: About = {
               rel="noopener noreferrer"
               style={{ color: "var(--brand-on-background-medium)" }}
             >
-              &nbsp;&nbsp;Link &rarr;
+              &nbsp;&nbsp;Press coverage &rarr;
             </a>
           </>,
           <>
@@ -80,7 +80,7 @@ export const aboutEn: About = {
               rel="noopener noreferrer"
               style={{ color: "var(--brand-on-background-medium)" }}
             >
-              &nbsp;&nbsp;Link →
+              &nbsp;&nbsp;Press coverage →
             </a>
           </>,
           <>
@@ -96,14 +96,6 @@ export const aboutEn: About = {
             On an 11–20-person project team, I developed and maintained the NLP, Vision, and Hub servers, managed the AWS EKS infrastructure and training data, optimised cloud costs with Lambda scheduling and HPA, and built DevOps / CI-CD pipelines.
           </>,
         ],
-        images: (about.work.experiences?.[0] as any)?.images?.map((img: any, i: number) => ({
-          ...img,
-          alt: [
-            "Generative AI modernisation of the customer chatbot",
-            "AI learning management system development",
-            "AI financial assistant service development",
-          ][i] ?? img.alt,
-        })),
       },
       {
         company: "ETRI (Electronics and Telecommunications Research Institute)",
@@ -117,7 +109,6 @@ export const aboutEn: About = {
             Research on multi-camera calibration and multi-person skeleton detection.
           </>,
         ],
-        images: (about.work.experiences?.[1] as any)?.images ?? [],
       },
       {
         company: (about.work.experiences?.[2] as any)?.company ?? "Qisens AI",
@@ -130,7 +121,6 @@ export const aboutEn: About = {
             Improved preprocessing performance by applying a shadow-removal GAN model.
           </>,
         ],
-        images: (about.work.experiences?.[2] as any)?.images ?? [],
       },
     ] as any,
   },

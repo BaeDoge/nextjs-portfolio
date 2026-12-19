@@ -133,7 +133,7 @@ const about: About = {
             실명인증 영상통화와 신탁 신규 영상통화 시스템도 함께 운영하며, 현업 직원과 고객의 VOC를 반영한 서비스 개선을 수행합니다. 신분증 진위확인과 얼굴 대조를 포함한 본인확인 절차 관련 기능도 담당합니다.
             <a href="https://www.bizwnews.com/news/articleView.html?idxno=134113" target="_blank" rel="noopener noreferrer"
                style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;Link &rarr;
+              &nbsp;&nbsp;관련 보도 &rarr;
             </a>
           </>,
           <>
@@ -144,7 +144,7 @@ const about: About = {
             프로젝트 팀 11~20명 규모로, Agent 개발과 상품설명서·약관 등 주제별 문서의 RAG 지식베이스 및 임베딩 구축, Agent 응답 성능평가를 담당했습니다. 금융 문서 파서의 한계를 개선하기 위해 Qwen3-VL 기반 파서를 개발하고 5천 건이 넘는 문서의 지식베이스 구축을 지원했습니다.
             <a href="https://www.etnews.com/20260326000047" target="_blank" rel="noopener noreferrer"
               style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;Link &rarr;
+              &nbsp;&nbsp;관련 보도 &rarr;
             </a>
           </>,
           <>
@@ -155,7 +155,7 @@ const about: About = {
             후배 개발자 1명과 함께한 2인 개발 프로젝트로, 인프라·클라우드·웹서버·AI 모델·분석 기능 등 개발 대부분을 담당했습니다. 여러 채널의 데이터를 연결하는 공통 온톨로지 구조와 질의 유형·급증 질의·Fallback 분석 기능을 구현했습니다. 생성형 챗봇 전환 이후에는 Ragas 기반 평가 기능을 추가해 기존 ML 챗봇과 생성형 챗봇의 응답을 함께 검증할 수 있도록 했으며, 현업 사용자 5명이 활용하고 있습니다.
             <a href="https://www.etnews.com/20250914000047" target="_blank" rel="noopener noreferrer"
                style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;Link &rarr;
+              &nbsp;&nbsp;관련 보도 &rarr;
             </a>
           </>,
           <>
@@ -166,41 +166,9 @@ const about: About = {
             Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감하고, 내부망 Jira·Jenkins 기반 DevOps 및 CI/CD 파이프라인을 구축했습니다.
             <a href="https://www.etnews.com/20240306000220" target="_blank" rel="noopener noreferrer"
                style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;Link &rarr;
+              &nbsp;&nbsp;관련 보도 &rarr;
             </a>
           </>,
-        ],
-        images: [
-          {
-            src: "/news/hwasang.png",
-            alt: "KB화상상담시스템",
-            width: 5,
-            height: 10,
-          },
-          {
-            src: "/news/chatbot.png",
-            alt: "직원용 챗봇 생성형 AI 현대화",
-            width: 5,
-            height: 10,
-          },
-          {
-            src: "/news/genai.png",
-            alt: "고객용 챗봇 생성형 AI 현대화",
-            width: 5,
-            height: 10,
-          },
-          {
-            src: "/news/ai-lms.jpg",
-            alt: "AI학습관리시스템 개발",
-            width: 5,
-            height: 10,
-          },
-          {
-            src: "/news/ai-assistant.png",
-            alt: "AI금융비서 서비스 개발",
-            width: 5,
-            height: 10,
-          },
         ],
       },
       {
