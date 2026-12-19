@@ -21,7 +21,9 @@ export async function generateMetadata() {
   );
 }
 
-export default function Gallery() {
+export default async function Gallery() {
+  const locale = await getLocale();
+  const isEn = locale === "en";
   return (
     <Flex maxWidth="l" direction="column" gap="0">
       <Schema
@@ -41,15 +43,15 @@ export default function Gallery() {
 
       {/* 수상 증서 스트립 */}
       <AwardStrip
-        title="수상 내역"
-        items={AWARD_ITEMS}
+        title={isEn ? "Awards" : "수상 내역"}
+        items={isEn ? AWARD_ITEMS_EN : AWARD_ITEMS}
         speed={0.4}   // 조금 더 느리게
       />
 
       {/* 자격증·수료증 스트립 */}
       <AwardStrip
-        title="자격증 및 수료증"
-        items={CERT_ITEMS}
+        title={isEn ? "Certificates & Training" : "자격증 및 수료증"}
+        items={isEn ? CERT_ITEMS_EN : CERT_ITEMS}
       />
     </Flex>
   );
@@ -64,7 +66,6 @@ const AWARD_ITEMS = [
   { src: "/awards/iot-competition.jpg",   label: "영남대 IoT 경진대회 최우수상" },
   { src: "/awards/kb-ai-challenge.jpg",   label: "KB Future Finance AI Challenge" },
   { src: "/awards/pohang-technopark.jpg", label: "경북 공공데이터 AI 공모전" },
-  { src: "/awards/sk-challenge.jpg",      label: "SK AI Challenge for Our Society" },
   { src: "/awards/police-film.jpg",       label: "경찰청 인권영화제 공모전" },
   { src: "/awards/slogan.jpg",            label: "청소년 안전문화 콘텐츠 공모전" },
 ];
@@ -84,7 +85,6 @@ const AWARD_ITEMS_EN = [
   { src: "/awards/iot-competition.jpg",   label: "Yeungnam University IoT Competition — Grand Prize" },
   { src: "/awards/kb-ai-challenge.jpg",   label: "KB Future Finance AI Challenge" },
   { src: "/awards/pohang-technopark.jpg", label: "Gyeongbuk Public Data AI Competition" },
-  { src: "/awards/sk-challenge.jpg",      label: "SK AI Challenge for Our Society" },
   { src: "/awards/police-film.jpg",       label: "National Police Agency Human Rights Film Competition" },
   { src: "/awards/slogan.jpg",            label: "Youth Safety Culture Content Competition" },
 ];
