@@ -1,20 +1,20 @@
 ---
 title: "Stay-at — Review-driven Hotel Research Platform"
 publishedAt: "2026-12-18"
-summary: "A hotel research service that connects Expedia Creator link validation, cross-platform review collection, local LLM analysis, publication quality checks, and Supabase."
+summary: "A hotel research service that combines cross-platform review collection, local LLM analysis, publication quality checks, and Supabase."
 images:
   - "/projects/stay-at/pipeline.svg"
 tag: "Next.js / Python / LLM"
 link: "https://github.com/BaeDoge/nextjs-hotel-platform"
 ---
 
-<Feedback icon variant="success" title="At a glance" description="A hotel research platform designed to publish only properties with verified affiliate links and sufficient review evidence, rather than maximising the number of collected records" />
+<Feedback icon variant="success" title="At a glance" description="A hotel research platform designed to publish only properties with validated source information and sufficient review evidence, rather than maximising the number of collected records" />
 
 ## Background
 
 A booking-site rating alone does not explain what guests liked or found inconvenient. For overseas properties, accommodation details and reviews are spread across multiple reservation and review services, while Korean-language feedback can be difficult to identify separately.
 
-Stay-at starts hotel discovery with Expedia and brings ratings and review samples from multiple platforms into one research experience. It does not publish every collected result: both affiliate-link eligibility and review-sample quality must pass before a property can be registered.
+Stay-at starts hotel discovery with Expedia and brings ratings and review samples from multiple platforms into one research experience. It does not publish every collected result: both source-URL validation and review-sample quality must pass before a property can be registered.
 
 Live service: [naedonstay.vercel.app](https://naedonstay.vercel.app)
 
@@ -24,16 +24,16 @@ Live service: [naedonstay.vercel.app](https://naedonstay.vercel.app)
 
 ## What I built
 
-### 1. Expedia Creator link validation
+### 1. Property URL and source validation
 
-Collection begins with an Expedia property URL or destination discovery. Before a property can be registered, the pipeline generates a tracked link through the Expedia Creator Toolbox and confirms that the resulting URL is valid.
+Collection begins with an Expedia property URL or destination discovery. Before a property can be registered, the pipeline checks that the supplied address resolves to the intended property page.
 
 - Single-property collection and destination-based discovery
-- Tracked-link generation through Expedia Creator Toolbox
-- Property collection only after the tracked URL is confirmed
-- Hold a candidate when the link cannot be verified or browser access is restricted
+- Resolve and check the target property page
+- Collect property details only after the page URL is confirmed
+- Hold a candidate when the page cannot be verified or browser access is restricted
 
-A regular Expedia URL is never treated as an affiliate link. Properties without a confirmed tracked URL are not registered.
+A property is not registered when its page URL cannot be confirmed.
 
 ### 2. Cross-platform ratings and review samples
 
@@ -72,7 +72,7 @@ The admin page supports property search, visibility changes, refresh requests, a
 | --- | --- |
 | Website | Next.js hotel discovery and detail pages |
 | Collection | Python and Playwright for property and review collection |
-| Affiliate links | Expedia Creator Toolbox tracked-link verification |
+| Property URL | Check the property page address before registration |
 | Review processing | Sample counts, language separation, local LLM translation and classification |
 | Data | Supabase for production data; local JSON and images for development and data management |
 | Operations | Supabase Auth admin page and local worker |
@@ -99,4 +99,4 @@ Destination discovery defaults to a review-only test mode. Writing to the databa
 
 ## Takeaways
 
-Reliable collection is not just about increasing the number of successful requests. Incorrect property matches and insufficient review samples must be stopped before they enter production data. This project combines tracked-link validation, property-and-city matching, a review quality gate, quarantine storage, and a single Supabase data source to address data quality and operational reliability together.
+Reliable collection is not just about increasing the number of successful requests. Incorrect property matches and insufficient review samples must be stopped before they enter production data. This project combines property URL validation, property-and-city matching, a review quality gate, quarantine storage, and a single Supabase data source to address data quality and operational reliability together.

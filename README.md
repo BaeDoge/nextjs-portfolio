@@ -50,7 +50,7 @@ Projects outside the professional-project list are presented as independent engi
 
 | Project | Description |
 | --- | --- |
-| [Stay-at](https://github.com/BaeDoge/nextjs-hotel-platform) | Expedia tracked-link validation, multi-platform review quality gates, local-LLM analysis, and Supabase-backed publishing |
+| [Stay-at](https://github.com/BaeDoge/nextjs-hotel-platform) | property URL validation, multi-platform review quality gates, local-LLM analysis, and Supabase-backed publishing |
 | [Python Issue Crawler](https://github.com/BaeDoge/python-issue-crawler) | Evidence bundles, role-based LLM review, isolated code checks, bilingual MDX, and controlled multi-repository publishing |
 | [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Event-date evidence, image licence and EXIF checks, LLM editorial review, and source-attributed card rendering |
 | [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | RSS and GitHub collection, optional LLM analysis with fallback, PDF/XLSX/JSON reporting, and email delivery |
