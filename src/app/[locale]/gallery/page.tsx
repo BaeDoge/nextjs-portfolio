@@ -69,18 +69,10 @@ const AWARD_ITEMS = [
   { src: "/awards/slogan.jpg",            label: "청소년 안전문화 콘텐츠 공모전" },
 ];
 const CERT_ITEMS = [
-  { src: "/certificates/ai-application.jpg",  label: "인공지능 응용 60H" },
-  { src: "/certificates/ai-basic.jpg",         label: "인공지능 기본 60H" },
   { src: "/certificates/ai-employment.jpg",    label: "AI 취업교육" },
   { src: "/certificates/qisens-intern.jpg",    label: "Qisens AI 인턴 수행확인서" },
-  { src: "/certificates/etri-career.png",      label: "ETRI 연구 경력증명서" },
-  { src: "/certificates/ai-cert.jpg",          label: "인공지능 자격증" },
-  { src: "/certificates/transcript.jpg",       label: "성적증명서" },
-  { src: "/certificates/work-record.png",      label: "근로내역증명서" },
-  { src: "/certificates/mentoring.jpg",     label: "교내 학업멘토링 수료증" },
   { src: "/certificates/gyungsan01.jpg",    label: "경산청년정책단 1기" },
   { src: "/certificates/gyungsan02.jpg",    label: "경산청년정책단 2기" },
-  { src: "/certificates/aice.png",    label: "AICE Associate 자격증" }
 ];
 // ── 영어 라벨 ──────────────────────────────────────────────
 const AWARD_ITEMS_EN = [
@@ -98,16 +90,8 @@ const AWARD_ITEMS_EN = [
 ];
 
 const CERT_ITEMS_EN = [
-  { src: "/certificates/ai-application.jpg",  label: "Applied AI (60H)" },
-  { src: "/certificates/ai-basic.jpg",        label: "AI Fundamentals (60H)" },
   { src: "/certificates/ai-employment.jpg",   label: "AI Career Training" },
   { src: "/certificates/qisens-intern.jpg",   label: "Qisens AI Internship Certificate" },
-  { src: "/certificates/etri-career.png",     label: "ETRI Research Experience Certificate" },
-  { src: "/certificates/ai-cert.jpg",         label: "AI Certification" },
-  { src: "/certificates/transcript.jpg",      label: "Academic Transcript" },
-  { src: "/certificates/work-record.png",     label: "Employment Record Certificate" },
-  { src: "/certificates/mentoring.jpg",       label: "Campus Academic Mentoring Certificate" },
   { src: "/certificates/gyungsan01.jpg",      label: "Gyeongsan Youth Policy Group, 1st Cohort" },
   { src: "/certificates/gyungsan02.jpg",      label: "Gyeongsan Youth Policy Group, 2nd Cohort" },
-  { src: "/certificates/aice.png",    label: "AICE Associate Certification" }
 ];
