@@ -334,7 +334,6 @@ const gallery: Gallery = {
   images: [
     // KB 활동
     { src: "/projects/kb-ai-challenge/activity-1.jpg", alt: "KB AI Challenge1", orientation: "horizontal" },
-    { src: "/projects/kb-ai-challenge/activity-2.jpg", alt: "KB AI Challenge2", orientation: "horizontal" },
     // 공모전
     { src: "/projects/sk-ai-challenge/sk-challenge.jpg",   alt: "SK AI Challenge", orientation: "horizontal" },
     { src: "/projects/embedded-sw/activity.jpg",        alt: "임베디드SW 경진대회", orientation: "horizontal" },
