@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
 
-const SY = 2017, EY = 2026.9, TM = (EY - SY) * 12;
+const SY = 2017, EY = 2027, TM = (EY - SY) * 12;
 const mo = (y: number, m: number) => (y - SY) * 12 + (m - 1);
 const pc = (o: number) => `${(o / TM * 100).toFixed(2)}%`;
 const sp = (s: number, e: number) => `${((e - s) / TM * 100).toFixed(2)}%`;
@@ -12,15 +12,11 @@ const NOW_YEAR = 2026, NOW_MONTH = 12;
 const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
 const CATS = [
-  { id: "study",  label: "학업",        labelEn: "Education",      color: "#378ADD", light: "#85B7EB" },
-  { id: "mil",    label: "군복무",      labelEn: "Military",       color: "#888780", light: "#B4B2A9" },
-  { id: "res",    label: "연구·논문",   labelEn: "Research",       color: "#7F77DD", light: "#AFA9EC" },
-  { id: "work",   label: "근로장학",    labelEn: "Work-Study",     color: "#639922", light: "#97C459" },
-  { id: "comp",   label: "공모전",      labelEn: "Competitions",   color: "#EF9F27", light: "#FAC775" },
-  { id: "intern", label: "인턴십",      labelEn: "Internship",     color: "#1D9E75", light: "#5DCAA5" },
-  { id: "kb",     label: "KB국민은행",  labelEn: "KB Kookmin Bank",color: "#D85A30", light: "#F0997B" },
-  { id: "act",    label: "업무 외 활동", labelEn: "Extracurricular",color: "#4F46E5", light: "#A5B4FC" },
-  { id: "certi",  label: "자격증·교육", labelEn: "Certifications", color: "#0891B2", light: "#67E8F9" },
+  { id: "study", label: "학업", labelEn: "Education", color: "#378ADD", light: "#85B7EB" },
+  { id: "res", label: "연구", labelEn: "Research", color: "#7F77DD", light: "#AFA9EC" },
+  { id: "intern", label: "인턴십", labelEn: "Internships", color: "#1D9E75", light: "#5DCAA5" },
+  { id: "kb", label: "KB국민은행", labelEn: "KB Kookmin Bank", color: "#D85A30", light: "#F0997B" },
+  { id: "comp", label: "공모전·수상", labelEn: "Competitions & Awards", color: "#EF9F27", light: "#FAC775" },
 ];
 
 // 컬러 참고표 (Once UI 팔레트 기준)
@@ -44,55 +40,56 @@ const CATS = [
 
 
 export const TIMELINE_ACTS = [
-  { c:"study",  t:"영남대 정보통신공학과", en:"Yeungnam Univ., Information & Communication Eng.",
-    sy:2017,sm:3,  ey:2023,em:2,  d:"전액장학금", dEn:"Full scholarship",
-    g:["전체 GPA 4.21/4.5","전공 GPA 4.46/4.5"], gEn:["Overall GPA 4.21/4.5","Major GPA 4.46/4.5"] },
-  { c:"mil",    t:"대한민국 육군 복무",   en:"Republic of Korea Army",
-    sy:2018,sm:1,  ey:2019,em:10, d:"2019.10 전역", dEn:"Discharged Oct 2019",
-    g:[""], gEn:[""] },
-  { c:"res",    t:"MCL 학부연구생",       en:"Undergraduate Researcher, MCL",
-    sy:2020,sm:1,  ey:2022,em:6,  d:"Mobile Communication Lab", dEn:"Mobile Communication Lab",
-    g:["논문 작성","학술대회 참여"], gEn:["Paper writing","Conference presentations"] },
-  { c:"work",   t:"교내 근로장학생",      en:"Work-Study Program",
-    sy:2020,sm:3,  ey:2022,em:9,  d:"하나테크놀러지 · 중앙도서관 근로활동", dEn:"Hana Technology & Central Library",
-    g:["생활비 벌기"], gEn:["Supporting living costs"] },
-  { c:"comp",   t:"공모전 기간", en:"Hackathons & Competitions",
-    sy:2021,sm:1,  ey:2021,em:12, d:"AI · 데이터 분석 · Vision · 그 외, 10종", dEn:"10 competitions: AI, data analysis, vision and more",
-    g:["SK","KB","산업통상자원부"], gEn:["SK","KB","Ministry of Trade, Industry and Energy"] },
-  { c:"intern", t:"Qisens AI 인턴십",    en:"Qisens AI Internship",
-    sy:2022,sm:3,  ey:2022,em:6,  d:"항공 영상 Segmentation · Labeling · 학술발표", dEn:"Aerial image segmentation, labeling and academic presentation",
-    g:["Computer Vision","DL"], gEn:["Computer Vision","DL"] },
-  { c:"intern", t:"ETRI 연구소 인턴십",  en:"ETRI Research Internship",
-    sy:2022,sm:7,  ey:2022,em:8,  d:"PPG/ECG 기반 혈압 추정 모델 개발 및 학술대회 논문 작성", dEn:"Developed a PPG/ECG-based blood pressure estimation model and contributed to conference paper writing",
-    g:["ETRI","의료IT융합연구실"], gEn:["ETRI","Medical IT Convergence Lab"] },
-  { c:"kb",     t:"금융AI센터 — AI 금융비서", en:"Financial AI Center — AI Financial Assistant",
-    sy:2022,sm:12, ey:2024,em:9,  d:"아바타 챗봇 개발·운영 · 클라우드 운영 및 비용 최적화 · CI/CD · 학습데이터 관리", dEn:"Avatar chatbot development and operation, cloud ops and cost optimization, CI/CD, training-data management",
-    g:["AWS","K8S","DL"], gEn:["AWS","K8S","DL"] },
-  // 승격필수 자격 취득 항목은 현재 타임라인에서 숨김
-  { c:"kb",     t:"고객컨택혁신부 — 챗봇·콜봇", en:"Customer Contact Innovation — Chatbot & Callbot",
-    sy:2024,sm:9,  ey:2025,em:6,  d:"대고객 챗봇·콜봇 개발 및 운영", dEn:"Development and operation of customer-facing chatbot and callbot",
-    g:["LLM","RAG","데이터 분석"], gEn:["LLM","RAG","Data analysis"] },
-  { c:"act",    t:"ECHO 사회공헌 활동",  en:"KB ECHO Social Contribution Program",
-    sy:2025,sm:1,  ey:2025,em:12, d:"조직내 청년 사회공헌 문화 선도 그룹 활동", dEn:"Leading group for the company's youth social-contribution culture",
-    g:["사회공헌"], gEn:["Social contribution"] },
-  { c:"act",    t:"Chapter 프로그램",  en:"KB Chapter Program",
-    sy:2025,sm:1,  ey:2025,em:12, d:"조직내 IT 인력간 기술역량 강화 커뮤니티 리더 활동", dEn:"Community leader for strengthening technical skills among in-house IT staff",
-    g:["기술 커뮤니티"], gEn:["Tech community"] },
-  { c:"certi",  t:"자격증 취득",  en:"Certification Sprint",
-    sy:2025,sm:3,  ey:2025,em:10, d:"업무와 병행하며 IT·언어·금융 자격증 취득", dEn:"Earned IT, language, and financial certifications alongside full-time work",
-    g:["PCCP","PCCE","ADSP","DASP","SQLD","OPIC"], gEn:["PCCP","PCCE","ADSP","DASP","SQLD","OPIC"] },
-  { c:"kb",     t:"학습관리시스템 개발",   en:"Learning Management System",
-    sy:2025,sm:6,  ey:2026,em:3,  d:"다수 챗봇 통합 운영 · 관리 플랫폼 개발 · 클라우드 환경 구축", dEn:"Unified operation of multiple chatbots, management platform development, cloud environment setup",
-    g:["FastAPI","Flask","MySQL","AWS","Redis","DL","JS","HTMX"], gEn:["FastAPI","Flask","MySQL","AWS","Redis","DL","JS","HTMX"] },
-  { c:"kb",     t:"생성형 AI 챗봇 고도화",   en:"Enhancing Generative AI Chatbots",
-    sy:2026,sm:4,  ey:2026,em:5,  d:"rule-based 챗봇을 생성형 답변 Agent로 전환 — Agent 개발, 상품설명서·약관 지식베이스 구축, 성능평가", dEn:"Moved a rule-based chatbot to a generative agent: agent development, product-document knowledge bases, performance evaluation",
-    g:["RAG","AI Agent","LLM"], gEn:["RAG","AI Agent","LLM"] },
-  { c:"kb",     t:"KB 화상상담시스템 신규 기능 개발·운영",   en:"KB Video Consultation System — New Features & Operations",
-    sy:2026,sm:5,  ey:NOW_YEAR,em:NOW_MONTH,  d:"KB 대표 비대면 상품가입 시스템의 신규 기능 개발·운영. 인증 후 상품 설명을 거쳐 신탁상품·예금계좌 개설 등 가입과 금융서비스 제공", dEn:"New feature development and operations for KB's flagship non-face-to-face subscription system: verification, product explanation, then subscription (trust products, deposit accounts) and financial services",
-    g:["실명확인","신탁 비대면","Vision","DevOps"], gEn:["Identity verification","Remote trust sales","Vision","DevOps"] },
-  { c:"act",    t:"KB IT's Your Life 멘토링",   en:"KB IT's Your Life Mentoring",
-    sy:2026,sm:7,  ey:2026,em:8,  d:"취업준비생 대상 3주간 IT 프로젝트 멘토링 및 최종 팀 프로젝트 심사", dEn:"Three weeks of IT project mentoring for job seekers, plus judging the final team projects",
-    g:["멘토링","사회공헌","심사위원"], gEn:["Mentoring","Social contribution","Judging"] },
+  {
+    c: "study",
+    t: "영남대학교 정보통신공학과",
+    en: "B.S. in Information & Communication Engineering, Yeungnam University",
+    sy: 2017, sm: 3, ey: 2023, em: 2,
+    d: "전체 GPA 4.21/4.5 · 전공 GPA 4.46/4.5 · 전액장학금",
+    dEn: "Overall GPA 4.21/4.5 · Major GPA 4.46/4.5 · Full scholarship",
+    g: ["정보통신공학", "GPA 4.21/4.5"],
+    gEn: ["Information & Communication Engineering", "GPA 4.21/4.5"],
+  },
+  {
+    c: "res",
+    t: "MCL 학부연구생",
+    en: "Undergraduate Researcher, Mobile Communication Lab",
+    sy: 2020, sm: 1, ey: 2022, em: 6,
+    d: "영상처리·의료 IT 연구와 논문 작성 및 학술대회 발표에 참여",
+    dEn: "Worked on computer-vision and medical-IT research, including conference paper writing and presentations.",
+    g: ["영상처리", "의료 IT", "논문 작성"],
+    gEn: ["Computer Vision", "Medical IT", "Paper Writing"],
+  },
+  {
+    c: "intern",
+    t: "Qisens AI · ETRI 인턴십",
+    en: "AI Internships at Qisens and ETRI",
+    sy: 2022, sm: 3, ey: 2022, em: 8,
+    d: "Qisens에서 항공 영상 Segmentation을, ETRI에서 PPG/ECG 기반 혈압 추정 모델 연구를 수행",
+    dEn: "Worked on aerial-image segmentation at Qisens and PPG/ECG-based blood-pressure estimation research at ETRI.",
+    g: ["Semantic Segmentation", "PPG / ECG", "딥러닝"],
+    gEn: ["Semantic Segmentation", "PPG / ECG", "Deep Learning"],
+  },
+  {
+    c: "kb",
+    t: "KB국민은행 · 금융 AI 서비스 개발·운영",
+    en: "KB Kookmin Bank · Financial AI Service Development & Operations",
+    sy: 2022, sm: 12, ey: NOW_YEAR, em: NOW_MONTH,
+    d: "AI 금융비서부터 챗봇·콜봇, RAG 지식베이스와 학습관리 플랫폼, 화상상담시스템까지 금융 AI 서비스의 개발과 운영을 담당",
+    dEn: "Developing and operating financial AI services, from an AI financial assistant to chatbots, callbots, RAG knowledge bases, an AI learning platform, and video consultation.",
+    g: ["LLM / RAG", "Backend", "Cloud", "Vision"],
+    gEn: ["LLM / RAG", "Backend", "Cloud", "Vision"],
+  },
+  {
+    c: "comp",
+    t: "AI·데이터·Vision 공모전",
+    en: "AI, Data, and Computer-Vision Competitions",
+    sy: 2021, sm: 1, ey: 2024, em: 11,
+    d: "30회 이상 도전했고 10건 이상의 수상 실적을 쌓았습니다. 2024년 KB 생성형 AI Agent 경진대회 장려상 포함.",
+    dEn: "Participated in more than 30 competitions and received 10+ awards, including an Encouragement Award in KB's 2024 Generative AI Agent Competition.",
+    g: ["도전 30+", "수상 10+", "KB AI Agent"],
+    gEn: ["30+ Entries", "10+ Awards", "KB AI Agent"],
+  },
 ];
 
 type Act = typeof TIMELINE_ACTS[0];
@@ -128,7 +125,7 @@ function AltItem({ a, idx, isLast, catMap, isEn }: {
 }) {
   const c = catMap[a.c];
   const isLeft = idx % 2 === 0;
-  const isPulse = a.ey === 2026 && a.em === 4;
+  const isPulse = a.c === "kb" && a.ey === NOW_YEAR && a.em === NOW_MONTH;
   const { ref, style } = useFadeIn(idx * 60);
 
   const card = (
