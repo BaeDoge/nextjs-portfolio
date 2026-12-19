@@ -23,7 +23,7 @@ Moving to a generative AI chatbot changed how answers were produced. The new app
 
 One part of the transition involved preparing financial documents for retrieval. Product guides and internal manuals can contain complex tables, numbered clauses, and layouts where headings and body text are closely related. If a parser misses information in a table or an image, the retrieval stage may omit a condition or combine unrelated items.
 
-To address this, I developed a document parser using Qwen3-VL. It reads the visual structure of PDF pages and converts the content into structured HTML. I also added post-processing so that the parsing output could be reviewed. The parser was packaged with Docker so it could run in the internal GPU environment. This work supported the construction of a knowledge base containing more than 5,000 financial documents.
+To address this, I developed a document parser using Qwen3-VL. It reads the visual structure of PDF pages and converts the content into structured HTML. I also added post-processing so that the parsing output could be reviewed. The parser was packaged with Docker so it could run in the internal GPU environment. It was used for selected document types rather than applied to every file. Other parsing routes were also used depending on document structure and processing requirements; the knowledge base of more than 5,000 financial documents was built through multiple collection and parsing paths.
 
 The main lesson was that changing the embedding model or the generation model cannot compensate for poorly structured source documents. When an answer is wrong, it is important to inspect the parsed source and retrieved passages before assuming that the generation model is the only cause.
 
