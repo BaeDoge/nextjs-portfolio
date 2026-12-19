@@ -182,8 +182,6 @@ export const aboutEn: About = {
 const GALLERY_ALT_EN: Record<string, string> = {
   "/projects/embedded-sw/activity.jpg": "Embedded Software Competition",
   "/projects/etri-intern/ppg-research.jpg": "ETRI PPG blood pressure research",
-  "/projects/etri-intern/activity.jpg": "ETRI research internship",
-  "/projects/etri-intern/activity2.jpg": "ETRI research internship (2)",
   "/projects/dongrami/activity.jpg": "Competition presentation",
   "/projects/adhd-research/activity.jpg": "Conference presentation",
   "/story/story-2.jpg": "Poster presentation at IEIE ISET 2021",
@@ -192,7 +190,6 @@ const GALLERY_ALT_EN: Record<string, string> = {
   "/story/kb1.jpg": "Award at the 3rd KB Kookmin Bank A.I. Challenge",
   "/story/kb2.jpg": "KB AI Challenge final stage presentation (Team SteaM다리미)",
   "/story/kb3.jpg": "KB AI Challenge finals venue",
-  "/story/its.jpg": "Award ceremony with Yeungnam University MCL lab colleagues",
 };
 
 export const galleryEn: Gallery = {
