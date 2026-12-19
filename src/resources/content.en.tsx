@@ -36,7 +36,7 @@ export const aboutEn: About = {
       <>
         I&apos;m an <strong>AI Platform Engineer in the Customer Contact Innovation Department at KB Kookmin Bank</strong>. My work includes developing and operating chatbot, callbot, and remote financial-service systems.
         <br /><br />
-        I built an internal platform that integrates training data and operational information across customer chatbots, employee chatbots, and callbots. I designed a shared ontology structure and query-analysis features, then added Ragas-based evaluation so legacy ML chatbot responses and generative chatbot responses could be reviewed together.
+        I built an internal platform that integrates training data and operational information across customer chatbots, employee chatbots, and callbots. I designed a shared ontology structure and query-analysis features, then added a response-comparison workflow to review legacy ML chatbot responses alongside generative chatbot responses.
         <br /><br />
         For financial documents that the vendor parser could not handle well, I developed a Qwen3-VL-based parser and supported knowledge-base construction for more than 5,000 documents. I currently work on KB&apos;s video consultation and related video-call systems.
       </>
@@ -87,7 +87,7 @@ export const aboutEn: About = {
             <span data-experience-date>Jun 2025 — Mar 2026</span>
             <strong data-experience-title>AI Learning Management Platform</strong>
             <br />
-            An in-house, two-developer project built with one junior developer. I covered most of the development, including infrastructure, cloud, web services, AI models, and analytics. I designed a shared ontology structure across channels and built query-type, query-spike, and fallback analysis. After the generative-AI chatbot transition, I added Ragas-based evaluation to review legacy ML and generative chatbot responses in parallel. Five business users use the platform.
+            An in-house, two-developer project built with one junior developer. I covered most of the development, including infrastructure, cloud, web services, AI models, and analytics. I designed a shared ontology structure across channels and built query-type, query-spike, and fallback analysis. After the generative-AI chatbot transition, I added a response-comparison workflow to review legacy ML and generative chatbot responses side by side. Five business users use the platform.
           </>,
           <>
             <span data-experience-date>Dec 2022 — Sep 2024</span>
