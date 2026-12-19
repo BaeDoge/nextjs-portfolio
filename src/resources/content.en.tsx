@@ -95,7 +95,7 @@ export const aboutEn: About = {
             <span data-experience-date>Dec 2022 — Sep 2024</span>
             <strong data-experience-title>Financial AI Center — Photorealistic Avatar-based AI Financial Assistant</strong>
             <br />
-            On an 11–20-person project team, I developed and maintained the NLP, Vision, and Hub servers, managed the AWS EKS infrastructure and training data, optimised cloud costs with Lambda scheduling and HPA, and built DevOps / CI-CD pipelines.
+            On an 11–20-person project team, I operated and maintained the video-processing, NLP, Vision, and Hub servers; managed and improved training data; operated cloud servers on AWS EKS and Kubernetes; optimised cloud costs with Lambda scheduling and HPA; and built DevOps / CI-CD pipelines.
           </>,
         ],
       },
