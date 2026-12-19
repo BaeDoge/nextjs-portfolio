@@ -1,7 +1,7 @@
 ---
-title: "KB Video Consultation System — New Feature Development and Operations"
+title: "KB Video Consultation System — Development and Operations"
 publishedAt: "2026-05-01"
-summary: "Operating KB's video consultation, real-name verification, and new trust video-call systems while developing service improvements based on feedback from frontline employees and customers."
+summary: "Experience operating KB's video consultation, real-name verification, and new trust video-call systems while developing improvements based on user feedback."
 images:
   - "/projects/hwasang/main.png"
 tag: "Financial AI / Video Service"
@@ -10,132 +10,51 @@ tag: "Financial AI / Video Service"
 <Feedback
   icon
   variant="info"
-  title="In progress"
-  description="I have been responsible for new feature development and operations for KB's video consultation system since May 2026."
+  title="Project responsibility"
+  description="Since May 2026, I have been responsible for new feature development and operations across KB's video consultation and related video-call systems."
 />
 
-The KB Video Consultation System is a non-face-to-face channel that lets customers speak with a specialist over video, receive product guidance, and complete selected financial services without visiting a branch. KB Kookmin Bank's public service information lists deposits, savings, funds, discretionary ISAs, and individual retirement pension products among the services available through video consultation in KB Star Banking.
+## Project overview
 
-The project team currently has 6–10 members.
+The KB Video Consultation System lets customers speak with a specialist over video, receive product guidance, and complete selected financial services without visiting a branch. The project team has 6–10 members.
 
-## Related video-call systems in my operational scope
+Alongside the consultation service, I also work with the real-name verification video-call system and the new trust-subscription video-call system. All three use video calls, but each supports a different financial workflow and customer-verification process.
 
-I currently operate three video-call systems with different business purposes. Alongside operations, I review VOC from frontline employees and customers, turn recurring issues into improvement requirements, and develop service enhancements based on those needs.
+## Systems in scope
 
-<Table
-  data={{
-    headers: [
-      { content: "System", key: "system" },
-      { content: "Business purpose", key: "purpose" }
-    ],
-    rows: [
-      [
-        "KB Video Consultation System",
-        "Remote consultation with a specialist for financial-product subscriptions and related banking services"
-      ],
-      [
-        "Real-name Verification Video Call",
-        "Video-call system used for customer real-name checks in remote financial services"
-      ],
-      [
-        "New Trust Subscription Video Call",
-        "Video-call system supporting new trust-product subscription workflows"
-      ]
-    ]
-  }}
-/>
+| System | Business purpose |
+| --- | --- |
+| KB Video Consultation System | Remote consultation with a specialist for financial products and related banking services |
+| Real-name Verification Video Call | Video-call workflow supporting customer real-name checks for remote financial services |
+| New Trust Subscription Video Call | Video-call workflow used during new trust-product subscriptions |
 
-These systems share a video-based customer interaction model, but their business purposes and transaction flows differ. I keep those operational contexts separate when reviewing issues and supporting changes.
+## My role and contribution
 
-## Video consultation flow
+My responsibilities cover new feature development and operations across the three systems. The work involves distinguishing each system's business purpose and exception paths rather than treating them as one generic video-call service.
 
-<Steps>
-  <Step title="Remote consultation entry">
-    A customer requests or joins a video consultation through KB Star Banking or another supported channel.
-  </Step>
-  <Step title="Consultation connection and identity checks">
-    The customer connects with a specialist and completes the identity-verification steps required for the requested transaction.
-  </Step>
-  <Step title="Product guidance">
-    The specialist reviews the customer's request and provides the necessary product explanation.
-  </Step>
-  <Step title="Subscription or banking service">
-    The requested product subscription or financial service is processed according to its business workflow.
-  </Step>
-</Steps>
+| Area | Work |
+| --- | --- |
+| Feature development | Build functions needed for remote consultation, product guidance, and related financial workflows |
+| Service operations | Monitor and support the operation of all three video-call systems and respond to service issues |
+| Real-name verification | Operate and improve video-call workflows and related functions used for customer real-name checks |
+| New trust subscriptions | Operate and improve the video-call system supporting new trust-product subscriptions |
+| VOC-driven improvements | Review feedback from frontline employees and customers, then translate recurring issues into service improvements |
 
-## Identity verification and customer protection
+## Service workflows
 
-In an announcement published in April 2026, KB Kookmin Bank described an AI-based real-time face-checking process. The announced flow compares the customer's face with the photo on the identity document and combines document authenticity checks with face matching during the ID-capture process. The stated purpose is to reduce impersonation and fraud involving forged or altered identity documents.
+![KB video service workflows](/projects/hwasang/video-service-workflows.svg)
 
-## My responsibilities
-
-<Table
-  data={{
-    headers: [
-      { content: "Area", key: "area" },
-      { content: "Work", key: "work" }
-    ],
-    rows: [
-      [
-        "Feature development",
-        "Developing new functions for remote consultation and related financial-service workflows"
-      ],
-      [
-        "Service operations",
-        "Operating the three video-call systems and handling service issues"
-      ],
-      [
-        "Identity verification",
-        "Developing and operating functions related to ID authenticity checks and face matching"
-      ],
-      [
-        "VOC-driven service improvements",
-        "Turning VOC from frontline employees and customers into improvement requirements and developing service enhancements across the three systems"
-      ],
-      [
-        "Business-flow understanding",
-        "Reviewing customer journeys and exception paths from consultation entry to product guidance and transaction completion"
-      ]
-    ]
-  }}
-/>
+In video consultation, the customer connects with a specialist before product guidance and subscription steps. Real-name verification and new trust-subscription calls support different financial workflows, so their purposes and exception paths are considered separately during operations and improvements.
 
 ## Operational considerations
 
-- **VOC-driven improvements:** Turn recurring feedback from customers and frontline staff into actionable service improvements.
-- **Business continuity:** Keep the customer journey connected from consultation entry through completion and session closure.
-- **Identity-check accuracy:** Confirm that document checks and face matching are correctly connected to the relevant transaction flow.
-- **Service stability:** Review the impact of new changes on existing consultation and banking workflows.
+- **Separate business flows:** Consultation, real-name verification, and new trust subscriptions have different purposes and process steps.
+- **VOC feedback:** Review issues raised by customers and frontline employees and incorporate them into service improvements.
+- **Impact on existing services:** Consider how a new feature may affect existing consultation and banking workflows.
+- **Service stability:** Check the flow from connection through completion and respond to operational issues.
 
 ## References
 
-- [KB Kookmin Bank — Upgrade of the KB Video Consultation Service (Apr 17, 2026)](https://omoney.kbstar.com/quics?articleId=144201&bbsMode=view&boardId=647&page=C017648)
-- [Electronic Times — KB video consultation service report (Dec 3, 2025)](https://v.daum.net/v/20251203085351189)
+- [KB Kookmin Bank — KB Video Consultation Service upgrade (Apr 17, 2026)](https://omoney.kbstar.com/quics?articleId=144201&bbsMode=view&boardId=647&page=C017648)
 - [KB Think — About KB Video Consultation](https://kbthink.com/life/daily/kb-video-consult.html)
-
-## Reference images
-
-<Grid fillWidth columns="2" gap="16">
-  <Column fillWidth gap="8">
-    <Figure
-      src="https://cdn.seoulfn.com/news/photo/202406/523515_278686_1132.jpg"
-      alt="KB Kookmin Bank mobile video consultation screen"
-      caption="A publicly reported screen from KB's mobile video consultation service"
-    />
-    <Text variant="body-default-s" onBackground="neutral-weak">
-      [Image source: Seoul Finance report](https://www.seoulfn.com/news/articleView.html?idxno=523515)
-    </Text>
-  </Column>
-  <Column fillWidth gap="8">
-    <Figure
-      src="https://news.nateimg.co.kr/orgImg/ed/2026/04/17/PS26041701198.jpg"
-      alt="Press image for KB Kookmin Bank's upgraded AI-based video consultation service"
-      caption="Image related to KB's 2026 video consultation service upgrade"
-    />
-    <Text variant="body-default-s" onBackground="neutral-weak">
-      [Image source: KB Kookmin Bank announcement](https://omoney.kbstar.com/quics?articleId=144201&bbsMode=view&boardId=647&page=C017648)
-    </Text>
-  </Column>
-</Grid>
 

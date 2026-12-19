@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+<title id="title">KB Video Service Workflows</title>
+<desc id="desc">Three separate video service workflows: video consultation, real-name verification, and new trust subscription. The engineer's role covers operations, feature development, and improvements from customer and employee feedback.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111c31"/><stop offset="1" stop-color="#1b2941"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92a9c8"/></marker>
+<style>
+.k{font:600 12px Arial,sans-serif;letter-spacing:1px;fill:#a9c1e1}.title{font:700 26px Arial,sans-serif;fill:#f8fafc}.h{font:650 17px Arial,sans-serif;fill:#f8fafc}.p{font:400 14px Arial,sans-serif;fill:#c9d6e8}.small{font:400 12px Arial,sans-serif;fill:#9fb2cb}.card{fill:#203552;stroke:#4b678b;stroke-width:1.4}.card2{fill:#252e50;stroke:#7664a8;stroke-width:1.4}.flow{fill:none;stroke:#92a9c8;stroke-width:2;marker-end:url(#arrow)}
+</style></defs>
+<rect width="1440" height="760" rx="26" fill="url(#bg)"/>
+<text x="64" y="62" class="k">FINANCIAL VIDEO SERVICES</text><text x="64" y="104" class="title">Three workflows, distinct business purposes</text>
+<text x="64" y="134" class="small">A simplified overview based on publicly described service functions</text>
+<g>
+<rect x="64" y="178" width="1312" height="140" rx="18" class="card"/>
+<text x="92" y="214" class="k">01 · VIDEO CONSULTATION</text>
+<rect x="92" y="236" width="210" height="58" rx="11" fill="#29466b" stroke="#5a789c"/><text x="112" y="271" class="h">Customer</text>
+<path d="M302 265H365" class="flow"/>
+<rect x="374" y="236" width="250" height="58" rx="11" fill="url(#accent)"/><text x="400" y="271" class="h">Video consultation</text>
+<path d="M624 265H690" class="flow"/>
+<rect x="699" y="236" width="230" height="58" rx="11" fill="#29466b" stroke="#5a789c"/><text x="727" y="271" class="h">Specialist</text>
+<path d="M929 265H995" class="flow"/>
+<rect x="1004" y="236" width="340" height="58" rx="11" fill="#29466b" stroke="#5a789c"/><text x="1030" y="271" class="h">Guidance &amp; subscription</text>
+</g>
+<g>
+<rect x="64" y="342" width="640" height="124" rx="18" class="card2"/>
+<text x="92" y="378" class="k">02 · REAL-NAME VERIFICATION</text>
+<rect x="92" y="400" width="250" height="46" rx="10" fill="#44356e" stroke="#8b75c6"/><text x="112" y="429" class="h">Video-call workflow</text>
+<path d="M342 423H410" class="flow"/>
+<rect x="419" y="400" width="250" height="46" rx="10" fill="#44356e" stroke="#8b75c6"/><text x="439" y="429" class="h">Real-name check</text>
+</g>
+<g>
+<rect x="736" y="342" width="640" height="124" rx="18" class="card"/>
+<text x="764" y="378" class="k">03 · NEW TRUST SUBSCRIPTION</text>
+<rect x="764" y="400" width="250" height="46" rx="10" fill="#29466b" stroke="#5a789c"/><text x="784" y="429" class="h">Video-call workflow</text>
+<path d="M1014 423H1082" class="flow"/>
+<rect x="1091" y="400" width="250" height="46" rx="10" fill="#29466b" stroke="#5a789c"/><text x="1111" y="429" class="h">Trust subscription</text>
+</g>
+<rect x="64" y="500" width="1312" height="196" rx="18" fill="#14243b" stroke="#4a6383" stroke-width="1.4"/>
+<text x="92" y="540" class="k">MY RESPONSIBILITIES</text>
+<rect x="92" y="566" width="360" height="94" rx="13" fill="#203552" stroke="#4b678b"/><text x="118" y="606" class="h">Feature development</text><text x="118" y="632" class="p">Functions for customer workflows</text>
+<rect x="540" y="566" width="360" height="94" rx="13" fill="#203552" stroke="#4b678b"/><text x="566" y="606" class="h">System operations</text><text x="566" y="632" class="p">Issue response across 3 systems</text>
+<rect x="988" y="566" width="360" height="94" rx="13" fill="#203552" stroke="#4b678b"/><text x="1014" y="606" class="h">VOC-based improvements</text><text x="1014" y="632" class="p">Feedback into service changes</text>
+</svg>
