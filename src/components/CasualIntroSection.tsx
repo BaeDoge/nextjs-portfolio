@@ -7,23 +7,23 @@ const CARDS_KO = [
     emoji: "🏦",
     label: "빠른 실무 경험",
     content:
-      "25살에 첫 실무를 시작하여\nKB 국민은행에서 4년간 AI 서비스를 개발·운영하고 있습니다.",
+      "25살에 첫 실무를 시작했고,\nKB국민은행에서 4년간 AI 서비스를 개발·운영했습니다.",
     accent: "#378ADD",
     accentBg: "#E6F1FB",
   },
   {
     emoji: "🤖",
-    label: "대규모 대고객서비스",
+    label: "서비스 규모와 담당 업무",
     content:
-      "일 트래픽 5만건 이상의\nKB 챗봇 기반 서비스 \n및 KB 화상상담시스템의\n개발 업무를 수행하였습니다.",
+      "일 트래픽 5만 건 이상의 KB 챗봇 서비스에서\n영상처리 서버와 학습데이터를 관리·개선하고,\n클라우드 서버 운영을 담당했습니다.",
     accent: "#7F77DD",
     accentBg: "#EEEDFE",
   },
   {
     emoji: "🏆",
-    label: "열정가",
+    label: "도전과 수상",
     content:
-      "30번이 넘게 공모전을 도전하며\n수많은 실패를 경험하고\n새로운 도전에 재미를\n붙이게 되었습니다.",
+      "공모전과 프로젝트에 30회 이상 도전했고,\n10회 이상 수상한 경험이 있습니다.",
     accent: "#EF9F27",
     accentBg: "#FAEEDA",
   },
@@ -50,15 +50,15 @@ const CARDS_EN = [
     emoji: "🤖",
     label: "Large-scale Customer Service",
     content:
-      "Built and operated KB's chatbot,\ncallbot and video consultation systems\nserving over 50,000 requests per day.",
+      "On KB chatbot services with more than\n50,000 requests in daily traffic, I managed\nvideo-processing servers, improved training data,\nand handled cloud server operations.",
     accent: "#7F77DD",
     accentBg: "#EEEDFE",
   },
   {
     emoji: "🏆",
-    label: "Driven by Curiosity",
+    label: "Challenges and Awards",
     content:
-      "A 4.4/4.5 major GPA, along with\nlab research, work-study programs,\ninternships and competitions —\nalways aiming for results worth showing.",
+      "I took on more than 30 competitions\nand project challenges, and received\n10+ awards along the way.",
     accent: "#EF9F27",
     accentBg: "#FAEEDA",
   },
