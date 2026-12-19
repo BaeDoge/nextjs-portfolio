@@ -42,7 +42,7 @@ tag: "Enterprise AI / Data Platform"
 <MetricRow
   items={[
     { value: "2명", label: "개발 인원" },
-    { value: "절반", label: "도입 후 운영 담당 인원" }
+    { value: "14명 → 7명", label: "운영 담당 인원" }
   ]}
 />
 
@@ -98,32 +98,13 @@ tag: "Enterprise AI / Data Platform"
 
 ## 시스템 구성
 
-~~~text
-운영 담당자
-    │
-    ▼
-운영 웹 UI (HTMX / JavaScript)
-    │
-    ▼
-FastAPI 웹/API 서버
-    ├── 학습데이터 및 대화 로그
-    │     ├── MySQL
-    │     └── Redis
-    ├── ETL 및 운영 배치
-    └── 임베딩 분석 요청
-              │
-              ▼
-       별도 FastAPI 추론 서버
-              ├── Sentence Transformers
-              ├── FAISS 유사 질의 검색
-              └── UMAP 임베딩 시각화
-~~~
+![AI 학습관리 플랫폼 아키텍처](/projects/ai-lms-platform/architecture.svg)
 
 ## 프로젝트 결과
 
 | 항목 | 개선 내용 |
 | --- | --- |
-| 운영 관리 | 실제 운영 담당 인원이 기존의 절반으로 감소 |
+| 운영 관리 | 실제 운영 담당 인원이 14명에서 7명으로 감소 |
 | 데이터 관리 | 여러 상담 채널의 학습데이터와 대화 로그를 공통 기준으로 관리 |
 | 변경 이력 | 학습데이터 변경과 승인 흐름을 한곳에서 확인 |
 | 질의 분석 | 유사 질의, 학습 의도 정합성 및 부적정 질의 분석 지원 |

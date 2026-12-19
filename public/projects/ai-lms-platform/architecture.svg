@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" role="img" aria-labelledby="title desc">
+<title id="title">AI Learning Management Platform Architecture</title>
+<desc id="desc">Operations UI, FastAPI application, data storage and batch processing, and a separate embedding inference service.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101b32"/><stop offset="1" stop-color="#182742"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity=".22"/></filter>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#8da7ce"/></marker>
+<style>
+.heading{font:700 25px Arial,sans-serif;fill:#f8fafc}.sub{font:400 15px Arial,sans-serif;fill:#a9bbd4}.box{fill:#1f3453;stroke:#476488;stroke-width:1.5}.box2{fill:#202d4b;stroke:#6756a1;stroke-width:1.5}.h{font:650 18px Arial,sans-serif;fill:#f8fafc}.p{font:400 14px Arial,sans-serif;fill:#c7d4e7}.tag{font:600 12px Arial,sans-serif;fill:#b8cced;letter-spacing:1px}.line{fill:none;stroke:#8da7ce;stroke-width:2.5;marker-end:url(#arrow)}.muted{font:400 13px Arial,sans-serif;fill:#a3b6d0}
+</style></defs>
+<rect width="1440" height="780" rx="28" fill="url(#bg)"/>
+<text x="72" y="68" class="tag">SYSTEM OVERVIEW</text><text x="72" y="108" class="heading">AI Learning Management Platform</text><text x="72" y="137" class="sub">Shared training-data operations, query analytics and embedding-based validation</text>
+<g filter="url(#shadow)">
+<rect x="72" y="190" width="260" height="118" rx="18" class="box"/><text x="98" y="228" class="tag">OPERATORS</text><text x="98" y="262" class="h">Operations team</text><text x="98" y="286" class="p">Data review and analysis</text>
+<rect x="420" y="190" width="300" height="118" rx="18" fill="url(#blue)"/><text x="448" y="228" class="tag">WEB INTERFACE</text><text x="448" y="262" class="h">HTMX / JavaScript</text><text x="448" y="286" class="p">Tables, charts and admin screens</text>
+<rect x="808" y="190" width="300" height="118" rx="18" class="box"/><text x="836" y="228" class="tag">APPLICATION</text><text x="836" y="262" class="h">FastAPI web / API</text><text x="836" y="286" class="p">Management and analysis requests</text></g>
+<path d="M332 249H412" class="line"/><path d="M720 249H800" class="line"/><path d="M958 308V360H330V404" class="line"/>
+<g filter="url(#shadow)">
+<rect x="72" y="420" width="510" height="250" rx="18" class="box"/><text x="102" y="460" class="tag">DATA &amp; OPERATIONS</text><text x="102" y="496" class="h">Shared channel data</text>
+<rect x="102" y="524" width="208" height="102" rx="12" fill="#29466b" stroke="#5b7ba3"/><text x="124" y="560" class="h">MySQL</text><text x="124" y="586" class="p">Training data &amp; logs</text>
+<rect x="332" y="524" width="220" height="102" rx="12" fill="#29466b" stroke="#5b7ba3"/><text x="354" y="560" class="h">Redis</text><text x="354" y="586" class="p">Cache &amp; job status</text>
+<rect x="632" y="420" width="240" height="250" rx="18" class="box"/><text x="660" y="460" class="tag">BATCH SERVICE</text><text x="660" y="496" class="h">ETL &amp; scheduled jobs</text><text x="660" y="540" class="p">• Channel data loading</text><text x="660" y="570" class="p">• Consistency checks</text><text x="660" y="600" class="p">• Embedding cache</text><text x="660" y="630" class="p">• Job locks &amp; health</text>
+<rect x="922" y="420" width="446" height="250" rx="18" class="box2"/><text x="950" y="460" class="tag">SEPARATE INFERENCE SERVICE</text><text x="950" y="496" class="h">FastAPI + Sentence Transformers</text>
+<rect x="950" y="524" width="184" height="102" rx="12" fill="#44356e" stroke="#8b75c6"/><text x="970" y="560" class="h">FAISS</text><text x="970" y="586" class="p">Similar-query search</text>
+<rect x="1152" y="524" width="188" height="102" rx="12" fill="#44356e" stroke="#8b75c6"/><text x="1172" y="560" class="h">UMAP</text><text x="1172" y="586" class="p">Embedding map</text></g>
+<path d="M582 548H624" class="line"/><path d="M872 548H914" class="line"/>
+<text x="72" y="730" class="muted">The web application, batch workload and embedding inference are separated by role.</text></svg>

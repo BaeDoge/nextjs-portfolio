@@ -42,7 +42,7 @@ This was a two-person development project with one junior developer. I was respo
 <MetricRow
   items={[
     { value: "2", label: "Developers on the project" },
-    { value: "Half", label: "Operational staff after launch" }
+    { value: "14 → 7", label: "Operational staff" }
   ]}
 />
 
@@ -98,32 +98,13 @@ During the transition to generative chatbots, operators needed to review legacy 
 
 ## System overview
 
-~~~text
-Operations team
-    │
-    ▼
-Operations UI (HTMX / JavaScript)
-    │
-    ▼
-FastAPI web/API service
-    ├── Training data and conversation logs
-    │     ├── MySQL
-    │     └── Redis
-    ├── ETL and operational batch jobs
-    └── Embedding analysis requests
-              │
-              ▼
-       Separate FastAPI inference service
-              ├── Sentence Transformers
-              ├── FAISS similar-query search
-              └── UMAP embedding visualisation
-~~~
+![AI learning management platform architecture](/projects/ai-lms-platform/architecture.svg)
 
 ## Results
 
 | Area | Improvement |
 | --- | --- |
-| Operations | The number of operational staff was reduced to half of the previous level |
+| Operations | Operational staffing decreased from 14 people to 7 |
 | Data management | Training data and conversation logs across channels managed under shared standards |
 | Change history | Training-data changes and approval workflows reviewed in one place |
 | Query analytics | Similar queries, training-intent consistency, and inappropriate queries analysed |
