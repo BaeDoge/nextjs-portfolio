@@ -158,7 +158,7 @@ const about: About = {
           <>
             <span data-experience-date>2022.12~2024.09</span>
             <strong data-experience-title>금융AI센터 — 실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
-            프로젝트 팀 11~20명 규모로, NLP·Vision·Hub 서버의 개발과 유지보수, AWS EKS·Kubernetes 기반 인프라 및 학습데이터 운영을 담당했습니다.
+            프로젝트 팀 11~20명 규모로, 영상처리 서버와 NLP·Vision·Hub 서버의 운영 및 유지보수, 학습데이터 관리·개선, AWS EKS·Kubernetes 기반 클라우드 서버 운영을 담당했습니다.
             <br />
             Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감하고, 내부망 Jira·Jenkins 기반 DevOps 및 CI/CD 파이프라인을 구축했습니다.
             <a href="https://www.etnews.com/20240306000220" target="_blank" rel="noopener noreferrer"
