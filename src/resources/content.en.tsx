@@ -154,7 +154,7 @@ export const aboutEn: About = {
     items: [
       { title: "AI Agent Development Competition", award: "Encouragement Award", year: "2024", org: "KB Kookmin Bank" },
       { title: "Embedded Software Competition", award: "Arcdata CEO Award", year: "2021", org: "Arcdata" },
-      { title: "SK AI Challenge for Our Society", award: "Excellence Award", year: "2021", org: "SK" },
+      { title: "SK AI Challenge for Our Society", award: "3rd Place", year: "2021", org: "SK" },
       { title: "KB Kookmin Bank AI Challenge", award: "Excellence Award", year: "2021", org: "KB Kookmin Bank" },
       { title: "Gyeongsangbuk-do Public Data AI Competition", award: "Excellence Award", year: "2021", org: "Gyeongsangbuk-do" },
       { title: "Korea Coast Guard Data Utilisation Competition", award: "Excellence Award", year: "2021", org: "Korea Coast Guard" },
