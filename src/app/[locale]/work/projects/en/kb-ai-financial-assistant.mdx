@@ -16,17 +16,9 @@ tag: "Financial AI / Cloud Operations"
 
 The KB AI Financial Assistant is a customer-facing service in which a photorealistic avatar talks with customers and answers questions about financial tasks and everyday topics. The service began with a limited set of conversation scenarios, with its available interactions expanded through service operations and training-data improvements.
 
-The project team had 11–20 members. My responsibilities included development and maintenance of the NLP, Vision, and Hub servers, cloud infrastructure operations, and training-data improvements.
+The project team had 11–20 members. My responsibilities included operating and maintaining the video-processing, NLP, Vision, and Hub servers; managing and improving training data; and operating the AWS cloud infrastructure.
 
 The service was introduced at the AI Experience Zone in KB Kookmin Bank's new Yeouido building in 2021 and was later reported in an actual branch environment.
-
-<Figure
-  src="https://newsroom.etomato.com/userfiles/1%285317%29.jpg"
-  alt="Photorealistic AI financial assistant kiosk at a KB Kookmin Bank branch"
-  caption="KB AI Financial Assistant in a branch environment, featured in a June 2022 Newstomato report"
-/>
-
-[Photo source: Newstomato — KB's AI Financial Assistant experiment with a virtual human (Jun 2022)](https://www.newstomato.com/readNewspaper.aspx?no=1126892)
 
 ## Service interface
 
@@ -38,7 +30,15 @@ The service was introduced at the AI Experience Zone in KB Kookmin Bank's new Ye
 
 ## My responsibilities
 
-### 1. Cloud operations and cost optimisation
+### 1. Video-processing server operations
+
+I operated and maintained the video-processing servers and the NLP, Vision, and Hub servers supporting the photorealistic avatar-based financial assistant. I monitored service operation and handled related operational issues.
+
+### 2. Training-data management and improvement
+
+I managed conversation logs and training queries and improved the data based on response issues identified during service operations. This involved reviewing queries and responses used in the live service and maintaining the quality of the training data.
+
+### 3. Cloud operations and cost optimisation
 
 I developed and maintained the NLP, Vision, and Hub servers in AWS and managed the service infrastructure on EKS.
 
@@ -52,7 +52,7 @@ During the first months of operation, I found that some resources remained fully
 
 The cost reduction was achieved through operational changes including Lambda scheduling and HPA.
 
-### 2. DevOps and CI/CD pipeline
+### 4. DevOps and CI/CD pipeline
 
 I built a deployment workflow based on Jira and Jenkins inside the bank's internal network.
 
@@ -67,10 +67,6 @@ I built a deployment workflow based on Jira and Jenkins inside the bank's intern
     Used Kubernetes Rolling Updates to minimise service interruption during releases.
   </Step>
 </Steps>
-
-### 3. Training-data management and service monitoring
-
-I analysed conversation logs and managed training queries that could be used for service-quality improvements. I also reviewed response issues found during operations and supported the accumulation of data needed for continued service improvement.
 
 ## Technology
 
