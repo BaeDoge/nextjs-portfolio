@@ -22,6 +22,17 @@ const nextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      { source: "/blog/troubleshooting-20261126-160252", destination: "/blog/python-mutable-list-hash-key", permanent: true },
+      { source: "/en/blog/troubleshooting-20261126-160252", destination: "/en/blog/python-mutable-list-hash-key", permanent: true },
+      { source: "/blog/troubleshooting-20261126-162135", destination: "/blog/python-nonlocal-closure-variable", permanent: true },
+      { source: "/en/blog/troubleshooting-20261126-162135", destination: "/en/blog/python-nonlocal-closure-variable", permanent: true },
+      { source: "/blog/troubleshooting-20261201-174742", destination: "/blog/keras-string-label-encoding", permanent: true },
+      { source: "/en/blog/troubleshooting-20261201-174742", destination: "/en/blog/keras-string-label-encoding", permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {
