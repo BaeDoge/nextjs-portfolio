@@ -1,44 +1,44 @@
 ---
-title: "[AI] Moving from an ML Chatbot to a Generative AI Chatbot"
+title: "[AI] What I Learned Moving an ML Chatbot to RAG"
 publishedAt: "2026-03-15"
-summary: "A practical comparison of intent-classification chatbots and RAG-based generation, including response evaluation and knowledge management."
+summary: "A practical account of moving from BERT intent classification to RAG, including document parsing, retrieval quality, and side-by-side response review."
 tag: "GenAI"
 ---
 
-## What changed between the two approaches
+The financial chatbot I worked with used a BERT-family model to classify a user's intent and return a predefined answer associated with that intent. This made responses predictable for registered question types. However, differently worded or unseen questions could be misclassified or routed to a fallback response.
 
-The existing ML chatbot used a BERT-family model to classify the user's intent and return a predefined answer associated with that intent. This made responses easier to control, but new expressions or questions outside the trained intents could fail to map to an appropriate answer and fall back to a default response.
+Moving to a generative AI chatbot changed how answers were produced. The new approach retrieved relevant financial documents and used the retrieved content as context for answer generation. It was more flexible about question phrasing, but answer quality became more dependent on retrieval results and the quality of the source documents.
 
-A generative AI chatbot retrieves relevant information from a knowledge base and generates an answer using the retrieved content. It can handle variations in how a question is phrased, but inaccurate retrieval or information that is not present in the source documents can lead to unsupported answers.
+## What changed
 
 | Area | Existing ML chatbot | RAG-based generative chatbot |
 | --- | --- | --- |
-| Question handling | Intent classification | Document retrieval and context interpretation |
-| Answer generation | Predefined answer mapped to an intent | Text generated with retrieved documents as context |
+| Question handling | BERT-based intent classification | Document retrieval and question context |
+| Answer generation | Predefined answer mapped to an intent | Answer generated using retrieved documents |
 | Knowledge updates | Update intent/answer data and retrain when needed | Update source documents and the retrieval index |
-| Common failure modes | Intent misclassification, unknown intent | Retrieval misses, conflicting documents, hallucination |
-| Evaluation focus | Classification and answer mapping | Retrieval evidence and generated answer together |
+| Common issues to check | Intent misclassification, unknown questions | Retrieval misses, parsing errors, unsupported generation |
+| Quality review | Intent classification and answer mapping | Retrieval evidence and generated answer together |
 
-## What mattered during the transition
+## Document quality had to come first
 
-### Check retrieval before generation
+One part of the transition involved preparing financial documents for retrieval. Product guides and internal manuals can contain complex tables, numbered clauses, and layouts where headings and body text are closely related. If a parser misses information in a table or an image, the retrieval stage may omit a condition or combine unrelated items.
 
-Evaluating the generated answer alone is not enough in a RAG system. It is also necessary to check whether the retrieved documents are relevant and whether they contain enough information to answer the question. When the evidence is insufficient, the system should use a fallback rather than return an unsupported answer.
+To address this, I developed a document parser using Qwen3-VL. It reads the visual structure of PDF pages and converts the content into structured HTML. I also added post-processing so that the parsing output could be reviewed. The parser was packaged with Docker so it could run in the internal GPU environment. This work supported the construction of a knowledge base containing more than 5,000 financial documents.
 
-### Maintain the knowledge base
+The main lesson was that changing the embedding model or the generation model cannot compensate for poorly structured source documents. When an answer is wrong, it is important to inspect the parsed source and retrieved passages before assuming that the generation model is the only cause.
 
-If document parsing breaks tables, section numbers, headings, or the relationship between a heading and its content, retrieval quality suffers before generation even begins. Parsing output and chunk boundaries therefore need to be reviewed as part of knowledge-base maintenance.
+## Compare the old and new responses for the same question
 
-### Compare ML and generative responses side by side
+Rather than discarding the existing ML chatbot responses immediately, I added a comparison feature to the AI learning management platform. It allows operations staff to view the old ML response and the generative response for the same question on one screen and review the differences.
 
-When introducing a new answer-generation approach, reviewing only the generative response leaves out a useful baseline. In the AI learning management platform I worked on, I added a function that lets business users review responses from the existing ML chatbot and the generative chatbot for the same query.
+This feature is not an automated evaluation model that determines which chatbot is more accurate. Its purpose is to help reviewers spot changes from the existing answer, responses that do not match the retrieved evidence, and questions that need further investigation.
 
-### Use different evaluation criteria
+A fluent sentence is not enough to establish that a generative answer is suitable. Reviewers also need to check whether it addresses the question, whether the retrieved financial document supports it, and whether any conditions or exceptions in the source have been omitted. When relevant evidence is unavailable, routing the question to a fallback is preferable to inventing an answer.
 
-Intent-classification accuracy and the quality of a generated answer are not interchangeable metrics. A generative response needs to be reviewed for whether it answers the question, whether it is supported by retrieved evidence, whether it omits conditions in financial documents, and whether it handles missing evidence appropriately.
+## What I took from the transition
 
-## Takeaway
+Moving from an ML chatbot to a generative AI chatbot involved more than replacing one model with another. The earlier workflow focused largely on intent classification and answer mapping. The RAG workflow also required attention to document collection and parsing, retrieval results, and generated responses.
 
-Moving from an ML chatbot to generative AI involved more than replacing one model with another. Document quality, retrieval relevance, and a review process for generated answers all needed to be considered together.
+My work included improving the document parser, maintaining the knowledge base, and adding an operations feature to compare existing ML responses with generative responses. When an answer was incorrect, tracing the issue back through the source document and retrieval stages was just as important as reviewing the model output.
 
-In the work I contributed to, the ability to compare generative responses with existing ML responses and manage the supporting knowledge and evaluation data was an important part of the transition.
+I have not included response-time or accuracy-improvement figures here. Without a documented evaluation dataset and consistent measurement conditions, numerical claims could overstate the effect of the transition. Those figures should be added only when the evaluation results and criteria are available.
