@@ -3,7 +3,6 @@ import { Column, Text } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
 import { getLocale } from "next-intl/server";
 import {
-  FEATURED_PROJECTS,
   isFeaturedProject,
   isIndividualCompetitionProject,
   isPersonalProject,
@@ -44,7 +43,9 @@ export async function Projects({ range, exclude, include, compact = false, categ
     allProjects = allProjects.filter((post) => !excluded.has(post.slug));
   }
 
-  const sortedProjects = sortProjectsByPriority(allProjects);
+  const sortedProjects = include?.length
+    ? [...allProjects].sort((a, b) => include.indexOf(a.slug) - include.indexOf(b.slug))
+    : sortProjectsByPriority(allProjects);
   const rangedProjects = range
     ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
     : sortedProjects;

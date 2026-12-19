@@ -23,6 +23,7 @@ import { Metadata } from "next";
 import { Projects } from "@/components/work/Projects";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { getRelatedProjectSlugs } from "@/resources/project-categories";
 
 export async function generateStaticParams() {
   const posts = getPosts("work");
@@ -143,9 +144,9 @@ export default async function Project({
       <Column fillWidth gap="40" horizontal="center" marginTop="40">
         <Line maxWidth="40" />
         <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-          Related projects
+          {locale === "en" ? "Related projects" : "관련 프로젝트"}
         </Heading>
-        <Projects exclude={[post.slug]} range={[2]} />
+        <Projects include={getRelatedProjectSlugs(post.slug)} exclude={[post.slug]} compact />
       </Column>
       <ScrollToHash />
     </Column>
