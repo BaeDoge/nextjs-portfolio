@@ -44,7 +44,7 @@ The Work page presents these projects first, in a deliberate order, before indep
 7. [Aerial Image Semantic Segmentation](https://baeseungho.vercel.app/en/work/aerial_segmentation)
 8. [ADHD Prediction with Deep Learning](https://baeseungho.vercel.app/en/work/adhd-prediction)
 
-## Selected personal projects
+## Personal projects
 
 Projects outside the professional-project list are presented as independent engineering work, research, and automation tools.
 
@@ -62,10 +62,18 @@ Projects outside the professional-project list are presented as independent engi
 | [Team Calendar](https://github.com/BaeDoge/python-share-calender) | Shared team calendar, to-do, and work-document platform |
 | [Knowledge Vault](https://github.com/BaeDoge/python-knowledge-store) | Searchable knowledge base using FastAPI and SQLite FTS5 |
 | [Music Library](https://github.com/BaeDoge/python-youtube-audio-library-crawler) | Music catalog and duration-based background-music mixer |
-| [Deep Learning Toothbrushing Analysis](https://baeseungho.vercel.app/en/work/embedded_software) | Embedded computer-vision project analysing brushing direction and missed areas |
-| [KB Future Finance AI Challenge](https://baeseungho.vercel.app/en/work/kb_ai_financial_competion) | Student competition project for an AI-assisted smart teller machine experience |
-| [SK AI Challenge](https://baeseungho.vercel.app/en/work/sk-ai-challenge) | Semi-supervised object detection for autonomous-driving camera images |
 
+
+
+
+
+## Competitions
+
+| Participation | Project | Description |
+| --- | --- | --- |
+| Team | [KB Future Finance AI Challenge](https://baeseungho.vercel.app/en/work/kb_ai_financial_competion) | Student team project exploring an AI-assisted smart teller machine experience |
+| Team | [Embedded Software Competition](https://baeseungho.vercel.app/en/work/embedded_software) | Four-person team project using an embedded board and LSTM to analyse brushing direction and missed areas; received the Arcdata CEO Award |
+| Individual | [SK AI Challenge](https://baeseungho.vercel.app/en/work/sk-ai-challenge) | Semi-supervised object detection for autonomous-driving camera images |
 
 ## Technology
 
@@ -143,7 +151,7 @@ Project pages are written as MDX files:
 - Korean: src/app/[locale]/work/projects/<slug>.mdx
 - English: src/app/[locale]/work/projects/en/<slug>.mdx
 
-Use the same filename in both locations so the locale switcher can find the translated page. Frontmatter supports title, publishedAt, summary, images, tag, and link. The Work page reads project entries from these files, prioritising selected professional projects before personal projects.
+Use the same filename in both locations so the locale switcher can find the translated page. Frontmatter supports title, publishedAt, summary, images, tag, and link. The Work page separates professional projects, team and individual competitions, and independent personal projects.
 
 The MDX renderer supports reusable components such as Feedback, Table, AccordionGroup, TechStack, MetricRow, CalloutBox, and ImageGrid.
 
