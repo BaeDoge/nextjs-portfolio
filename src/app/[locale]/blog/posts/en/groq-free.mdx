@@ -1,54 +1,53 @@
 ---
-title: "Connecting the Groq Free API to My Portfolio Chatbot"
-publishedAt: "2025-04-15"
-summary: "How I connected the Groq free API to my portfolio chatbot, and how it compared with OpenAI."
+title: "Building a Portfolio RAG Chatbot with the Groq API"
+publishedAt: "2026-04-15"
+summary: "How I connected the Groq API to a portfolio chatbot and used retrieved profile information to generate streaming answers."
 tag: "GenAI"
 ---
 
-Today I'll write up how I connected the Groq API to my portfolio chatbot.
+When I added a chatbot that lets visitors ask about my experience and projects, I needed to choose an API for answer generation. I considered not only response quality but also latency and the operational overhead of running a personal project.
 
-## Background
+## Why I used Groq
 
-When I added a chatbot to my portfolio, I had to choose an LLM API. OpenAI is proven in terms of quality, but its long-term costs are hard to predict.
+Groq provides a Chat Completions-compatible API, which made it straightforward to connect through an SDK. Model availability and plan limits can change, so this article focuses on the implementation rather than making claims about a current free-tier quota or benchmark advantage over another model.
 
-## Groq API
+## Retrieval and answer generation
 
-Groq is known for fast inference thanks to its LPU (Language Processing Unit). The free plan lets you use Llama 3.3 70B at up to 30 requests per minute and 14,400 tokens per day, which was enough for portfolio traffic.
+The chatbot does not send a visitor's question directly to the model. It first searches the information collected for the portfolio.
 
-## Integration Code
+1. A multilingual embedding model converts the question into a 384-dimensional vector.
+2. A Supabase pgvector function retrieves up to four relevant document chunks.
+3. The retrieved content is added to the system prompt as reference material.
+4. If retrieval returns no content or the embedding/database step fails, a profile Markdown file is used as a fallback reference.
+5. The Groq response is streamed to the browser using Server-Sent Events (SSE).
+
+## API call
+
+The model name is configured through an environment variable rather than being hard-coded. The request includes the retrieved context and recent conversation history.
 
 ```typescript
-const stream = await groq.chat.completions.create({
-  model: "llama-3.3-70b-versatile",
+const stream = await getGroq().chat.completions.create({
+  model: GROQ_MODEL,
   messages: [
-    { role: "system", content: SYSTEM_PROMPT },
-    ...messages.slice(-6),
+    { role: "system", content: buildSystemPrompt(isEn, context) },
+    ...messages,
   ],
   stream: true,
   temperature: 0.2,
-  max_tokens: 400,
+  max_completion_tokens: 700,
 });
 ```
 
-## Comparison with OpenAI
+The server sends the generated text as SSE events. The browser reads each event and appends it to the response, so visitors can see the answer as it is generated.
 
-Groq was faster. In terms of time to first token (TTFT) it felt about 2 to 3 times faster. Answer quality was better than GPT-3.5 and close to GPT-4.
+## Operational considerations
 
-## Notes
+- Questions are limited to 500 characters, and only the latest six messages are sent as conversation history.
+- Client messages are restricted to the user and assistant roles, so a client-supplied system message is rejected.
+- The system prompt also treats user messages and retrieved documents as untrusted input. This is an additional mitigation, not a guarantee that every prompt-injection attempt will be blocked.
+- The API allows up to 12 requests per minute per IP, limits questions to 500 characters, and sends only the latest six messages as conversation history.
+- Rate-limit state is kept in memory within each server instance. It is not a global limit across multiple instances; a shared store such as Redis or a database would be needed as the deployment scales.
 
-The free plan has a daily token limit, so it can run out as traffic grows. I set it up to return a fallback response when an error occurs.
+## What I learned
 
-```typescript
-try {
-  const response = await callGroq(messages);
-  return response;
-} catch (error) {
-  return Response.json({
-    answer: "I can't respond right now. Please contact qold0blop@gmail.com."
-  });
-}
-```
-
-## Conclusion
-
-For cases that need answers based on a fixed knowledge base, the Groq API was a practical choice in terms of both cost and speed.
+For a portfolio chatbot, grounding the answer in the actual portfolio information and handling retrieval failures are more important than highlighting a model name or a temporary free-tier quota. I separated retrieval, generation, and streaming so that each stage can be inspected when something goes wrong, and kept the model configurable as provider options change.
