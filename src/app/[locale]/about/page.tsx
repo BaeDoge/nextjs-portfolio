@@ -283,7 +283,7 @@ export default async function About() {
                             <Media
                               enlarge
                               radius="m"
-                              sizes={image.width.toString()}
+                              sizes={`${image.width}px`}
                               alt={image.alt}
                               src={image.src}
                             />
@@ -367,7 +367,7 @@ export default async function About() {
                             <Media
                               enlarge
                               radius="m"
-                              sizes={image.width.toString()}
+                              sizes={`${image.width}px`}
                               alt={image.alt}
                               src={image.src}
                             />
