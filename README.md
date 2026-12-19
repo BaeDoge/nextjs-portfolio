@@ -25,7 +25,7 @@ An example of a technical article page within the portfolio.
 
 ## What you can explore
 
-- **About:** Professional experience, education, technical skills, awards, and publications
+- **About:** Professional experience, education, technical skills, awards, and research / conference-paper experience
 - **Work:** Project write-ups covering production AI services and independent projects
 - **Blog:** Technical notes and articles
 - **Gallery:** Selected project and event highlights
