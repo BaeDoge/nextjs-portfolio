@@ -153,6 +153,53 @@ function createHR() {
   return <Row fillWidth horizontal="center"><Line maxWidth="40" /></Row>;
 }
 
+function createTable({ children }: { children: ReactNode }) {
+  return (
+    <div style={{ width: "100%", overflowX: "auto", marginTop: 16, marginBottom: 20 }}>
+      <table style={{
+        width: "100%",
+        minWidth: 480,
+        borderCollapse: "collapse",
+        fontSize: 13,
+        lineHeight: 1.7,
+        color: "var(--neutral-on-background-medium)",
+      }}>
+        {children}
+      </table>
+    </div>
+  );
+}
+
+function createTableHeadCell({ children }: { children: ReactNode }) {
+  return (
+    <th style={{
+      padding: "10px 12px",
+      textAlign: "left",
+      verticalAlign: "top",
+      fontWeight: 600,
+      color: "var(--neutral-on-background-strong)",
+      background: "var(--neutral-alpha-weak)",
+      borderBottom: "1px solid var(--neutral-alpha-medium)",
+      whiteSpace: "nowrap",
+    }}>
+      {children}
+    </th>
+  );
+}
+
+function createTableCell({ children }: { children: ReactNode }) {
+  return (
+    <td style={{
+      padding: "10px 12px",
+      textAlign: "left",
+      verticalAlign: "top",
+      borderBottom: "1px solid var(--neutral-alpha-medium)",
+    }}>
+      {children}
+    </td>
+  );
+}
+
 const components = {
   p: createParagraph as any,
   h1: createHeading("h1") as any,
@@ -169,6 +216,9 @@ const components = {
   ul: createList("ul") as any,
   li: createListItem as any,
   hr: createHR as any,
+  table: createTable as any,
+  th: createTableHeadCell as any,
+  td: createTableCell as any,
   Heading,
   Text,
   CodeBlock,
