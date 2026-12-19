@@ -1,57 +1,44 @@
 ---
-title: "Moving from an ML Chatbot to an LLM Chatbot"
+title: "[AI] Moving from an ML Chatbot to a Generative AI Chatbot"
 publishedAt: "2026-03-15"
-summary: "What I found while moving a rule-based ML chatbot to an LLM and RAG architecture."
+summary: "A practical comparison of intent-classification chatbots and RAG-based generation, including response evaluation and knowledge management."
 tag: "GenAI"
 ---
 
-<Feedback
-  icon
-  variant="success"
-  title="Summary"
-  description="What I found while moving from an ML chatbot to an LLM chatbot"
-/>
+## What changed between the two approaches
 
-## Overview
+The existing ML chatbot used a BERT-family model to classify the user's intent and return a predefined answer associated with that intent. This made responses easier to control, but new expressions or questions outside the trained intents could fail to map to an appropriate answer and fall back to a default response.
 
-At KB Kookmin Bank I worked on moving an existing ML-based chatbot to generative AI. The existing chatbot gave rule-based answers driven by an in-house BERT model.
+A generative AI chatbot retrieves relevant information from a knowledge base and generates an answer using the retrieved content. It can handle variations in how a question is phrased, but inaccurate retrieval or information that is not present in the source documents can lead to unsupported answers.
 
-## Characteristics of the Existing ML Chatbot
+| Area | Existing ML chatbot | RAG-based generative chatbot |
+| --- | --- | --- |
+| Question handling | Intent classification | Document retrieval and context interpretation |
+| Answer generation | Predefined answer mapped to an intent | Text generated with retrieved documents as context |
+| Knowledge updates | Update intent/answer data and retrain when needed | Update source documents and the retrieval index |
+| Common failure modes | Intent misclassification, unknown intent | Retrieval misses, conflicting documents, hallucination |
+| Evaluation focus | Classification and answer mapping | Retrieval evidence and generated answer together |
 
-An ML chatbot only serves pre-built answers, so its responses are highly predictable. The limitation is that expressions not in the training data fall back to a default response, and even a similar intent is classified as a separate intent if it is phrased differently.
+## What mattered during the transition
 
-Because a wrong answer carries a large risk in financial services, keeping the existing predictability as much as possible was a key criterion during the transition.
+### Check retrieval before generation
 
-<Table
-  data={{
-    headers: [
-      { content: "Item", key: "item" },
-      { content: "ML chatbot", key: "ml" },
-      { content: "LLM chatbot", key: "llm" }
-    ],
-    rows: [
-      ["Response predictability", "High", "Low"],
-      ["Response speed", "Fast (tens of ms)", "Slow (a few seconds)"],
-      ["Operating cost", "Low", "High"],
-      ["Handling unseen queries", "Fails", "Can handle"]
-    ]
-  }}
-/>
+Evaluating the generated answer alone is not enough in a RAG system. It is also necessary to check whether the retrieved documents are relevant and whether they contain enough information to answer the question. When the evidence is insufficient, the system should use a fallback rather than return an unsupported answer.
 
-## What I Found During the Transition
+### Maintain the knowledge base
 
-**Handling hallucinations**
+If document parsing breaks tables, section numbers, headings, or the relationship between a heading and its content, retrieval quality suffers before generation even begins. Parsing output and chunk boundaries therefore need to be reviewed as part of knowledge-base maintenance.
 
-When retrieval similarity is low, I set a threshold so that the LLM answer is not used and the system falls back instead.
+### Compare ML and generative responses side by side
 
-**Prompt management**
+When introducing a new answer-generation approach, reviewing only the generative response leaves out a useful baseline. In the AI learning management platform I worked on, I added a function that lets business users review responses from the existing ML chatbot and the generative chatbot for the same query.
 
-I wrote the system prompt strictly so that the model answers only within the information retrieved from the knowledge base.
+### Use different evaluation criteria
 
-**Response speed**
+Intent-classification accuracy and the quality of a generated answer are not interchangeable metrics. A generative response needs to be reviewed for whether it answers the question, whether it is supported by retrieved evidence, whether it omits conditions in financial documents, and whether it handles missing evidence appropriately.
 
-Instead of generating the full response and returning it at once, I streamed the output, which improved the perceived response speed.
+## Takeaway
 
-## Conclusion
+Moving from an ML chatbot to generative AI involved more than replacing one model with another. Document quality, retrieval relevance, and a review process for generated answers all needed to be considered together.
 
-The LLM transition improved how well the chatbot handles queries it could not process before, but verifying the consistency of its answers became even more important. Currently we run ML and LLM together depending on the situation.
+In the work I contributed to, the ability to compare generative responses with existing ML responses and manage the supporting knowledge and evaluation data was an important part of the transition.
