@@ -17,6 +17,7 @@ import { getHomeText } from "@/resources/i18n-content";
 import { getLocale } from "next-intl/server";
 import { Projects } from "@/components/work/Projects";
 import { Posts } from "@/components/blog/Posts";
+import { FEATURED_POST_SLUGS } from "@/resources/blog-featured";
 import Timeline from "@/components/Timeline";
 import CasualIntroSection from "@/components/CasualIntroSection";
 import ContactChallenge from "@/components/ContactChallenge";
@@ -288,11 +289,11 @@ export default async function Home() {
             <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
               <Row flex={1} paddingLeft="l" paddingTop="24">
                 <Heading as="h2" variant="display-strong-xs" wrap="balance">
-                  {isEn ? "Recent Posts" : "최근 블로그 글"}
+                  {isEn ? "Selected Articles" : "주요 블로그 글"}
                 </Heading>
               </Row>
               <Row flex={3} paddingX="20">
-                <Posts range={[1, 2]} columns="2" />
+                <Posts range={[1, 2]} columns="2" pinnedSlugs={FEATURED_POST_SLUGS} />
               </Row>
             </Row>
             <Row fillWidth paddingLeft="64" horizontal="end">
