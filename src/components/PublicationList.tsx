@@ -1,16 +1,22 @@
 // src/components/PublicationList.tsx
 "use client";
 import { useState } from "react";
+import { useLocale } from "next-intl";
 
 interface Publication {
   title: string;
   titleEn?: string;
   venue: string;
+  venueEn?: string;
   year: string;
   authors: string;
+  authorsEn?: string;
   abstract: string;
+  abstractEn?: string;
   keywords?: string[];
+  keywordsEn?: string[];
   award?: string;
+  awardEn?: string;
   // public/paper/ 폴더 이미지 경로
   paperImages?: string[];
 }
@@ -20,6 +26,10 @@ const PUBLICATIONS: Publication[] = [
     title: "STM 이용 확대를 위한 신기술 활용 방안",
     titleEn: "New Technology Utilization to Expand the Use of STM",
     venue: "한국지능정보시스템학회",
+    venueEn: "Korean Intelligent Information Systems Society",
+    authorsEn: "Seung Ho Bae and collaborators (KB Kookmin Bank)",
+    abstractEn: "A study on improving access to smart teller machines through age-tailored home screens and embedded chatbots, while considering gaze tracking and facial-similarity assistance for security.",
+    keywordsEn: ["Vision", "Smart Teller Machine", "Shoulder-Surfing Prevention"],
     year: "2023",
     authors: "배승호, KB국민은행",
     abstract: "연령별 맞춤형 메인 페이지 구성과 챗봇 내재화를 통해 접근성을 높이고, 시선 추적 기술 기반의 숄더서핑 방지 및 안면 유사도 보조 시스템을 도입하여 보안 불안감을 해소함으로써 이용 만족도를 향상",
@@ -30,6 +40,10 @@ const PUBLICATIONS: Publication[] = [
     title: "PPG의 형태 및 Time-Domain Attributes를 활용한 딥러닝 기반 혈압 추정 연구",
     titleEn: "Deep learning-based blood pressure estimation using Morphology of PPG signal",
     venue: "한국통신학회",
+    venueEn: "Korea Institute of Communications and Information Sciences",
+    authorsEn: "Seung Ho Bae, Min-seong Kim, Hyun-jeong Lee, and Gyu-hyeong Kim (Yeungnam University / ETRI)",
+    abstractEn: "A three-branch CNN-LSTM model using PPG morphology and time-domain features. The experiment reported an MAE of 8.9248 mmHg on MIMIC-III data.",
+    keywordsEn: ["PPG", "CNN-LSTM", "Blood Pressure Estimation", "MIMIC-III"],
     year: "2022",
     authors: "배승호, 김민성, 이현정, 김규형 (영남대, ETRI)",
     abstract: "PPG 신호의 형태와 시간 영역 특성을 활용한 3-Branch CNN-LSTM 모델. MIMIC-III 기반 MAE 8.924 mmHg 달성. 단일 Branch 대비 약 12% 성능 향상.",
@@ -40,6 +54,19 @@ const PUBLICATIONS: Publication[] = [
     title: "딥러닝 기반 양치질 습관 분석 시스템 개발",
     titleEn: "Brushing Habit Analysis System Based on Deep-Learning",
     venue: "대한임베디드공학회",
+    venueEn: "Korea Institute of Embedded Engineering and Technology",
+    authorsEn: "Seung Ho Bae, Min-su Kim, Seung-pil Jeong, and Yong-wan Park (Yeungnam University / Yeungnam University Medical Center)",
+    abstractEn: "A study combining CNN-based blink detection with Dlib facial landmarks and adaptive-threshold eye tracking. The reported classification rates were 98% for open-eye and 94% for closed-eye samples.",
+    keywordsEn: ["Eye Tracking", "Blink Detection", "CNN", "Adaptive Thresholding"],
+    venueEn: "Korea Institute of Embedded Engineering and Technology",
+    authorsEn: "Seung Ho Bae and Yong-wan Park (Yeungnam University)",
+    abstractEn: "A DeepLab v3+ aerial-image segmentation study combining scribble-based weak supervision, shadow removal, and data augmentation. The reported mIoU improved from approximately 61% to 93%.",
+    keywordsEn: ["DeepLab v3+", "Shadow Removal", "Weak Supervision", "Drone Imagery"],
+    venueEn: "Korea Institute of Embedded Engineering and Technology",
+    authorsEn: "Seung Ho Bae, Chang-han Lim, Chan-ho Lee, Jun-young Ji, and Yong-wan Park (Yeungnam University)",
+    abstractEn: "An embedded-camera brushing analysis prototype that classifies brushing direction with an LSTM, uses 36 MediaPipe landmarks, and visualises areas that may need more attention in a cloud web service.",
+    keywordsEn: ["LSTM", "MediaPipe", "Brushing Habits", "Embedded Systems"],
+    awardEn: "Outstanding Paper Presentation Award",
     year: "2021",
     authors: "배승호, 임창한, 이찬호, 지준영, 박용완 (영남대)",
     abstract: "임베디드 보드 카메라로 양치 영상을 수집하고 LSTM으로 양치 방향 분류. MediaPipe 기반 36개 Landmark 활용. 클라우드 웹 서비스로 미흡 부위 시각화.",
@@ -71,6 +98,10 @@ const PUBLICATIONS: Publication[] = [
     title: "딥러닝 기반 환자 모니터링 시스템",
     titleEn: "Deep Learning-Based Patient Monitoring System",
     venue: "영남대학교 학부 논문",
+    venueEn: "Yeungnam University undergraduate research paper",
+    authorsEn: "Seung Ho Bae, Chang-han Lim, and Yong-wan Park (Yeungnam University)",
+    abstractEn: "A patient-monitoring prototype combining fall, gesture, and wandering detection. The system used Raspberry Pi and TCP-based server processing, with reported recognition rates of 90% for falls and 96% for gestures.",
+    keywordsEn: ["Patient Monitoring", "Fall Detection", "MediaPipe", "TCP"],
     year: "2022",
     authors: "배승호, 임창한, 박용완 (영남대)",
     abstract: "낙상·제스처·배회 감지 AI 시스템. Raspberry PI + 서버 TCP 멀티프로세스. 낙상 90%, 제스처 96% 인식률. 간호사 호출·사진 촬영 제스처 포함.",
@@ -81,6 +112,10 @@ const PUBLICATIONS: Publication[] = [
     title: "비접촉 광학식 주행거리계를 이용한 배관 내부 손상 위치 추정",
     titleEn: "Damage Position Estimation in Pipeline Using Non-Contact Optical Odometer",
     venue: "한국통신학회 동계종합학술발표회",
+    venueEn: "KICS Winter Conference",
+    authorsEn: "Bin Lee, Seung Ho Bae, Chang-han Lim, and Yong-wan Park (Yeungnam University)",
+    abstractEn: "A non-contact optical odometer approach for estimating damage locations inside pipelines, combining a telecentric lens with optical flow to address limitations of contact-based odometers.",
+    keywordsEn: ["Optical Odometer", "Pipeline Inspection", "Optical Flow"],
     year: "2021",
     authors: "이빈, 배승호, 임창한, 박용완 (영남대)",
     abstract: "접촉식 주행거리계의 한계를 보완하는 비접촉 광학식 주행거리계 제안. 텔레센트릭 렌즈 + Optical flow로 배관 내부 손상 위치 추정.",
@@ -133,7 +168,7 @@ function Lightbox({
         {/* 이미지 */}
         <img
           src={images[idx]}
-          alt={`논문 ${idx + 1}`}
+          alt={`Research document ${idx + 1}`}
           style={{
             maxWidth: "85vw", maxHeight: "80vh",
             objectFit: "contain", borderRadius: 8,
@@ -153,7 +188,7 @@ function Lightbox({
                 color: "#fff", cursor: idx === 0 ? "default" : "pointer",
                 fontSize: 13,
               }}
-            >← 이전</button>
+            >{isEn ? "← Previous" : "← 이전"}</button>
 
             <span style={{ color: "rgba(255,255,255,0.6)", fontSize: 12 }}>
               {idx + 1} / {images.length}
@@ -169,7 +204,7 @@ function Lightbox({
                 color: "#fff", cursor: idx === images.length - 1 ? "default" : "pointer",
                 fontSize: 13,
               }}
-            >다음 →</button>
+            >{isEn ? "Next →" : "다음 →"}</button>
           </div>
         )}
       </div>
@@ -178,6 +213,7 @@ function Lightbox({
 }
 
 export default function PublicationList() {
+  const isEn = useLocale() === "en";
   const [expanded, setExpanded] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<{ images: string[]; idx: number } | null>(null);
 
@@ -223,7 +259,7 @@ export default function PublicationList() {
                     fontSize: 10, fontFamily: "monospace",
                     color: "var(--neutral-on-background-weak)",
                   }}>
-                    {pub.venue} · {pub.year}
+                    {isEn ? (pub.venueEn ?? pub.venue) : pub.venue} · {pub.year}
                   </span>
                   {pub.award && (
                     <span style={{
@@ -231,7 +267,7 @@ export default function PublicationList() {
                       background: "#FAEEDA", color: "#854F0B",
                       border: "1px solid #EF9F2733", fontWeight: 500,
                     }}>
-                      🏆 {pub.award}
+                      🏆 {isEn ? (pub.awardEn ?? pub.award) : pub.award}
                     </span>
                   )}
                   {pub.paperImages && pub.paperImages.length > 0 && (
@@ -240,7 +276,7 @@ export default function PublicationList() {
                       background: "#E6F1FB", color: "#185FA5",
                       border: "1px solid #378ADD33",
                     }}>
-                      📄 논문 이미지 {pub.paperImages.length}페이지
+                      📄 {isEn ? `Document images: ${pub.paperImages.length}` : `작성 문서 이미지 ${pub.paperImages.length}페이지`}
                     </span>
                   )}
                 </div>
@@ -251,7 +287,7 @@ export default function PublicationList() {
                   color: "var(--neutral-on-background-strong)",
                   lineHeight: 1.45,
                 }}>
-                  {pub.title}
+                  {isEn ? (pub.titleEn ?? pub.title) : pub.title}
                 </div>
                 {pub.titleEn && (
                   <div style={{
@@ -281,7 +317,7 @@ export default function PublicationList() {
                   fontSize: 11, color: "var(--neutral-on-background-weak)",
                   marginTop: 10, marginBottom: 10,
                 }}>
-                  저자: {pub.authors}
+                  {isEn ? `Contributors: ${pub.authorsEn ?? pub.authors}` : `작성 참여자: ${pub.authors}`}
                 </div>
 
                 {/* 논문 이미지 썸네일 */}
@@ -291,7 +327,7 @@ export default function PublicationList() {
                       fontSize: 11, color: "var(--neutral-on-background-weak)",
                       marginBottom: 6,
                     }}>
-                      논문 원문 (클릭하면 크게 보여요)
+                      {isEn ? "Paper-writing material (select to enlarge)" : "논문 작성 자료 (클릭하면 크게 볼 수 있습니다)"}
                     </div>
                     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                       {pub.paperImages.map((src, pi) => (
@@ -318,7 +354,7 @@ export default function PublicationList() {
                         >
                           <img
                             src={src}
-                            alt={`논문 ${pi + 1}페이지`}
+                            alt={isEn ? `Research document page ${pi + 1}` : `연구 문서 ${pi + 1}페이지`}
                             style={{
                               width: "100%", height: "100%",
                               objectFit: "cover", objectPosition: "top",
@@ -361,13 +397,13 @@ export default function PublicationList() {
                   background: "var(--neutral-alpha-weak)",
                   borderRadius: 8,
                 }}>
-                  {pub.abstract}
+                  {isEn ? (pub.abstractEn ?? pub.abstract) : pub.abstract}
                 </div>
 
                 {/* 키워드 */}
                 {pub.keywords && (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-                    {pub.keywords.map(k => (
+                    {(isEn ? (pub.keywordsEn ?? pub.keywords) : pub.keywords).map(k => (
                       <span key={k} style={{
                         fontSize: 10, padding: "2px 8px", borderRadius: 20,
                         border: "0.5px solid var(--neutral-alpha-medium)",

@@ -381,11 +381,11 @@ export default async function About() {
             </>
           )}
           <Column gap="l" paddingY="xl">
-            <Heading as="h2" variant="display-strong-s">Paper & Research</Heading>
+            <Heading as="h2" variant="display-strong-s">{isEn ? "Research & Paper-Writing Experience" : "학회 논문 작성 및 연구 경험"}</Heading>
             <Text variant="body-default-s" onBackground="neutral-weak">
               {isEn
-                ? "Papers published during my lab research and professional career."
-                : "연구실 및 회사 생활 중 발표한 논문들입니다."}
+                ? "Research topics and paper-writing work I contributed to during university research projects. These are not presented as journal publication records."
+                : "학부 연구와 프로젝트에서 참여한 연구 주제 및 논문 작성 경험입니다. 학술지 게재 실적을 의미하지는 않습니다."}
             </Text>
             <PublicationList />
           </Column>
