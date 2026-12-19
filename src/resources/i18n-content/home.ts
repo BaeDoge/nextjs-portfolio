@@ -19,7 +19,7 @@ export const homeText: Dictionary<HomeText> = {
   ko: {
     title: "배승호's Portfolio",
     description: "AI Platform Engineer로서의 작업을 소개하는 포트폴리오 웹사이트",
-    headline: ["Challenge-Oriented Developer,", "배승호 입니다."],
+    headline: ["금융 서비스를 개발·운영하는", "AI Platform Engineer, 배승호입니다."],
     featured: {
       role: "AI Platform Engineer",
       company: "KB Kookmin Bank",
@@ -29,7 +29,7 @@ export const homeText: Dictionary<HomeText> = {
   en: {
     title: "Seung Ho Bae's Portfolio",
     description: "Portfolio website showcasing my work as an AI Platform Engineer",
-    headline: ["Challenge-Oriented Developer,", "This is Seung Ho Bae."],
+    headline: ["AI Platform Engineer,", "building and operating financial services."],
     featured: {
       role: "AI Platform Engineer",
       company: "KB Kookmin Bank",

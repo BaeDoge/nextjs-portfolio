@@ -55,7 +55,7 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Challenge-Oriented Developer,<br/>배승호 입니다.</>,
+  headline: <>금융 서비스를 개발·운영하는<br/>AI Platform Engineer, 배승호입니다.</>,
   featured: {
     display: true,
     title: (
@@ -126,7 +126,7 @@ const about: About = {
         role: "AI Platform Engineer (대리, 고객컨택혁신부)",
         achievements: [
           <>
-            <span data-experience-date>2026.05~현재</span>
+            <span data-experience-date>2026.05~2026.12</span>
             <strong data-experience-title>KB 화상상담시스템 신규 기능 개발·운영</strong><br/>
             프로젝트 팀 6~10명 규모로, 비대면 영상상담을 통한 금융상품 가입과 관련 금융서비스 제공 채널의 신규 기능 개발 및 운영을 담당합니다.
             <br />
@@ -238,9 +238,9 @@ const about: About = {
         description: (
           <>
             정보통신공학과 학사 졸업 2017.03 – 2023.02 · 전공 GPA <strong>4.46 / 4.5</strong><br/>
-            전체 GPA 4.2 / 4.5<br />
+            전체 GPA 4.21 / 4.5<br />
             전액장학금 (Full-ride scholarship)<br />
-            MCL 학부연구원 · 한국통신학회·대한임베디드공학회 논문 5편 기여<br /><br />
+            MCL 학부연구원 · 학회 논문 작성 및 학술대회 참여 경험<br /><br />
           </>
         ),
       },
@@ -290,7 +290,7 @@ const about: About = {
     title: "Awards",
     items: [
       { title: "AI Agent 개발 경진대회", award: "장려상", year: "2024", org: "KB Kookmin Bank" },
-      { title: "임베디드 SW 경진대회", award: "대표이사상", year: "2021", org: "교육부" },
+      { title: "임베디드 SW 경진대회", award: "아크데이타 대표이사상", year: "2021", org: "아크데이타" },
       { title: "SK AI Challenge for Our Society", award: "우수상", year: "2021", org: "SK" },
       { title: "KB국민은행 AI Challenge", award: "우수상", year: "2021", org: "KB Kookmin Bank",},
       { title: "경상북도 공공데이터 AI 공모전", award: "우수상", year: "2021", org: "경상북도" },

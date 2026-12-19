@@ -8,7 +8,7 @@ const mo = (y: number, m: number) => (y - SY) * 12 + (m - 1);
 const pc = (o: number) => `${(o / TM * 100).toFixed(2)}%`;
 const sp = (s: number, e: number) => `${((e - s) / TM * 100).toFixed(2)}%`;
 // "현재" 표시 위치와 진행 중인 항목의 끝 시점. 달이 바뀌면 이 값만 고칩니다.
-const NOW_YEAR = 2026, NOW_MONTH = 10;
+const NOW_YEAR = 2026, NOW_MONTH = 12;
 const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
 const CATS = [
@@ -63,7 +63,7 @@ export const TIMELINE_ACTS = [
     sy:2022,sm:3,  ey:2022,em:6,  d:"항공 영상 Segmentation · Labeling · 학술발표", dEn:"Aerial image segmentation, labeling and academic presentation",
     g:["Computer Vision","DL"], gEn:["Computer Vision","DL"] },
   { c:"intern", t:"ETRI 연구소 인턴십",  en:"ETRI Research Internship",
-    sy:2022,sm:7,  ey:2022,em:8,  d:"PPG/ECG 기반 혈압 추정 모델 개발, 통신학회 논문 등록", dEn:"PPG/ECG-based blood pressure estimation model; paper registered with KICS",
+    sy:2022,sm:7,  ey:2022,em:8,  d:"PPG/ECG 기반 혈압 추정 모델 개발 및 학술대회 논문 작성", dEn:"Developed a PPG/ECG-based blood pressure estimation model and contributed to conference paper writing",
     g:["ETRI","의료IT융합연구실"], gEn:["ETRI","Medical IT Convergence Lab"] },
   { c:"kb",     t:"금융AI센터 — AI 금융비서", en:"Financial AI Center — AI Financial Assistant",
     sy:2022,sm:12, ey:2024,em:9,  d:"아바타 챗봇 개발·운영 · 클라우드 운영 및 비용 최적화 · CI/CD · 학습데이터 관리", dEn:"Avatar chatbot development and operation, cloud ops and cost optimization, CI/CD, training-data management",

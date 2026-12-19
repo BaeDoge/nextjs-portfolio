@@ -17,9 +17,9 @@ export const homeEn: Home = {
   ...home,
   headline: (
     <>
-      Challenge-Oriented Developer,
+      AI Platform Engineer,
       <br />
-      I&apos;m Seung Ho Bae.
+      building and operating financial services.
     </>
   ),
 };
@@ -52,7 +52,7 @@ export const aboutEn: About = {
         role: "AI Platform Engineer (Senior Associate, Customer Contact Innovation Dept.)",
         achievements: [
           <>
-            <span data-experience-date>May 2026 — Present</span>
+            <span data-experience-date>May 2026 — Dec 2026</span>
             <strong data-experience-title>KB Video Consultation System — Development and Operations</strong>
             <br />
             I develop new features for and operate a video-consultation channel that supports remote financial-product subscriptions and related banking services as part of a 6–10-person project team.
@@ -144,10 +144,10 @@ export const aboutEn: About = {
           <>
             B.S. in Information &amp; Communication Engineering, Mar 2017 – Feb 2023
             <br />
-            GPA 4.46 / 4.5 (Major) · 4.2 / 4.5 (Overall) — full-ride scholarship.
+            GPA 4.46 / 4.5 (Major) · 4.21 / 4.5 (Overall) — full-ride scholarship.
             <br />
-            Undergraduate Researcher at Mobile Communication Lab (MCL), contributing to
-            5 papers with KICS and IEIE.
+            Undergraduate Researcher at Mobile Communication Lab (MCL), with experience in
+            conference paper writing and academic presentations.
           </>
         ),
       },
@@ -162,7 +162,7 @@ export const aboutEn: About = {
     title: "Awards",
     items: [
       { title: "AI Agent Development Competition", award: "Encouragement Award", year: "2024", org: "KB Kookmin Bank" },
-      { title: "Embedded Software Competition", award: "CEO Award", year: "2021", org: "Ministry of Education" },
+      { title: "Embedded Software Competition", award: "Arcdata CEO Award", year: "2021", org: "Arcdata" },
       { title: "SK AI Challenge for Our Society", award: "Excellence Award", year: "2021", org: "SK" },
       { title: "KB Kookmin Bank AI Challenge", award: "Excellence Award", year: "2021", org: "KB Kookmin Bank" },
       { title: "Gyeongsangbuk-do Public Data AI Competition", award: "Excellence Award", year: "2021", org: "Gyeongsangbuk-do" },
