@@ -43,9 +43,10 @@ The server sends the generated text as SSE events. The browser reads each event 
 ## Operational considerations
 
 - Questions are limited to 500 characters, and only the latest six messages are sent as conversation history.
-- The API accepts only user and assistant message roles from the client, preventing the client from supplying its own system message.
-- A request limit and explicit error responses help handle repeated requests and provider failures.
-- The current request limit uses in-memory state within each server instance. It is a lightweight guard, not a global limit across multiple instances; a shared store would be needed for that.
+- Client messages are restricted to the user and assistant roles, so a client-supplied system message is rejected.
+- The system prompt also treats user messages and retrieved documents as untrusted input. This is an additional mitigation, not a guarantee that every prompt-injection attempt will be blocked.
+- The API allows up to 12 requests per minute per IP, limits questions to 500 characters, and sends only the latest six messages as conversation history.
+- Rate-limit state is kept in memory within each server instance. It is not a global limit across multiple instances; a shared store such as Redis or a database would be needed as the deployment scales.
 
 ## What I learned
 
