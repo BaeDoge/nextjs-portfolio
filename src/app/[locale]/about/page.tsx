@@ -457,11 +457,14 @@ export default async function About() {
             <Heading as="h2" variant="display-strong-s">{isEn ? "Technical Skills in Detail" : "기술 스택 상세"}</Heading>
             <Column gap="s">
               {[
-                { area: isEn ? "Languages" : "언어", items: ["Python ★★★", "JavaScript ★★", "C/C++ ★★", "Kotlin ★"] },
-                { area: "AI/ML", items: ["PyTorch", "TensorFlow", "LLM", "Hugging Face", "OpenCV", "RAG"] },
-                { area: isEn ? "Backend" : "백엔드", items: ["Flask", "FastAPI", "REST API", "MySQL"] },
-                { area: isEn ? "Infrastructure" : "인프라", items: ["Kubernetes", "AWS", "Docker", "Jenkins"] },
-                { area: isEn ? "Frontend" : "프론트", items: ["Bootstrap", "HTMX","Next.js","Tailwind CSS"] },
+                {
+                  area: isEn ? "Used at work" : "실무에서 사용",
+                  items: ["Python", "FastAPI", "JavaScript", "HTMX", "MySQL", "Redis", "AWS", "EKS", "Kubernetes", "Docker", "Jenkins", "LLM", "RAG", "Hugging Face", "OpenCV"],
+                },
+                {
+                  area: isEn ? "Personal & research projects" : "개인·연구 프로젝트에서 사용",
+                  items: ["Next.js", "React", "TypeScript", "Flask", "PyTorch", "TensorFlow", "OpenCV", "SQLite", "MongoDB", "C/C++", "Supabase", "GitHub Actions"],
+                },
               ].map((row) => (
                 <Flex key={row.area} gap="m" paddingY="s"
                   borderBottom="neutral-alpha-weak">
