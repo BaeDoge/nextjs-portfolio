@@ -1,7 +1,7 @@
 ---
 title: "PPG-Based Deep Learning Blood Pressure Estimation Model"
 publishedAt: "2022-08-01"
-summary: "A blood pressure estimation model built on 100,000 samples from MIMIC-III"
+summary: "A PPG-based blood pressure estimation experiment using 101,087 MIMIC-III signal segments, with a reported evaluation MAE of 8.9248 mmHg."
 images:
   - "/projects/etri-intern/main.jpg"
   - "/projects/etri-intern/ppg-research.jpg"
@@ -76,8 +76,9 @@ and Branch 3 takes time-domain data extracted with the Heartpy library.
   }}
 />
 
-The improvement was largest when the time-domain branch was added.
-It means blood-pressure-related information that the waveform shape alone misses is contained in the time domain.
+The final model reported an evaluation MAE of **8.9248 mmHg**. This is an experimental result from signal segments extracted from the public MIMIC-III dataset; it does not establish performance in prospective patient measurements or compliance with the AAMI standard.
+
+The improvement was largest when the time-domain branch was added. This suggests that the time domain contains blood-pressure-related information not captured by waveform shape alone.
 
 ## Lesson & Learned
 

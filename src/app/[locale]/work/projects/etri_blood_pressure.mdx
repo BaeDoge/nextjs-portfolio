@@ -1,7 +1,7 @@
 ---
 title: "PPG 기반 딥러닝 혈압 추정 모델"
 publishedAt: "2022-08-01"
-summary: "MIMIC-III 10만 건 데이터로 개발한 혈압 추정 모델"
+summary: "MIMIC-III에서 추출한 생체신호 표본 101,087건으로 실험한 PPG 기반 혈압 추정 모델. 평가 MAE 8.9248 mmHg."
 images:
   - "/projects/etri-intern/main.jpg"
   - "/projects/etri-intern/ppg-research.jpg"
@@ -76,8 +76,9 @@ Branch 3은 Heartpy 라이브러리로 추출한 시간 영역 데이터를 받�
   }}
 />
 
-시간 영역 Branch가 추가됐을 때 개선 폭이 제일 컸습니다.
-파형 형태만으로는 놓치는 혈압 관련 정보가 시간 영역에 담겨있다는 의미입니다.
+최종 모델의 보고된 평가 MAE는 **8.9248 mmHg**입니다. 이는 MIMIC-III 공개 데이터에서 추출한 표본을 이용한 실험 결과이며, 실제 환자를 대상으로 한 전향적 측정이나 AAMI 기준 적합성을 확인한 결과는 아닙니다.
+
+시간 영역 Branch가 추가됐을 때 개선 폭이 제일 컸습니다. 파형 형태만으로는 놓치는 혈압 관련 정보가 시간 영역에 담겨있다는 의미입니다.
 
 ## Lesson & Learned
 

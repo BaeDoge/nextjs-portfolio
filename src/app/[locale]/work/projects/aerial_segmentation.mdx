@@ -1,7 +1,7 @@
 ---
 title: "항공 영상 시멘틱 세그멘테이션 모델"
 publishedAt: "2022-06-01"
-summary: "Qisens AI 인턴십. Scribble 기반 Weakly-Supervised + Shadow Removal + 데이터 증강으로 Accuracy 72% → 97% 달성."
+summary: "Qisens AI 인턴십. Scribble 기반 약지도 학습, 그림자 제거, 데이터 증강을 적용해 mIoU 61.11% → 93.16%로 개선했습니다."
 images:
   - "/projects/qisens/main.jpg"
   - "/projects/qisens/activity.jpg"
@@ -58,6 +58,8 @@ Google Earth에서 직접 수집한 360장으로는 부족했습니다.
 해결: Imgaug 라이브러리로 명암,대비 조절, 좌우,상하 뒤집기 등 증강 적용. **3,000장**으로 확장.
 
 ## 최적화 적용 결과
+
+픽셀 단위 전체 정확도(Accuracy)와 클래스별 IoU의 평균인 mIoU를 구분해 기록했습니다. 아래 표에서 두 지표의 변화를 각각 확인할 수 있습니다.
 
 <Column fillWidth gap="4" marginTop="16">
   <Row fillWidth padding="12" background="neutral-alpha-weak" radius="m-top">

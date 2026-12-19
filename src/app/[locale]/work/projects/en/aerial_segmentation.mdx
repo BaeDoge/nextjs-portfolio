@@ -1,7 +1,7 @@
 ---
 title: "Aerial Image Semantic Segmentation Model"
 publishedAt: "2022-06-01"
-summary: "Qisens AI internship. Raised accuracy from 72% to 97% using scribble-based weakly-supervised learning, shadow removal, and data augmentation."
+summary: "Qisens AI internship. Improved mIoU from 61.11% to 93.16% through scribble-based weak supervision, shadow removal, and data augmentation."
 images:
   - "/projects/qisens/main.jpg"
   - "/projects/qisens/activity.jpg"
@@ -58,6 +58,8 @@ The 360 images I collected from Google Earth were not enough.
 Solution: I used the Imgaug library for augmentation such as brightness and contrast adjustment and horizontal and vertical flips, expanding the set to **3,000 images**.
 
 ## Results of the Optimizations
+
+The table distinguishes pixel-level accuracy from mean Intersection over Union (mIoU), the average IoU across classes. Both metrics are shown separately.
 
 <Column fillWidth gap="4" marginTop="16">
   <Row fillWidth padding="12" background="neutral-alpha-weak" radius="m-top">
