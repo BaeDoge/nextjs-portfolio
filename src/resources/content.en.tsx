@@ -19,13 +19,14 @@ export const homeEn: Home = {
     <>
       AI Platform Engineer,
       <br />
-      building and operating financial services.
+      building AI services for finance.
     </>
   ),
 };
 
 export const aboutEn: About = {
   ...about,
+  description: "AI Platform Engineer at KB Kookmin Bank, working on chatbots, RAG services, and video consultation.",
   calendar: {
     ...about.calendar,
     link: `mailto:${CONTACT_EMAIL}?subject=Reaching out after seeing your portfolio`,
