@@ -186,7 +186,7 @@ export default function HeroStage({ src, videoSrc, name, role }: Props) {
     <div ref={stageRef} className="hero-stage">
       <div ref={tiltRef} className="hero-tilt">
         {/* 사진 / 영상 */}
-        <img src={src} alt={name} className="hero-media" />
+        <img src={src} alt={name} className="hero-media" fetchPriority="high" decoding="async" />
         {videoSrc && (
           <video
             className="hero-media"
