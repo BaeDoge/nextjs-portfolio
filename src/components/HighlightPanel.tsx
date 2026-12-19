@@ -20,7 +20,15 @@ function formatMonth(iso: string, isEn: boolean) {
 
 export default async function HighlightPanel() {
   const { repos } = await getRepos();
-  const originalRepos = repos.filter((repo) => !repo.fork);
+  // 개인 포트폴리오에 소개하지 않기로 한 저장소는 공개 저장소 목록에서도 제외합니다.
+  const excludedRepositories = new Set([
+    "OmniRoute",
+    "python-buyma-management",
+    "nextjs-hotel-platform",
+  ]);
+  const originalRepos = repos.filter(
+    (repo) => !repo.fork && !excludedRepositories.has(repo.name),
+  );
   const isEn = (await getLocale()) === "en";
 
   // 언어 분포 (저장소 수 기준)
