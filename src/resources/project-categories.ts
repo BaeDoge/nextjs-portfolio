@@ -27,8 +27,8 @@ export const FEATURED_PROJECTS = [
   "ai-lms-platform",
   "kb-chatbot-agent",
   "kb-video-consulting",
-  "stay-at",
   "python-issue-crawler",
+  "ai-news-crawler",
 ] as const;
 
 const RELATED_PROJECTS: Record<string, string[]> = {
@@ -40,13 +40,11 @@ const RELATED_PROJECTS: Record<string, string[]> = {
   "etri_blood_pressure": ["aerial_segmentation", "adhd-prediction", "embedded_software"],
   "aerial_segmentation": ["etri_blood_pressure", "adhd-prediction", "embedded_software"],
   "adhd-prediction": ["aerial_segmentation", "etri_blood_pressure", "embedded_software"],
-  "stay-at": ["python-issue-crawler", "ai-news-crawler", "twenty-years-ago"],
   "python-issue-crawler": ["ai-news-crawler", "baejoon-tech-blog", "knowledge-vault"],
   "ai-news-crawler": ["python-issue-crawler", "twenty-years-ago", "baejoon-tech-blog"],
   "baejoon-tech-blog": ["python-issue-crawler", "ai-news-crawler", "twenty-years-ago"],
   "twenty-years-ago": ["ai-news-crawler", "baejoon-tech-blog", "python-issue-crawler"],
-  "knowledge-vault": ["ai-lms-platform", "python-issue-crawler", "stay-at"],
-  "buyma-price-manager": ["python-issue-crawler", "stay-at", "knowledge-vault"],
+  "knowledge-vault": ["ai-lms-platform", "python-issue-crawler"],
   "sk-ai-challenge": ["kb_ai_financial_competion", "embedded_software", "aerial_segmentation"],
   "kb_ai_financial_competion": ["sk-ai-challenge", "embedded_software", "kb-chatbot-agent"],
   "embedded_software": ["aerial_segmentation", "adhd-prediction", "etri_blood_pressure"],
