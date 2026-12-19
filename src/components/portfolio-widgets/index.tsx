@@ -66,81 +66,65 @@ export function StatusBadge() {
 // SKILL_DATA에 항목 추가/수정
 // ══════════════════════════════════════════════════════════════
 const SKILL_DATA = [
-  { name:"Python",     level:100, cat:"Languages",  color:"#378ADD" },
-  { name:"C++",        level:65, cat:"Languages",  color:"#4ed441" },
-  { name:"JavaScript", level:60, cat:"Languages",  color:"#eeb13f" },
-  { name:"Kubernetes", level:80, cat:"Infra",        color:"#326CE5" },
-  { name:"AWS",        level:75, cat:"Infra",        color:"#EF9F27" },
-  { name:"Docker",     level:70, cat:"Infra",        color:"#2496ED" },
-  { name:"LLM",    level:80, cat:"AI/ML",        color:"#EE4C2C" },
-  { name:"Hugging face",  level:75, cat:"AI/ML",        color:"#1D9E75" },
-  { name:"Vision",  level:70, cat:"AI/ML",        color:"#42b6ec" },
-  { name:"HTMX",      level:65, cat:"Frontend",     color:"#61DAFB" },
-  { name:"Next.js",    level:60, cat:"Frontend",     color:"#7F77DD" },
-  { name:"Flask",      level:82, cat:"Backend",      color:"#888780" },
-  { name:"FastAPI",      level:82, cat:"Backend",      color:"#3549f5" },
-  { name:"MySQL",      level:78, cat:"Database",     color:"#D85A30" },
-  { name:"MongoDB",      level:60, cat:"Database",     color:"#e5a691" },
-  { name:"Redis",      level:60, cat:"Database",     color:"#28dd79" },
-  { name:"SQLite",      level:80, cat:"Database",     color:"#51a7f8" },
-  { name:"Gitlab",      level:80, cat:"CI/CD",     color:"#51a7f8" },
-  { name:"Confluence",      level:90, cat:"CI/CD",     color:"#83e749" },
-  { name:"Jenkins",      level:55, cat:"CI/CD",     color:"#fd70be" },
-  { name:"ArgoCD",      level:80, cat:"CI/CD",     color:"#f1ef6e" },
+  { name: "Python", group: "work", area: "언어", areaEn: "Language" },
+  { name: "FastAPI", group: "work", area: "백엔드", areaEn: "Backend" },
+  { name: "HTMX", group: "work", area: "프론트엔드", areaEn: "Frontend" },
+  { name: "JavaScript", group: "work", area: "언어", areaEn: "Language" },
+  { name: "MySQL", group: "work", area: "데이터베이스", areaEn: "Database" },
+  { name: "Redis", group: "work", area: "데이터베이스", areaEn: "Database" },
+  { name: "AWS", group: "work", area: "클라우드", areaEn: "Cloud" },
+  { name: "Kubernetes", group: "work", area: "인프라", areaEn: "Infrastructure" },
+  { name: "Docker", group: "work", area: "인프라", areaEn: "Infrastructure" },
+  { name: "LLM / RAG", group: "work", area: "AI", areaEn: "AI" },
+  { name: "Hugging Face", group: "work", area: "AI", areaEn: "AI" },
+  { name: "Vision", group: "work", area: "AI", areaEn: "AI" },
+  { name: "Jenkins", group: "work", area: "CI/CD", areaEn: "CI/CD" },
+  { name: "GitLab", group: "work", area: "CI/CD", areaEn: "CI/CD" },
+  { name: "Argo CD", group: "work", area: "CI/CD", areaEn: "CI/CD" },
+  { name: "Confluence", group: "work", area: "문서·협업", areaEn: "Documentation" },
+  { name: "Next.js", group: "projects", area: "웹 개발", areaEn: "Web development" },
+  { name: "React", group: "projects", area: "웹 개발", areaEn: "Web development" },
+  { name: "Flask", group: "projects", area: "백엔드", areaEn: "Backend" },
+  { name: "PyTorch", group: "projects", area: "AI 연구", areaEn: "AI research" },
+  { name: "TensorFlow", group: "projects", area: "AI 연구", areaEn: "AI research" },
+  { name: "OpenCV", group: "projects", area: "컴퓨터 비전", areaEn: "Computer vision" },
+  { name: "SQLite", group: "projects", area: "데이터베이스", areaEn: "Database" },
+  { name: "MongoDB", group: "projects", area: "데이터베이스", areaEn: "Database" },
+  { name: "C++", group: "projects", area: "언어", areaEn: "Language" },
 ];
 
 export function SkillGrid() {
-  const [hovered, setHovered] = useState<string | null>(null);
-  const cats = [...new Set(SKILL_DATA.map(s => s.cat))];
-  const [filter, setFilter] = useState<string | null>(null);
-  const visible = filter ? SKILL_DATA.filter(s => s.cat === filter) : SKILL_DATA;
+  const isEn = useLocale() === "en";
+  const [filter, setFilter] = useState<"all" | "work" | "projects">("all");
+  const visible = filter === "all" ? SKILL_DATA : SKILL_DATA.filter(s => s.group === filter);
+  const filters = [
+    { id: "all", ko: "전체", en: "All" },
+    { id: "work", ko: "실무에서 사용", en: "Used at work" },
+    { id: "projects", ko: "개인·연구 프로젝트", en: "Personal & research projects" },
+  ] as const;
 
   return (
     <div>
-      {/* 카테고리 필터 */}
-      <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginBottom:14 }}>
-        <button onClick={() => setFilter(null)} style={{
-          padding:"3px 10px", borderRadius:20, fontSize:11, cursor:"pointer",
-          background: !filter ? "var(--neutral-alpha-medium)" : "transparent",
-          border:"0.5px solid var(--neutral-alpha-medium)",
-          color:"var(--neutral-on-background-medium)",
-        }}>전체</button>
-        {cats.map(cat => (
-          <button key={cat} onClick={() => setFilter(cat)} style={{
-            padding:"3px 10px", borderRadius:20, fontSize:11, cursor:"pointer",
-            background: filter===cat ? "var(--neutral-alpha-medium)" : "transparent",
-            border:"0.5px solid var(--neutral-alpha-medium)",
-            color:"var(--neutral-on-background-medium)",
-          }}>{cat}</button>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
+        {filters.map(item => (
+          <button key={item.id} onClick={() => setFilter(item.id)} style={{
+            padding: "5px 11px", borderRadius: 20, fontSize: 11, cursor: "pointer",
+            background: filter === item.id ? "var(--neutral-alpha-medium)" : "transparent",
+            border: "0.5px solid var(--neutral-alpha-medium)",
+            color: "var(--neutral-on-background-medium)",
+          }}>{isEn ? item.en : item.ko}</button>
         ))}
       </div>
-      {/* 스킬 카드 */}
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(140px,1fr))", gap:8 }}>
-        {visible.map(s => (
-          <div
-            key={s.name}
-            onMouseEnter={() => setHovered(s.name)}
-            onMouseLeave={() => setHovered(null)}
-            style={{
-              padding:"10px 12px", borderRadius:10,
-              border: hovered===s.name ? `1px solid ${s.color}66` : "0.5px solid var(--neutral-alpha-medium)",
-              background: hovered===s.name ? `${s.color}0d` : "var(--background-overlay)",
-              transition:"border-color .15s, background .15s",
-              cursor:"default",
-            }}
-          >
-            <div style={{ fontSize:13, fontWeight:500, color:"var(--neutral-on-background-strong)", marginBottom:6 }}>
-              {s.name}
-            </div>
-            <div style={{ height:4, background:"var(--neutral-alpha-weak)", borderRadius:2 }}>
-              <div style={{
-                height:"100%", borderRadius:2, background:s.color,
-                width: hovered===s.name ? `${s.level}%` : "0%",
-                transition:"width .4s ease",
-              }} />
-            </div>
-            <div style={{ fontSize:10, color:"var(--neutral-on-background-weak)", marginTop:4 }}>
-              {s.cat}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))", gap: 8 }}>
+        {visible.map(skill => (
+          <div key={skill.name} style={{
+            padding: "10px 12px", borderRadius: 10,
+            border: "0.5px solid var(--neutral-alpha-medium)",
+            background: "var(--background-overlay)",
+          }}>
+            <div style={{ fontSize: 13, fontWeight: 500, color: "var(--neutral-on-background-strong)" }}>{skill.name}</div>
+            <div style={{ fontSize: 10, color: "var(--neutral-on-background-weak)", marginTop: 4 }}>
+              {isEn ? skill.areaEn : skill.area}
             </div>
           </div>
         ))}
@@ -252,17 +236,17 @@ export function GitHubCard({ username }: { username: string }) {
 // STATS 배열 수정으로 값 변경
 // ══════════════════════════════════════════════════════════════
 const STATS_KO = [
-  { value: 4,   suffix: "년+", label: "현업 경험" },
-  { value: 5,   suffix: "편",  label: "논문 기여" },
-  { value: 10,  suffix: "회+", label: "공모전 수상" },
-  { value: 0,   suffix: "$",   label: "이 사이트 운영 비용" },
+  { value: 4, prefix: "", suffix: "년+", label: "현업 경험" },
+  { value: 30, prefix: "", suffix: "+", label: "도전" },
+  { value: 10, prefix: "", suffix: "+", label: "수상" },
+  { value: 0, prefix: "$", suffix: "", label: "사이트 운영 비용" },
 ];
 
 const STATS_EN = [
-  { value: 4,   suffix: "yrs+",  label: "Industry experience" },
-  { value: 5,   suffix: "",      label: "Published papers" },
-  { value: 10,  suffix: "+",     label: "Competition awards" },
-  { value: 0,   suffix: "$",     label: "Cost to run this site" },
+  { value: 4, prefix: "", suffix: "yrs+", label: "Industry experience" },
+  { value: 30, prefix: "", suffix: "+", label: "Challenges" },
+  { value: 10, prefix: "", suffix: "+", label: "Awards" },
+  { value: 0, prefix: "$", suffix: "", label: "Site operating cost" },
 ];
 
 function useCountUp(target: number, active: boolean) {
@@ -281,7 +265,7 @@ function useCountUp(target: number, active: boolean) {
   return val;
 }
 
-function StatCard({ value, suffix, label }: { value: number; suffix: string; label: string }) {
+function StatCard({ value, prefix = "", suffix, label }: { value: number; prefix?: string; suffix: string; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
   useEffect(() => {
@@ -298,7 +282,7 @@ function StatCard({ value, suffix, label }: { value: number; suffix: string; lab
       padding:"1rem", textAlign:"center",
     }}>
       <div style={{ fontSize:28, fontWeight:500, color:"var(--neutral-on-background-strong)" }}>
-        {count}{suffix}
+        {prefix}{count}{suffix}
       </div>
       <div style={{ fontSize:12, color:"var(--neutral-on-background-weak)", marginTop:4 }}>
         {label}

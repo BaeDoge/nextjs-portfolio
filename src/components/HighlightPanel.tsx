@@ -3,7 +3,7 @@
 // 메인 히어로 오른쪽 패널: "지금 하는 일" + 공개 저장소 전체 + 언어 분포 + 지식 지도(챗봇 시각화).
 //
 // 설계 의도:
-//   - ImpactStats(4년+/5편/10회+)와 숫자가 겹치지 않게, 여기서는 "무엇을 만들었나"만 보여줌
+//   - ImpactStats의 경력·도전·수상 수치와 겹치지 않게, 여기서는 "무엇을 만들었나"만 보여줌
 //   - 커밋 수/스트릭 같은 활동량 지표는 의도적으로 제외 (활동량이 적을 때 역효과)
 //   - 저장소는 GitHub 공개 API(숨김 저장소 제외)에서 가져오고, 막히면 대체 목록을 씀 (utils/github.ts)
 
@@ -20,11 +20,12 @@ function formatMonth(iso: string, isEn: boolean) {
 
 export default async function HighlightPanel() {
   const { repos } = await getRepos();
+  const originalRepos = repos.filter((repo) => !repo.fork);
   const isEn = (await getLocale()) === "en";
 
   // 언어 분포 (저장소 수 기준)
   const counts = new Map<string, number>();
-  for (const r of repos) if (r.language) counts.set(r.language, (counts.get(r.language) ?? 0) + 1);
+  for (const r of originalRepos) if (r.language) counts.set(r.language, (counts.get(r.language) ?? 0) + 1);
   const langs = [...counts.entries()].sort((a, b) => b[1] - a[1]);
   const langTotal = langs.reduce((s, [, n]) => s + n, 0);
 
@@ -62,10 +63,10 @@ export default async function HighlightPanel() {
       <div style={{ display: "flex", flexDirection: "column", gap: 6, minHeight: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--neutral-on-background-weak)" }}>
           <span>{isEn ? "Public repositories" : "공개 저장소"}</span>
-          <span>{repos.length}</span>
+          <span>{originalRepos.length}</span>
         </div>
         <div className="hero-repo-list" style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 230, overflowY: "auto", paddingRight: 2 }}>
-          {repos.map((repo) => (
+          {originalRepos.map((repo) => (
             <a
               key={repo.name}
               href={repo.html_url}
