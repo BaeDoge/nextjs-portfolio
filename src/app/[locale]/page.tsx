@@ -147,8 +147,8 @@ export default async function Home() {
             <Button
               data-border="rounded"
               href={about.path}
-              variant="secondary"
-              size="l"
+              variant="primary"
+              size="xl"
               weight="default"
               arrowIcon
             >
@@ -161,7 +161,7 @@ export default async function Home() {
                     size="m"
                   />
                 )}
-                {isEn ? "View experience & skills" : "경력과 기술 보기"}
+                {isEn ? "View experience & projects" : "경력과 프로젝트 보기"}
               </Row>
             </Button>
           </RevealFx>
