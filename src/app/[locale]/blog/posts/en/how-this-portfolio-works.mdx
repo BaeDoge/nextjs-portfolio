@@ -1,115 +1,93 @@
 ---
-title: "How Did I Build This Portfolio?"
+title: "How I Built This Portfolio"
 publishedAt: "2026-04-10"
-summary: "How I built a portfolio with a built-in RAG chatbot on Next.js, Vercel, the Groq API, and Supabase, at zero monthly running cost."
+summary: "How I added a RAG chatbot to a Next.js portfolio so visitors can search my experience and project information through questions."
 tag: "Portfolio"
 image: "/story/portpolio_preview.png"
 ---
 
-<Feedback
-  icon
-  variant="success"
-  title="One-line summary"
-  description="A new 2026 web portfolio that introduces me"
-/>
+## It started with an old memory
 
-## Overview
+When I was young, my father made a website that worked as a growth diary for my older brother and me. It had a guestbook where people could leave comments and a gallery showing how we grew up. The site is gone now, but I have wanted to build a website of my own for a long time, perhaps because of that memory.
 
-When I was young, my father built a homepage as a growth diary for my older brother and me.
-It had a guestbook where people could leave comments and a gallery page where you could follow how we grew up. (I still remember the URL. He used a free domain, bae-family.zc.bz.)
+While preparing for jobs at university, I deployed my first portfolio using GitHub Pages.
 
-The site is gone now, but maybe because of that memory, I have always wanted a site of my own.
+![Previous portfolio](/blogs/prev_portpolio.jpg)
 
-While preparing for jobs in university, I deployed my first portfolio site with GitHub Pages.
+[My earlier GitHub Pages portfolio](https://bae-seungho.github.io/)
 
-![prev_portpolio.png](/blogs/prev_portpolio.jpg)
+## A portfolio visitors can ask questions
 
-[I don't know when it will disappear, but it is still being hosted.](https://bae-seungho.github.io/)
+In 2026, while preparing for a job change, I wanted to bring my experience and project information up to date. As I reviewed other portfolios, I had an idea:
 
-## One Step Further
+**What if visitors could ask questions instead of only browsing a fixed set of sections?**
 
-Time passed, and in 2026, while preparing to change jobs, I felt I needed to build a new portfolio site with my information brought up to date and expanded.
-I looked at many other portfolios for reference.
+I decided to build a conventional portfolio and add a RAG chatbot that searches information about my experience and projects before generating an answer.
 
-Then a new idea suddenly came to me: **what if visitors could ask about me directly?**
+## Technology
 
-No matter how much I write in a résumé and a portfolio, what a visitor wants to see can be different.
-So I thought it would be good to lay out the information a portfolio needs, and at the same time build a system where visitors can ask their questions right away through a RAG system built on my own information.
+| Area | Technology | Purpose |
+| --- | --- | --- |
+| Web application | Next.js, React, Once UI | Pages and shared interface |
+| Deployment | Vercel | Automated builds and deployment |
+| Vector search | Supabase pgvector | Search portfolio document chunks |
+| Embeddings | Hugging Face Transformers.js, MiniLM | Convert questions into 384-dimensional vectors |
+| Answer generation | Groq SDK | Generate answers using retrieved documents |
+| Content | Markdown, MDX | Maintain experience, project, and blog pages |
 
-## Tech Stack
+The LLM provider and model are not hard-coded. The model is selected through the `GROQ_MODEL` environment variable. Provider plans and free-tier limits can change with policy and usage, so the implementation does not assume that a particular model or quota will remain free.
 
-What I worried about most was the LLM API cost.
-With OpenAI, every generated answer costs tokens, and I didn't like the idea of paying monthly API fees for a personal portfolio.
-Then I found **Groq**, which provides Llama 3.3 70B for free and responds faster than GPT-4. It has a free plan for moderate usage,
-so it was a good fit for my portfolio.
+## RAG flow
 
-I also automated server deployment for free through Vercel, and connected Supabase as the database for things like the guestbook.
+When a visitor submits a question, the application creates an embedding and searches Supabase for relevant documents. The retrieved chunks are added as reference material, and the generated answer is streamed to the browser using Server-Sent Events (SSE).
 
-<Table
-  data={{
-    headers: [
-      { content: "Role", key: "role" },
-      { content: "Tool", key: "tool" },
-      { content: "Cost", key: "cost" }
-    ],
-    rows: [
-      ["Framework", "Next.js 16 + Once UI", "Free"],
-      ["Deployment", "Vercel", "Free"],
-      ["LLM", "Groq — Llama 3.3 70B", "Free"],
-      ["Vector DB", "Supabase pgvector", "Free"],
-      ["Embeddings", "@xenova/transformers", "Free"]
-    ]
-  }}
-/>
-
-## RAG Pipeline
-
-If you simply write "You are Seung Ho Bae's assistant" in the prompt, the AI makes up things that aren't there.
-So I embedded information about myself into a Supabase database to build a knowledge base, then built a context from it and passed it to the AI.
+![Portfolio RAG flow](/blogs/supabase.png)
 
 ```text
 Visitor question
     ↓
-Question → vector (MiniLM, 384 dimensions)
+MiniLM embedding (384 dimensions)
     ↓
-Supabase pgvector cosine similarity search
+Supabase pgvector search
     ↓
-Retrieve 4 relevant chunks
+Retrieve up to 4 relevant document chunks
     ↓
-Context + question → Groq API (Llama 3.3 70B)
+Retrieved context + recent conversation → Groq API
     ↓
-Streaming answer
+SSE streaming response
 ```
-![supabase](/blogs/supabase.png)
 
+The central part of the current implementation looks like this. The model is read from an environment variable, and the request includes retrieved context and recent conversation history.
 
 ```typescript
-// SSE streaming response
-const stream = await groq.chat.completions.create({
-  model: "llama-3.3-70b-versatile",
-  messages: [{ role: "system", content: systemPrompt }, ...messages],
+const stream = await getGroq().chat.completions.create({
+  model: GROQ_MODEL,
+  messages: [
+    { role: "system", content: buildSystemPrompt(isEn, context) },
+    ...messages,
+  ],
   stream: true,
   temperature: 0.2,
+  max_completion_tokens: 700,
 });
-
-for await (const chunk of stream) {
-  const text = chunk.choices[0]?.delta?.content || "";
-  controller.enqueue(encoder.encode(`data: ${JSON.stringify({ text })}\n\n`));
-}
 ```
 
-## Lessons Learned
+If retrieval returns no results or the embedding/database step fails, the application uses a local profile Markdown file as fallback reference. The question length and conversation history are also limited to avoid sending unnecessarily large inputs to the model.
 
-The portfolio is still a work in progress, but I think the portfolio itself has become a project experience.
+## Details I paid attention to
 
-I studied to produce richer results than a plain web résumé, such as an AI agent I built myself and blog posts,
-and I'm very proud to have made a site of my own that costs nothing to run.
+- **Retrieval evidence:** Check that relevant portfolio information is retrieved before generating an answer.
+- **Failure handling:** Keep a local profile document as fallback when embedding or vector search fails.
+- **Streaming:** Send generated text as it becomes available instead of waiting for the full response.
+- **Request limits:** Apply a basic limit to repeated calls. The current limiter runs inside each server instance; a shared store would be needed for a global limit across multiple instances.
 
-Next, I'd like to connect a paid domain and Google Search Console so the site can reach more people.
+## Closing thoughts
 
-Try the 💬 button at the bottom right!
+This portfolio is both a way to introduce my work and a web project that I design and operate myself. I continue to improve it by adding content, search, model integration, deployment, and operational features.
+
+Feel free to ask the chatbot at the bottom-right of the page if you have a question while browsing.
 
 <Row gap="8" marginTop="16">
-  <Button href="/work" variant="secondary" label="See more projects" suffixIcon="chevronRight" />
-  <Button href="/blog" variant="tertiary" label="See more posts" suffixIcon="chevronRight" />
+  <Button href="/work" variant="secondary" label="Explore projects" suffixIcon="chevronRight" />
+  <Button href="/blog" variant="tertiary" label="Read more posts" suffixIcon="chevronRight" />
 </Row>
