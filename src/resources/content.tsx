@@ -55,7 +55,7 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>금융 서비스를 개발·운영하는<br/>AI Platform Engineer, 배승호입니다.</>,
+  headline: <>금융권 AI Platform Engineer,<br/>배승호입니다.</>,
   featured: {
     display: true,
     title: (
@@ -69,10 +69,7 @@ const home: Home = {
     ),
     href: "/work/ai-lms-platform",
   },
-  subline: (
-    <>
-</>
-  ),
+  subline: <>KB국민은행에서 챗봇·RAG·영상상담 등 금융 AI 서비스의 개발과 운영을 맡고 있습니다.</>,
 };
 
 const about: About = {
@@ -259,7 +256,7 @@ const about: About = {
     items: [
       { title: "AI Agent 개발 경진대회", award: "장려상", year: "2024", org: "KB Kookmin Bank" },
       { title: "임베디드 SW 경진대회", award: "아크데이타 대표이사상", year: "2021", org: "아크데이타" },
-      { title: "SK AI Challenge for Our Society", award: "우수상", year: "2021", org: "SK" },
+      { title: "SK AI Challenge for Our Society", award: "3위", year: "2021", org: "SK" },
       { title: "KB국민은행 AI Challenge", award: "우수상", year: "2021", org: "KB Kookmin Bank",},
       { title: "경상북도 공공데이터 AI 공모전", award: "우수상", year: "2021", org: "경상북도" },
       { title: "해양경찰 데이터 활용 공모전", award: "우수상", year: "2021", org: "해양경찰청" },
@@ -343,8 +340,6 @@ const gallery: Gallery = {
     { src: "/projects/embedded-sw/activity.jpg",        alt: "임베디드SW 경진대회", orientation: "horizontal" },
     // 연구 / 인턴
     { src: "/projects/etri-intern/ppg-research.jpg",    alt: "ETRI PPG 혈압 연구", orientation: "horizontal" },
-    { src: "/projects/etri-intern/activity.jpg",        alt: "ETRI 연구소 인턴십", orientation: "horizontal" },
-    { src: "/projects/etri-intern/activity2.jpg",        alt: "ETRI 연구소 인턴십2", orientation: "horizontal" },
     { src: "/projects/dongrami/activity.jpg",        alt: "공모전 발표", orientation: "horizontal" },
     { src: "/projects/adhd-research/activity.jpg",        alt: "학회 발표", orientation: "vertical" },
     // 활동
@@ -355,7 +350,6 @@ const gallery: Gallery = {
     { src: "/story/kb1.jpg",                        alt: "KB국민은행 제3회 A.I. Challenge 수상", orientation: "vertical" },
     { src: "/story/kb2.jpg",                        alt: "KB AI Challenge 결선 발표 무대 (팀 SteaM다리미)", orientation: "horizontal" },
     { src: "/story/kb3.jpg",                        alt: "KB AI Challenge 결선 발표 현장", orientation: "horizontal" },
-    { src: "/story/its.jpg",                        alt: "영남대 MCL 연구실 동료들과 상장 수여식", orientation: "horizontal" },
   ]
 };
 
