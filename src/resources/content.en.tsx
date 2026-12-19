@@ -15,6 +15,7 @@ export const personEn: Person = {
 
 export const homeEn: Home = {
   ...home,
+  subline: "I develop and operate chatbot, RAG, and video consultation services at KB Kookmin Bank.",
   headline: (
     <>
       AI Platform Engineer,
