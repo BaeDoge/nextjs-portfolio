@@ -54,7 +54,7 @@ export const TIMELINE_ACTS = [
     c: "res",
     t: "MCL 학부연구생",
     en: "Undergraduate Researcher, Mobile Communication Lab",
-    sy: 2020, sm: 1, ey: 2022, em: 6,
+    sy: 2020, sm: 11, ey: 2022, em: 2,
     d: "영상처리·의료 IT 연구와 논문 작성 및 학술대회 발표에 참여",
     dEn: "Worked on computer-vision and medical-IT research, including conference paper writing and presentations.",
     g: ["영상처리", "의료 IT", "논문 작성"],
