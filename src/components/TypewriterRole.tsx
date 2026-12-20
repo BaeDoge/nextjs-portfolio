@@ -7,10 +7,10 @@ export function TypewriterRole() {
       <Typewriter
         options={{
           strings: [
-            "AI Platform Engineer",
+            "Financial AI Platform Engineer",
             "Kubernetes Operator",
-            "Large-scale customer service",
-            "Full Stack Developer",
+            "LLM & RAG Engineering",
+            "Backend Platform Engineering",
             "Youth Leader",
           ],
           autoStart: true,

@@ -5,6 +5,7 @@
 "use client";
 import { useState, useEffect , useRef } from "react";
 import { useLocale } from "next-intl";
+import { SKILL_GROUPS } from "@/resources/skill-groups";
 
 // ══════════════════════════════════════════════════════════════
 // 1. 실시간 방문자 카운터 (Supabase 연동)
@@ -65,70 +66,69 @@ export function StatusBadge() {
 // 사용: <SkillGrid />
 // SKILL_DATA에 항목 추가/수정
 // ══════════════════════════════════════════════════════════════
-const SKILL_DATA = [
-  { name: "Python", group: "work", area: "언어", areaEn: "Language" },
-  { name: "FastAPI", group: "work", area: "백엔드", areaEn: "Backend" },
-  { name: "HTMX", group: "work", area: "프론트엔드", areaEn: "Frontend" },
-  { name: "JavaScript", group: "work", area: "언어", areaEn: "Language" },
-  { name: "MySQL", group: "work", area: "데이터베이스", areaEn: "Database" },
-  { name: "Redis", group: "work", area: "데이터베이스", areaEn: "Database" },
-  { name: "AWS", group: "work", area: "클라우드", areaEn: "Cloud" },
-  { name: "Kubernetes", group: "work", area: "인프라", areaEn: "Infrastructure" },
-  { name: "Docker", group: "work", area: "인프라", areaEn: "Infrastructure" },
-  { name: "LLM / RAG", group: "work", area: "AI", areaEn: "AI" },
-  { name: "Hugging Face", group: "work", area: "AI", areaEn: "AI" },
-  { name: "Vision", group: "work", area: "AI", areaEn: "AI" },
-  { name: "Jenkins", group: "work", area: "CI/CD", areaEn: "CI/CD" },
-  { name: "GitLab", group: "work", area: "CI/CD", areaEn: "CI/CD" },
-  { name: "Argo CD", group: "work", area: "CI/CD", areaEn: "CI/CD" },
-  { name: "Confluence", group: "work", area: "문서·협업", areaEn: "Documentation" },
-  { name: "Next.js", group: "projects", area: "웹 개발", areaEn: "Web development" },
-  { name: "React", group: "projects", area: "웹 개발", areaEn: "Web development" },
-  { name: "Flask", group: "projects", area: "백엔드", areaEn: "Backend" },
-  { name: "PyTorch", group: "projects", area: "AI 연구", areaEn: "AI research" },
-  { name: "TensorFlow", group: "projects", area: "AI 연구", areaEn: "AI research" },
-  { name: "OpenCV", group: "projects", area: "컴퓨터 비전", areaEn: "Computer vision" },
-  { name: "SQLite", group: "projects", area: "데이터베이스", areaEn: "Database" },
-  { name: "MongoDB", group: "projects", area: "데이터베이스", areaEn: "Database" },
-  { name: "C++", group: "projects", area: "언어", areaEn: "Language" },
-];
-
 export function SkillGrid() {
   const isEn = useLocale() === "en";
-  const [filter, setFilter] = useState<"all" | "work" | "projects">("all");
-  const visible = filter === "all" ? SKILL_DATA : SKILL_DATA.filter(s => s.group === filter);
-  const filters = [
-    { id: "all", ko: "전체", en: "All" },
-    { id: "work", ko: "실무에서 사용", en: "Used at work" },
-    { id: "projects", ko: "개인·연구 프로젝트", en: "Personal & research projects" },
-  ] as const;
 
   return (
-    <div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
-        {filters.map(item => (
-          <button key={item.id} onClick={() => setFilter(item.id)} style={{
-            padding: "5px 11px", borderRadius: 20, fontSize: 11, cursor: "pointer",
-            background: filter === item.id ? "var(--neutral-alpha-medium)" : "transparent",
-            border: "0.5px solid var(--neutral-alpha-medium)",
-            color: "var(--neutral-on-background-medium)",
-          }}>{isEn ? item.en : item.ko}</button>
-        ))}
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))", gap: 8 }}>
-        {visible.map(skill => (
-          <div key={skill.name} style={{
-            padding: "10px 12px", borderRadius: 10,
-            border: "0.5px solid var(--neutral-alpha-medium)",
-            background: "var(--background-overlay)",
-          }}>
-            <div style={{ fontSize: 13, fontWeight: 500, color: "var(--neutral-on-background-strong)" }}>{skill.name}</div>
-            <div style={{ fontSize: 10, color: "var(--neutral-on-background-weak)", marginTop: 4 }}>
-              {isEn ? skill.areaEn : skill.area}
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
+      {SKILL_GROUPS.map((group) => (
+        <section
+          key={group.mark}
+          style={{
+            minWidth: 0,
+            padding: "16px 16px 14px",
+            borderRadius: 16,
+            border: "1px solid var(--neutral-alpha-medium)",
+            background: group.focus
+              ? "linear-gradient(145deg, var(--background-overlay), color-mix(in srgb, var(--brand-solid-strong) 5%, var(--background-secondary)))"
+              : "var(--background-secondary)",
+            boxShadow: group.focus ? "0 10px 28px rgba(28, 42, 68, 0.055), inset 0 1px 0 rgba(255,255,255,0.32)" : "0 5px 16px rgba(28,42,68,0.025)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+            <span style={{
+              width: 34,
+              height: 34,
+              flexShrink: 0,
+              display: "inline-grid",
+              placeItems: "center",
+              borderRadius: "52% 48% 56% 44% / 46% 54% 46% 54%",
+              color: "var(--brand-on-background-medium)",
+              background: "color-mix(in srgb, var(--brand-solid-strong) 12%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--brand-solid-strong) 25%, transparent)",
+              fontSize: 9,
+              fontWeight: 750,
+              letterSpacing: "-0.03em",
+            }}>{group.mark}</span>
+            <div style={{ minWidth: 0, fontSize: 13, fontWeight: 650, color: "var(--neutral-on-background-strong)" }}>
+              {isEn ? group.titleEn : group.title}
             </div>
           </div>
-        ))}
-      </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            {group.items.map((item) => {
+              const featured = ["Python", "FastAPI", "AWS", "Kubernetes", "LLM", "RAG", "AI Agent"].includes(item);
+              return (
+                <span key={item} style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: 27,
+                  padding: "4px 9px",
+                  borderRadius: 999,
+                  border: featured
+                    ? "1px solid color-mix(in srgb, var(--brand-solid-strong) 30%, transparent)"
+                    : "1px solid var(--neutral-alpha-medium)",
+                  background: featured
+                    ? "color-mix(in srgb, var(--brand-solid-strong) 10%, transparent)"
+                    : "var(--background-overlay)",
+                  color: featured ? "var(--neutral-on-background-strong)" : "var(--neutral-on-background-medium)",
+                  fontSize: 11,
+                  fontWeight: featured ? 650 : 450,
+                }}>{item}</span>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
@@ -237,14 +237,14 @@ export function GitHubCard({ username }: { username: string }) {
 // ══════════════════════════════════════════════════════════════
 const STATS_KO = [
   { value: 4, prefix: "", suffix: "년+", label: "현업 경험" },
-  { value: 30, prefix: "", suffix: "+", label: "도전" },
+  { value: 5, prefix: "", suffix: "", label: "KB 실무 프로젝트" },
   { value: 10, prefix: "", suffix: "+", label: "수상" },
   { value: 0, prefix: "$", suffix: "", label: "사이트 운영 비용" },
 ];
 
 const STATS_EN = [
   { value: 4, prefix: "", suffix: "yrs+", label: "Industry experience" },
-  { value: 30, prefix: "", suffix: "+", label: "Challenges" },
+  { value: 5, prefix: "", suffix: "", label: "KB Projects" },
   { value: 10, prefix: "", suffix: "+", label: "Awards" },
   { value: 0, prefix: "$", suffix: "", label: "Site operating cost" },
 ];
@@ -278,8 +278,12 @@ function StatCard({ value, prefix = "", suffix, label }: { value: number; prefix
   const count = useCountUp(value, active);
   return (
     <div ref={ref} style={{
-      background:"var(--background-secondary)", borderRadius:12,
-      padding:"1rem", textAlign:"center",
+      background:"linear-gradient(150deg, var(--background-overlay), var(--background-secondary))",
+      border: "1px solid var(--neutral-alpha-medium)",
+      borderRadius:14,
+      padding:"1rem",
+      textAlign:"center",
+      boxShadow:"0 7px 20px rgba(28, 42, 68, 0.045), inset 0 1px 0 rgba(255,255,255,0.28)",
     }}>
       <div style={{ fontSize:28, fontWeight:500, color:"var(--neutral-on-background-strong)" }}>
         {prefix}{count}{suffix}
@@ -295,7 +299,16 @@ export function ImpactStats() {
   const locale = useLocale();
   const STATS = locale === "en" ? STATS_EN : STATS_KO;
   return (
-    <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(120px,1fr))", gap:10 }}>
+    <div style={{
+      display:"grid",
+      gridTemplateColumns:"repeat(auto-fit,minmax(120px,1fr))",
+      gap:10,
+      padding:12,
+      borderRadius:18,
+      border:"1px solid var(--neutral-alpha-weak)",
+      background:"linear-gradient(135deg, color-mix(in srgb, var(--brand-solid-strong) 4%, var(--background-secondary)), var(--background-overlay))",
+      boxShadow:"0 12px 32px rgba(28, 42, 68, 0.045)",
+    }}>
       {STATS.map((s, i) => <StatCard key={i} {...s} />)}
     </div>
   );

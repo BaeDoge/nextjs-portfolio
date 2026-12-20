@@ -173,3 +173,87 @@
         font-size: 0.72rem;
     }
 }
+
+
+.experienceGroupHeading {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.organizationMark,
+.skillCategoryMark {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 52% 48% 56% 44% / 46% 54% 46% 54%;
+    color: var(--brand-on-background-medium);
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), transparent 42%),
+        color-mix(in srgb, var(--brand-solid-strong) 12%, var(--background-secondary));
+    border: 1px solid color-mix(in srgb, var(--brand-solid-strong) 24%, transparent);
+    box-shadow: 0 5px 14px rgba(28, 42, 68, 0.07), inset 0 1px 0 rgba(255,255,255,0.42);
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.experienceItem [data-experience-title][data-org-mark]::before {
+    content: attr(data-org-mark);
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-right: 0.55rem;
+    margin-bottom: 0.22rem;
+    border-radius: 52% 48% 56% 44% / 46% 54% 46% 54%;
+    color: #fff;
+    background: linear-gradient(145deg, #5378a6, #345378);
+    box-shadow: 0 3px 9px rgba(25, 46, 78, 0.16), inset 0 1px 0 rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.35);
+    font-size: 0.53rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    border-bottom: 0;
+}
+
+.experienceItem [data-org-mark="Q"]::before {
+    background: linear-gradient(145deg, #48a98a, #28745e);
+}
+.experienceItem [data-org-mark="ETRI"]::before {
+    background: linear-gradient(145deg, #48a5c1, #286c88);
+    font-size: 0.48rem;
+}
+.experienceItem [data-org-mark="ECHO"]::before {
+    background: linear-gradient(145deg, #c99a51, #936b2e);
+    font-size: 0.44rem;
+}
+.experienceItem [data-org-mark="ACT"]::before {
+    background: linear-gradient(145deg, #8586a7, #555977);
+    font-size: 0.47rem;
+}
+.experienceItem [data-org-mark="ARMY"]::before {
+    background: linear-gradient(145deg, #657c62, #364d34);
+    font-size: 0.43rem;
+}
+.experienceItem [data-org-mark="YU"]::before {
+    background: linear-gradient(145deg, #5b7fbd, #334d82);
+    font-size: 0.5rem;
+}
+
+.skillCategoryCard {
+    padding: 1rem 1.05rem;
+    border-radius: 15px;
+    border: 1px solid var(--neutral-alpha-medium);
+    background: linear-gradient(145deg, var(--background-overlay), color-mix(in srgb, var(--brand-solid-strong) 4%, var(--background-secondary)));
+    box-shadow: 0 8px 22px rgba(28, 42, 68, 0.04), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+
+.skillCategoryMark {
+    width: 1.95rem;
+    height: 1.95rem;
+    font-size: 0.54rem;
+}

@@ -1,8 +1,8 @@
-# 배승호 — AI Platform Engineer 포트폴리오
+# 배승호 — Financial AI Platform Engineer 포트폴리오
 
 [English README](README.md)
 
-KB국민은행에서 AI 서비스를 개발·운영하는 AI Platform Engineer 배승호의 포트폴리오입니다. 금융권 AI 서비스 경험, 주요 엔지니어링 프로젝트, 기술 글 및 개인 프로젝트를 소개합니다.
+KB국민은행에서 AI 서비스를 개발·운영하는 Financial AI Platform Engineer 배승호의 포트폴리오입니다. 금융권 AI 서비스 경험, 주요 엔지니어링 프로젝트, 기술 글 및 개인 프로젝트를 소개합니다.
 
 - **포트폴리오:** https://baeseungho.vercel.app
 - **GitHub:** https://github.com/BaeDoge

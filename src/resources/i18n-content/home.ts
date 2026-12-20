@@ -18,22 +18,22 @@ export interface HomeText {
 export const homeText: Dictionary<HomeText> = {
   ko: {
     title: "배승호's Portfolio",
-    description: "AI Platform Engineer로서의 작업을 소개하는 포트폴리오 웹사이트",
-    headline: ["금융권 AI Platform Engineer,", "배승호입니다."],
+    description: "금융 AI 서비스와 운영 플랫폼을 개발하는 Financial AI Platform Engineer의 포트폴리오",
+    headline: ["Financial AI Platform Engineer,", "배승호입니다."],
     featured: {
-      role: "AI Platform Engineer",
+      role: "Financial AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
-    subline: "KB국민은행에서 챗봇·RAG·영상상담 등 금융 AI 서비스의 개발과 운영을 맡고 있습니다.",
+    subline: "AI를 실제 서비스에 연결하고, 복잡한 운영을 더 단순하게 만듭니다.",
   },
   en: {
     title: "Seung Ho Bae's Portfolio",
-    description: "Portfolio website showcasing my work as an AI Platform Engineer",
-    headline: ["AI Platform Engineer,", "building AI services for finance."],
+    description: "Portfolio of a Financial AI Platform Engineer building AI services and operational platforms.",
+    headline: ["Financial AI Platform Engineer,", "Seung Ho Bae."],
     featured: {
       role: "AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
-    subline: "I develop and operate chatbot, RAG, and video consultation services at KB Kookmin Bank.",
+    subline: "I connect AI with real services and make complex operations simpler.",
   },
 };

@@ -21,6 +21,7 @@ import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import React from "react";
 import BadgeGrid from "@/components/BadgeGrid";
+import { SKILL_GROUPS } from "@/resources/skill-groups";
 
 import PublicationList from "@/components/PublicationList";
 
@@ -281,9 +282,18 @@ export default async function About() {
                     fillWidth
                     gap="m"
                   >
-                    <Text variant="heading-strong-l" className={styles.experienceGroupTitle}>
-                      {group.company}
-                    </Text>
+                    <div className={styles.experienceGroupHeading}>
+                      <span className={styles.organizationMark} aria-hidden="true">
+                        {group.company === "KB국민은행" || group.company === "KB Kookmin Bank"
+                          ? "KB"
+                          : group.company === "연구·인턴 경험" || group.company === "Research & Internship Experience"
+                            ? "R&I"
+                            : "ACT"}
+                      </span>
+                      <Text variant="heading-strong-l" className={styles.experienceGroupTitle}>
+                        {group.company}
+                      </Text>
+                    </div>
 
                     <Column className={styles.experienceTimeline} gap="l">
                       {group.entries.map(({ experience, index }) => (
@@ -298,9 +308,11 @@ export default async function About() {
                             <Text className={styles.experiencePeriod}>
                               {experience.timeframe}
                             </Text>
-                            <Text variant="body-default-s" onBackground="brand-weak">
-                              {experience.role}
-                            </Text>
+                            {experience.role && (
+                              <Text variant="body-default-s" onBackground="brand-weak">
+                                {experience.role}
+                              </Text>
+                            )}
                           </Flex>
 
                           <Column as="ul" className={styles.experienceList} gap="12">
@@ -432,11 +444,11 @@ export default async function About() {
             </>
           )}
           <Column gap="l" paddingY="xl">
-            <Heading as="h2" variant="display-strong-s">{isEn ? "Research & Paper-Writing Experience" : "학회 논문 작성 및 연구 경험"}</Heading>
+            <Heading as="h2" variant="display-strong-s">Research & Paper-Writing Experience</Heading>
             <Text variant="body-default-s" onBackground="neutral-weak">
               {isEn
-                ? "Research topics and paper-writing work I contributed to during university research projects. These are not presented as journal publication records."
-                : "학부 연구와 프로젝트에서 참여한 연구 주제 및 논문 작성 경험입니다. 학술지 게재 실적을 의미하지는 않습니다."}
+                ? "Research topics and paper-writing experience from my undergraduate lab and project work."
+                : "학부 연구 및 프로젝트에서 참여한 연구 주제와 논문 작성 경험입니다."}
             </Text>
             <PublicationList />
           </Column>
@@ -505,29 +517,25 @@ export default async function About() {
             </Column>
           )}
           <Column gap="l" paddingY="xl">
-            <Heading as="h2" variant="display-strong-s">{isEn ? "Technical Skills in Detail" : "기술 스택 상세"}</Heading>
-            <Column gap="s">
-              {[
-                {
-                  area: isEn ? "Used at work" : "실무에서 사용",
-                  items: ["Python", "FastAPI", "JavaScript", "HTMX", "MySQL", "Redis", "AWS", "EKS", "Kubernetes", "Docker", "Jenkins", "LLM", "RAG", "Hugging Face", "OpenCV"],
-                },
-                {
-                  area: isEn ? "Personal & research projects" : "개인·연구 프로젝트에서 사용",
-                  items: ["Next.js", "React", "TypeScript", "Flask", "PyTorch", "TensorFlow", "OpenCV", "SQLite", "MongoDB", "C/C++", "Supabase", "GitHub Actions"],
-                },
-              ].map((row) => (
-                <Flex key={row.area} gap="m" paddingY="s"
-                  borderBottom="neutral-alpha-weak">
-                  <Text variant="body-strong-s" style={{ minWidth: 80 }} onBackground="neutral-weak">
-                    {row.area}
-                  </Text>
-                  <Flex gap="s" wrap>
-                    {row.items.map((item) => (
+            <Heading as="h2" variant="display-strong-s">Technical Skills in Detail</Heading>
+            <Column gap="m">
+              {SKILL_GROUPS.map((group) => (
+                <Column
+                  key={group.mark}
+                  className={styles.skillCategoryCard}
+                  fillWidth
+                  gap="m"
+                >
+                  <Row vertical="center" gap="12">
+                    <span className={styles.skillCategoryMark}>{group.mark}</span>
+                    <Text variant="heading-strong-m">{group.title}</Text>
+                  </Row>
+                  <Row wrap gap="8">
+                    {group.items.map((item) => (
                       <Badge key={item}>{item}</Badge>
                     ))}
-                  </Flex>
-                </Flex>
+                  </Row>
+                </Column>
               ))}
             </Column>
           </Column>

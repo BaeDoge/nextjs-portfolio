@@ -10,24 +10,24 @@ import { CONTACT_EMAIL } from "./contact";
 
 export const personEn: Person = {
   ...person,
-  role: "AI Platform Engineer",
+  role: "Financial AI Platform Engineer",
 };
 
 export const homeEn: Home = {
   ...home,
-  subline: "I develop and operate chatbot, RAG, and video consultation services at KB Kookmin Bank.",
+  subline: "I connect AI with real services and make complex operations simpler.",
   headline: (
     <>
-      AI Platform Engineer,
+      Financial AI Platform Engineer,
       <br />
-      building AI services for finance.
+      Seung Ho Bae.
     </>
   ),
 };
 
 export const aboutEn: About = {
   ...about,
-  description: "AI Platform Engineer at KB Kookmin Bank, working on chatbots, RAG services, and video consultation.",
+  description: "Financial AI Platform Engineer at KB Kookmin Bank, building AI services and operational platforms.",
   calendar: {
     ...about.calendar,
     link: `mailto:${CONTACT_EMAIL}?subject=Reaching out after seeing your portfolio`,
@@ -36,11 +36,15 @@ export const aboutEn: About = {
     ...about.intro,
     description: (
       <>
-        I&apos;m an <strong>AI Platform Engineer in the Customer Contact Innovation Department at KB Kookmin Bank</strong>. My work includes developing and operating chatbot, callbot, and remote financial-service systems.
+        Hello, I’m Seung Ho Bae. I joined KB Kookmin Bank in December 2022 and am now in my fourth year working on financial AI services.
         <br /><br />
-        I built an internal platform that integrates training data and operational information across customer chatbots, employee chatbots, and callbots. I designed a shared ontology structure and query-analysis features, then added a response-comparison workflow to review legacy ML chatbot responses alongside generative chatbot responses.
+        I started with the AI Financial Assistant project at the Financial AI Center. After that, I built an AI learning management platform that brings together training data and operations for customer and employee chatbots and callbots.
         <br /><br />
-        For financial documents that the vendor parser could not handle well, I developed a Qwen3-VL-based parser for selected documents containing complex tables and images. Other documents were handled through the existing solution and separate parsing paths, including Azure API, as part of knowledge-base construction for more than 5,000 documents. I currently work on KB&apos;s video consultation and related video-call systems.
+        I now work on video consultation services in the Customer Contact Innovation Department, connecting video systems used by customers and advisors and improving their experience.
+        <br /><br />
+        My AI background began in an undergraduate research lab, where I worked on modeling across computer vision, time-series, and medical data. I also use on-premises LLMs and AI tools to improve repetitive legacy workflows inside the bank.
+        <br /><br />
+        Alongside AI development, I have hands-on experience with AWS and Kubernetes, server operations, RPA, and chatbot and callbot systems.
       </>
     ),
   },
@@ -49,78 +53,137 @@ export const aboutEn: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "KB Kookmin Bank (Dec 2022 — Present)",
+        company: "KB Kookmin Bank",
         timeframe: "May 2026 — Present",
-        role: "AI Platform Engineer | Customer Contact Innovation Dept. (Senior Associate)",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>KB Video Consultation System — Development and Operations</strong>
-            <br />
-            Develop and operate new features for the remote video-consultation channel, which supports financial-product subscriptions and related services. The scope also includes separate video-call workflows for real-name verification and new trust subscriptions, with service improvements based on customer and frontline feedback.
+            <strong data-experience-title data-org-mark="KB">Video Consultation System — Development & Operations</strong><br/>
+            Develop and operate features for video consultations that support financial-product subscriptions and related customer services.
+            <br/><br/>
+            The scope also includes separate video-call workflows for real-name verification and new trust subscriptions, with improvements based on feedback from customers and frontline advisors.
           </>,
         ],
       },
       {
-        company: "KB Kookmin Bank (Dec 2022 — Present)",
+        company: "KB Kookmin Bank",
         timeframe: "Apr 2026 — May 2026",
-        role: "AI Platform Engineer | Customer Contact Innovation Dept. (Senior Associate)",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>Generative AI Transition for the Customer Chatbot</strong>
-            <br />
-            Contributed to the transition from the previous BERT-based intent-classification ML chatbot with predefined answers to a generative AI Agent. My work covered Agent development, RAG knowledge-base and embedding construction for product documents and terms, and response evaluation. The Qwen3-VL parser was applied to selected documents containing complex tables and images; other documents used the existing solution and separate parsing paths.
-            <br/><br/>
-            <span>Historical service metric: materials from September 2022 reported approximately 50,000 traffic events for the customer chatbot in KB Star Banking. This is a historical usage reference for the earlier service, not a performance metric from my 2026 generative-AI project.</span>
+            <strong data-experience-title data-org-mark="KB">Generative AI Transition for the Customer Chatbot</strong><br/>
+            Contributed to the transition from the legacy ML chatbot to a generative AI Agent, building RAG knowledge bases from product documents and terms and evaluating Agent responses.
           </>,
         ],
       },
       {
-        company: "KB Kookmin Bank (Dec 2022 — Present)",
+        company: "KB Kookmin Bank",
         timeframe: "Jun 2025 — Mar 2026",
-        role: "AI Platform Engineer | Customer Contact Innovation Dept. (Senior Associate)",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>AI Learning Management Platform</strong>
-            <br />
-            Built an internal platform to manage training data and operational workflows across customer chatbots, employee chatbots, and callbots. In a two-person project with one junior developer, I handled most of the core implementation across the shared ontology, REST APIs, web interface, data processing and analytics, and cloud infrastructure.
+            <strong data-experience-title data-org-mark="KB">AI Learning Management Platform</strong><br/>
+            Built an internal platform to manage training data and operational records across customer chatbots, employee chatbots, and callbots.
             <br/><br/>
-            Added query-type, query-spike, and fallback analysis, followed by a response-verification feature to compare legacy ML chatbot answers with generative chatbot answers against the same queries. The operating team was reduced from 14 to 7 members during the platform's adoption.
+            In a two-person project, I handled key parts of the data model, REST APIs, operations interface, and cloud infrastructure. I added query analysis, fallback management, and response comparison between ML and generative chatbots. The operations team decreased from 14 people to 7.
           </>,
         ],
       },
       {
-        company: "KB Kookmin Bank (Dec 2022 — Present)",
+        company: "KB Kookmin Bank",
         timeframe: "Dec 2022 — Sep 2024",
-        role: "AI Platform Engineer | Financial AI Center (Senior Associate)",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>Photorealistic Avatar-based AI Financial Assistant</strong>
-            <br />
-            Operated and maintained video-processing, NLP, Vision, and Hub servers for a customer-facing avatar-based AI financial assistant. Managed and improved training data and operated cloud infrastructure on AWS EKS and Kubernetes.
+            <strong data-experience-title data-org-mark="KB">AI Financial Assistant — Development & Operations</strong><br/>
+            Operated the video-processing, NLP, Vision, and Hub servers for an avatar-based AI financial assistant, and maintained and improved its training data.
             <br/><br/>
-            Reduced cloud operating costs by 30% through Lambda scheduling and HPA, and developed DevOps and CI/CD scripts. Also contributed to a virtual-consultant avatar PoC using Unreal Engine and NVIDIA Audio2Face.
+            Managed AWS EKS and Kubernetes. Applied Lambda scheduling and HPA to reduce cloud operating costs by 30%, and built a virtual-consultant PoC with Unreal Engine and NVIDIA Audio2Face.
           </>,
         ],
       },
       {
-        company: "University Years — Research & Internships",
-        timeframe: "Mar 2017 — Feb 2023",
-        role: "Yeungnam University | B.S. Information & Communication Engineering",
+        company: "Research & Internship Experience",
+        timeframe: "Nov 2020 — Aug 2022",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>MCL Undergraduate Researcher and Research Projects | Nov 2020 — Feb 2022</strong>
-            <br />
-            Participated in AI and computer-vision research, including an ADHD-suspected-group classification model and pipe-damage localisation, and contributed to academic conference presentations and papers.
+            <strong data-experience-title data-org-mark="YU">Undergraduate Researcher, Yeungnam University MCL | Nov 2020 — Feb 2022</strong><br/>
+            Participated in computer-vision and medical-IT research, including conference paper writing and presentations.
           </>,
           <>
-            <strong data-experience-title>Qisens AI | AI Engineering Intern | Mar 2022 — Jun 2022</strong>
-            <br />
-            Developed and optimised an aerial-image segmentation model and improved image preprocessing using a shadow-removal model.
+            <strong data-experience-title data-org-mark="Q">AI Intern, Qisens | Mar 2022 — Jun 2022</strong><br/>
+            Developed and optimised aerial-image segmentation models and improved preprocessing with a shadow-removal model.
           </>,
           <>
-            <strong data-experience-title>Electronics and Telecommunications Research Institute (ETRI) | Research Intern | Jul 2022 — Aug 2022</strong>
-            <br />
-            Worked on blood-pressure estimation using PPG and ECG biosignals, as well as multi-camera calibration and multi-person skeleton detection.
+            <strong data-experience-title data-org-mark="ETRI">Research Intern, ETRI | Jul 2022 — Aug 2022</strong><br/>
+            Worked on blood-pressure estimation using PPG and ECG, multi-camera calibration, and multi-person skeleton detection.
+          </>,
+        ],
+      },
+      {
+        company: "Activities & Military Service",
+        timeframe: "Jul 2026 — Aug 2026",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="KB">KB IT’s Your Life — 7th Cohort Mentor</strong><br/>
+            Mentored participants in the training programme.
+          </>,
+        ],
+      },
+      {
+        company: "Activities & Military Service",
+        timeframe: "Jan 2025 — Dec 2025",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="ECHO">ECHO Corporate Youth Social Contribution Programme</strong><br/>
+            Participated in KB Kookmin Bank’s youth social-contribution programme.
+          </>,
+        ],
+      },
+      {
+        company: "Activities & Military Service",
+        timeframe: "Mar 2023 — Oct 2024",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="YU">Career and AI Mentoring</strong><br/>
+            Took part in career mentoring at Yeungnam University and AI lecture mentoring at Hanyang University.
+          </>,
+        ],
+      },
+      {
+        company: "Activities & Military Service",
+        timeframe: "Feb 2020 — Feb 2022",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="ACT">Gyeongsan Youth Policy Participation Group</strong><br/>
+            Joined youth-policy meetings and submitted suggestions.
+          </>,
+        ],
+      },
+      {
+        company: "Activities & Military Service",
+        timeframe: "Mar 2020 — Nov 2022",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="YU">Hana Technology — University IT Support Work</strong><br/>
+            Worked at a university-affiliated IT support company.
+          </>,
+        ],
+      },
+      {
+        company: "Activities & Military Service",
+        timeframe: "Feb 2018 — Oct 2019",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="ARMY">Republic of Korea Army — Sergeant</strong><br/>
+            Completed mandatory service after early promotion by three months.
           </>,
         ],
       },
@@ -134,12 +197,11 @@ export const aboutEn: About = {
         name: "Yeungnam University",
         description: (
           <>
-            B.S. in Information &amp; Communication Engineering, Mar 2017 – Feb 2023
+            B.S. in Information & Communication Engineering, Mar 2017 – Feb 2023
             <br />
-            GPA 4.46 / 4.5 (Major) · 4.21 / 4.5 (Overall) — full-ride scholarship.
+            GPA 4.46 / 4.5 (Major) · 4.21 / 4.5 (Overall) · Full-ride scholarship
             <br />
-            Undergraduate Researcher at Mobile Communication Lab (MCL), with experience in
-            conference paper writing and academic presentations.
+            Undergraduate researcher at Mobile Communication Lab (MCL), with experience in conference paper writing and academic presentations.
           </>
         ),
       },
@@ -148,6 +210,28 @@ export const aboutEn: About = {
   technical: {
     ...about.technical,
     title: "Technical Skills",
+    skills: [
+      {
+        title: "AI & Machine Learning",
+        description: <><strong>LLM, RAG, AI Agent, Computer Vision</strong><br/>PyTorch, TensorFlow, Transformers, Hugging Face, LangChain, FAISS, OpenCV, YOLO</>,
+        images: [],
+      },
+      {
+        title: "Backend & Web",
+        description: <><strong>Python, FastAPI, REST API</strong><br/>Flask, JavaScript, TypeScript, Next.js, React, HTMX, C++</>,
+        images: [],
+      },
+      {
+        title: "Cloud & DevOps",
+        description: <><strong>AWS, Kubernetes, Docker</strong><br/>Linux, Nginx, Jenkins, GitLab, Argo CD, Harbor, SonarQube, RPA</>,
+        images: [],
+      },
+      {
+        title: "Data & Monitoring",
+        description: <><strong>MySQL, Redis, MongoDB</strong><br/>Prometheus, Grafana, Weights & Biases, Tableau, Plotly</>,
+        images: [],
+      },
+    ],
   },
   awards: {
     ...about.awards,
