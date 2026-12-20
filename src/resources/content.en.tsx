@@ -15,7 +15,7 @@ export const personEn: Person = {
 
 export const homeEn: Home = {
   ...home,
-  subline: "I connect AI with real services and make complex operations simpler.",
+  subline: "“Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”",
   headline: (
     <>
       Financial AI Platform Engineer,
@@ -138,7 +138,7 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="ECHO">ECHO Corporate Youth Social Contribution Programme</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">ECHO Corporate Youth Social Contribution Programme</strong><br/>
             Participated in KB Kookmin Bank’s youth social-contribution programme.
           </>,
         ],
@@ -160,7 +160,7 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="ACT">Gyeongsan Youth Policy Participation Group</strong><br/>
+            <strong data-experience-title data-org-mark="GS" data-org-logo="gyeongsan">Gyeongsan Youth Policy Participation Group</strong><br/>
             Joined youth-policy meetings and submitted suggestions.
           </>,
         ],
