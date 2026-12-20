@@ -5,9 +5,9 @@
 export const PROFESSIONAL_PROJECT_ORDER = [
   "kb-video-consulting",
   "ai-lms-platform",
+  "kb-ai-financial-assistant",
   "kb-chatbot-agent",
   "ai-avatar-poc",
-  "kb-ai-financial-assistant",
   "etri_blood_pressure",
   "aerial_segmentation",
   "adhd-prediction",
@@ -27,6 +27,7 @@ export const FEATURED_PROJECTS = [
   "ai-lms-platform",
   "kb-chatbot-agent",
   "kb-video-consulting",
+  "kb-ai-financial-assistant",
   "python-issue-crawler",
   "ai-news-crawler",
 ] as const;
