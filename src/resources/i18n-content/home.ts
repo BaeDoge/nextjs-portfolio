@@ -24,7 +24,7 @@ export const homeText: Dictionary<HomeText> = {
       role: "Financial AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
-    subline: "“컴퓨터가 이해할 수 있는 코드는 누구나 짤 수 있다. 좋은 프로그래머는 사람이 이해할 수 있는 코드를 짠다.”",
+    subline: "“People fail forward to success.” — Mary Kay Ash",
   },
   en: {
     title: "Seung Ho Bae's Portfolio",
@@ -34,6 +34,6 @@ export const homeText: Dictionary<HomeText> = {
       role: "AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
-    subline: "“Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”",
+    subline: "“People fail forward to success.” — Mary Kay Ash",
   },
 };
