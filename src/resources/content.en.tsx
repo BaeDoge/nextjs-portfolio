@@ -10,15 +10,15 @@ import { CONTACT_EMAIL } from "./contact";
 
 export const personEn: Person = {
   ...person,
-  role: "AI Platform Engineer",
+  role: "Financial AI Platform Engineer",
 };
 
 export const homeEn: Home = {
   ...home,
-  subline: "I develop and operate chatbot, RAG, and video consultation services at KB Kookmin Bank.",
+  subline: "I connect AI with real services and make complex operations simpler.",
   headline: (
     <>
-      AI Platform Engineer,
+      Financial AI Platform Engineer,
       <br />
       building AI services for finance.
     </>
@@ -27,7 +27,7 @@ export const homeEn: Home = {
 
 export const aboutEn: About = {
   ...about,
-  description: "AI Platform Engineer at KB Kookmin Bank, working on chatbots, RAG services, and video consultation.",
+  description: "Financial AI Platform Engineer at KB Kookmin Bank, building AI services and operational platforms.",
   calendar: {
     ...about.calendar,
     link: `mailto:${CONTACT_EMAIL}?subject=Reaching out after seeing your portfolio`,
@@ -36,11 +36,15 @@ export const aboutEn: About = {
     ...about.intro,
     description: (
       <>
-        I&apos;m an <strong>AI Platform Engineer in the Customer Contact Innovation Department at KB Kookmin Bank</strong>. My work includes developing and operating chatbot, callbot, and remote financial-service systems.
+        Hello, I’m Seung Ho Bae. I joined KB Kookmin Bank after graduating from university in 2022, and have been working on financial AI services for four years.
         <br /><br />
-        I built an internal platform that integrates training data and operational information across customer chatbots, employee chatbots, and callbots. I designed a shared ontology structure and query-analysis features, then added a response-comparison workflow to review legacy ML chatbot responses alongside generative chatbot responses.
+        I started with the AI Financial Assistant project at the Financial AI Center. After that, I built an AI learning management platform that brings together training data and operations for customer and employee chatbots and callbots.
         <br /><br />
-        For financial documents that the vendor parser could not handle well, I developed a Qwen3-VL-based parser for selected documents containing complex tables and images. Other documents were handled through the existing solution and separate parsing paths, including Azure API, as part of knowledge-base construction for more than 5,000 documents. I currently work on KB&apos;s video consultation and related video-call systems.
+        I now work on video consultation services in the Customer Contact Innovation Department, connecting video systems used by customers and advisors and improving their experience.
+        <br /><br />
+        My AI background began in an undergraduate research lab, where I worked on modeling across computer vision, time-series, and medical data. I also use on-premises LLMs and AI tools to improve repetitive legacy workflows inside the bank.
+        <br /><br />
+        Alongside AI development, I have hands-on experience with AWS and Kubernetes, server operations, RPA, and chatbot and callbot systems.
       </>
     ),
   },
@@ -134,12 +138,11 @@ export const aboutEn: About = {
         name: "Yeungnam University",
         description: (
           <>
-            B.S. in Information &amp; Communication Engineering, Mar 2017 – Feb 2023
+            B.S. in Information & Communication Engineering, Mar 2017 – Feb 2023
             <br />
-            GPA 4.46 / 4.5 (Major) · 4.21 / 4.5 (Overall) — full-ride scholarship.
+            GPA 4.46 / 4.5 (Major) · 4.21 / 4.5 (Overall) · Full-ride scholarship
             <br />
-            Undergraduate Researcher at Mobile Communication Lab (MCL), with experience in
-            conference paper writing and academic presentations.
+            Undergraduate researcher at Mobile Communication Lab (MCL), with experience in conference paper writing and academic presentations.
           </>
         ),
       },
@@ -148,6 +151,28 @@ export const aboutEn: About = {
   technical: {
     ...about.technical,
     title: "Technical Skills",
+    skills: [
+      {
+        title: "AI & Machine Learning",
+        description: <><strong>LLM, RAG, AI Agent, Computer Vision</strong><br/>PyTorch, TensorFlow, Transformers, Hugging Face, LangChain, FAISS, OpenCV, YOLO</>,
+        images: [],
+      },
+      {
+        title: "Backend & Web",
+        description: <><strong>Python, FastAPI, REST API</strong><br/>Flask, JavaScript, TypeScript, Next.js, React, HTMX, C++</>,
+        images: [],
+      },
+      {
+        title: "Cloud & DevOps",
+        description: <><strong>AWS, Kubernetes, Docker</strong><br/>Linux, Nginx, Jenkins, GitLab, Argo CD, Harbor, SonarQube, RPA</>,
+        images: [],
+      },
+      {
+        title: "Data & Monitoring",
+        description: <><strong>MySQL, Redis, MongoDB</strong><br/>Prometheus, Grafana, Weights & Biases, Tableau, Plotly</>,
+        images: [],
+      },
+    ],
   },
   awards: {
     ...about.awards,
