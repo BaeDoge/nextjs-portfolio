@@ -1,59 +1,69 @@
 ---
-title: "Python Issue Crawler — Evidence-based Technical Publishing"
+title: "Python Issue Crawler — Technical Issue Collection and Verification"
 publishedAt: "2026-12-18"
-summary: "A Python content pipeline for researching troubleshooting, algorithms, open source, and papers, with role-based LLM review, code execution checks, bilingual translation, and controlled Git publishing."
+summary: "A Python tool that collects technical issues and error reports, then supports my hands-on reproduction, testing, and documentation workflow."
 images:
   - "/projects/python-issue-crawler/pipeline.svg"
-tag: "Python / LLM / Developer Tooling"
+tag: "Python / Developer Tooling"
 link: "https://github.com/BaeDoge/python-issue-crawler"
 ---
 
-<Feedback icon variant="success" title="At a glance" description="A technical publishing pipeline that validates source evidence, code, and document structure before an article can be published" />
+<Feedback icon variant="success" title="Project summary" description="A personal developer tool that connects issue discovery with hands-on reproduction, verification, and technical writing" />
 
 ## Background
 
-Publishing technical articles repeatedly involves topic discovery, source research, drafting, fact checks, code validation, translation, and deployment. Generative AI can accelerate writing, but publishing an article with unclear sources or non-working examples creates more maintenance work than it saves.
+When I solve a development issue or investigate a library behaviour, I try to keep the cause and the working fix so I can refer to it later. Relevant discussions and source material are spread across Stack Exchange, GitHub, and official documentation, which makes discovery and duplicate checks time-consuming.
 
-Python Issue Crawler automates research and editorial workflows for algorithms, troubleshooting, open-source analysis, and paper reviews. Its design goal is to prevent drafts from being published when they fail the relevant checks.
+Python Issue Crawler collects technical issues and potential topics in one place. The collected results are not finished articles or automatically published content; they are a starting point for deciding what I should investigate myself.
 
-## Content generation and publishing workflow
+## How I prepare an article
 
-![Python Issue Crawler workflow](/projects/python-issue-crawler/pipeline.svg)
+```text
+Collect technical issues and questions
+              │
+              ▼
+Check duplicates and original sources
+              │
+              ▼
+Reproduce the issue in a real environment
+              │
+              ▼
+Apply the fix and run tests
+              │
+              ▼
+Write the cause and resolution
+              │
+              ▼
+Review code, links, and wording before publishing
+```
 
-## What I built
+The crawler does not turn collected issues directly into finished posts. I reproduce the problem, check whether the proposed solution works, and write and review the explanation and code examples myself. AI tools may help organise source material or review a draft, but testing, final editing, and the publishing decision remain my responsibility.
 
-### 1. Topic discovery and duplicate prevention
+## Main capabilities
 
-Topic-specific source adapters collect candidates from technical Q&A sites such as Stack Exchange, GitHub, LeetCode, OpenAlex, arXiv, and configured web sources. New candidates are compared with published articles and previous drafts to identify potential duplicates. A review flow can require explicit approval before a candidate enters the writing pipeline.
+### 1. Collect issues and source material
 
-### 2. Role-based LLM writing and review
+The tool gathers candidate questions and topics from technical Q&A sources such as Stack Exchange, GitHub, LeetCode, OpenAlex, arXiv, and configured websites. Original URLs and basic metadata are retained for later inspection.
 
-The workflow separates responsibilities across roles such as Scout, Writer, Verifier, Translator, and Repairer. A shared evidence bundle containing source metadata and content hashes lets the writer and reviewer work from the same collected material.
+### 2. Check against existing notes
 
-When a review identifies a problem, the draft is revised and checked again. Retry decisions consider whether the content hash and validation issues have changed, preventing endless retries of an unchanged result. Per-draft diagnostic JSON and batch reports preserve the reasoning and outcome of each attempt.
+New candidates are compared with published articles and previous drafts to identify similar topics. When the same error appears under a different version or environment, I review the differences before deciding whether it deserves a separate article.
 
-### 3. Topic-specific code and document checks
+### 3. Reproduce and test
 
-The pipeline does not apply one generic rule set to every article type.
+I investigate selected issues in the relevant environment and check the result before and after applying a fix. Algorithm examples are run against test cases, while troubleshooting notes include the versions, commands, and configuration needed to understand the result.
 
-- Algorithms: structured test cases are executed in isolated Python child processes with timeouts and restricted imports.
-- Troubleshooting: the reported problem, reproduction, cause, and correction are checked together; code, command, and configuration blocks are matched to the technology being investigated.
-- Open-source and paper reviews: source metadata, explanation consistency, MDX structure, and references are checked.
-- Images: an image is omitted when the configured vision model cannot give a conclusive review.
+### 4. Write and review the article
 
-### 4. Korean and English content synchronisation
+I use the original sources to document the conditions, cause, resolution, and caveats. Before publishing, I check code examples, reference links, the MDX layout, and consistency of technical terms between Korean and English versions.
 
-English translations are generated from reviewed Korean drafts. Validation checks preserve technical identifiers, code, versions, exception names, and command-line options. The translation workflow also checks the original MDX component structure and emphasis rather than introducing unnecessary visual changes.
+### 5. Track drafts and publishing status
 
-### 5. Publishing, status, and recovery
-
-Multiple Git repositories can be configured as publishing targets, each with its own Korean and English article directories and image paths. The pipeline can also remain local-only so drafts are reviewed before any push.
-
-The interactive management workflow includes publication status, remote-branch refresh, pending translation, ready-to-publish drafts, cleanup and recovery, and retries for previously failed items. The goal is to retain failure reasons and review history so work can resume safely.
+Drafts, review status, and publishing targets are managed separately. I can keep automatic pushing disabled, review the local draft, and publish it myself after the checks are complete.
 
 ## Technology
 
-<TechStack items={["Python", "uv", "CrewAI", "OpenAI-compatible API", "OmniRoute", "Git", "MDX", "pytest"]} />
+<TechStack items={["Python", "uv", "Git", "MDX", "pytest", "OpenAI-compatible API"]} />
 
 ## Run locally
 
@@ -63,8 +73,8 @@ cp .env.example .env
 uv run engine.py
 ~~~
 
-On Windows Command Prompt, use copy .env.example .env. Configure the LLM endpoint and API key, then select the topic and publishing target from the menu. For initial operation, keep AUTO_PUSH=false and review local drafts before publishing.
+Configure the source scope and target repositories, then review collected candidates from the menu. Keeping AUTO_PUSH=false allows local drafts to be checked before publishing.
 
 ## Takeaways
 
-The important part of content automation is not the speed of generation; it is preventing incorrect material from advancing to publication. Topic-specific checks, executable code tests, MDX structure preservation, per-draft diagnostics, and retry history make generation and verification independent stages of the workflow.
+Collecting search results and solving a technical issue are different tasks. The tool reduces the time spent finding relevant issues, while I keep reproduction, testing, writing, and final review as hands-on parts of the process.
