@@ -51,7 +51,7 @@ export const aboutEn: About = {
       {
         company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "May 2026 — Present",
-        role: "Customer Contact Innovation Department | Senior Associate",
+        role: "AI Platform Engineer | Customer Contact Innovation Dept. (Senior Associate)",
         achievements: [
           <>
             <strong data-experience-title>KB Video Consultation System — Development and Operations</strong>
@@ -63,7 +63,7 @@ export const aboutEn: About = {
       {
         company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "Apr 2026 — May 2026",
-        role: "Customer Contact Innovation Department | Senior Associate",
+        role: "AI Platform Engineer | Customer Contact Innovation Dept. (Senior Associate)",
         achievements: [
           <>
             <strong data-experience-title>Generative AI Transition for the Customer Chatbot</strong>
@@ -77,7 +77,7 @@ export const aboutEn: About = {
       {
         company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "Jun 2025 — Mar 2026",
-        role: "Customer Contact Innovation Department | Senior Associate",
+        role: "AI Platform Engineer | Customer Contact Innovation Dept. (Senior Associate)",
         achievements: [
           <>
             <strong data-experience-title>AI Learning Management Platform</strong>
@@ -91,7 +91,7 @@ export const aboutEn: About = {
       {
         company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "Dec 2022 — Sep 2024",
-        role: "Financial AI Center | Senior Associate",
+        role: "AI Platform Engineer | Financial AI Center (Senior Associate)",
         achievements: [
           <>
             <strong data-experience-title>Photorealistic Avatar-based AI Financial Assistant</strong>
