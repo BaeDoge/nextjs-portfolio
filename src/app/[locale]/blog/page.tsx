@@ -34,10 +34,16 @@ export default async function Blog() {
   );
   const allPosts = posts
     .filter((post) => !pinnedPostSlugs.includes(post.slug))
-    .sort(
-      (a, b) =>
-        new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
-    )
+    .sort((a, b) => {
+      const aHasImage = Boolean(a.metadata.image || a.metadata.images?.length);
+      const bHasImage = Boolean(b.metadata.image || b.metadata.images?.length);
+
+      if (aHasImage !== bHasImage) return aHasImage ? -1 : 1;
+      return (
+        new Date(b.metadata.publishedAt).getTime() -
+        new Date(a.metadata.publishedAt).getTime()
+      );
+    })
     .map(({ slug, metadata }) => ({ slug, metadata }));
 
   return (
