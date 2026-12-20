@@ -83,13 +83,13 @@ export async function Projects({ range, exclude, include, compact = false, categ
           <img
             src={image}
             alt=""
-            width={104}
+            width={128}
             height={72}
             loading="lazy"
-            style={{ width: 104, height: 72, flexShrink: 0, objectFit: "cover", borderRadius: 8 }}
+            style={{ width: 128, height: 72, flexShrink: 0, objectFit: "cover", borderRadius: 8 }}
           />
         ) : (
-          <div style={{ width: 104, height: 72, flexShrink: 0, borderRadius: 8, background: "var(--neutral-alpha-weak)" }} />
+          <div style={{ width: 128, height: 72, flexShrink: 0, borderRadius: 8, background: "var(--neutral-alpha-weak)" }} />
         )}
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.45, color: "var(--neutral-on-background-strong)" }}>
