@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+ <title id="title">Stay-at architecture</title>
+ <desc id="desc">Accommodation data and Korean review insights</desc>
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#f7f9fc"/>
+   <stop offset="1" stop-color="#edf2f8"/>
+  </linearGradient>
+ </defs>
+ <rect width="1200" height="690" rx="28" fill="url(#bg)"/>
+ <text x="66" y="76" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2.4" fill="#57749a">SYSTEM OVERVIEW</text>
+ <text x="66" y="126" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="750" fill="#1e2b3d">Stay-at</text>
+ <text x="66" y="158" font-family="Inter,Arial,sans-serif" font-size="17" fill="#617086">Accommodation data and Korean review insights</text>
+ <g>
+    <rect x="66" y="208" width="1068" height="72" rx="16" fill="#ffffff" stroke="#d6dee9" stroke-width="2"/>
+    <circle cx="112" cy="244" r="21" fill="#355b91"/>
+    <text x="112" y="250" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">01</text>
+    <text x="154" y="237" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#213047">Information sources</text>
+    <text x="154" y="260" font-family="Inter,Arial,sans-serif" font-size="15" fill="#617086">Property details, platforms and public map data</text>
+    <path d="M600 282 v18 m-7 -7 7 7 7 -7" fill="none" stroke="#8293aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+<g>
+    <rect x="66" y="304" width="1068" height="72" rx="16" fill="#ffffff" stroke="#d6dee9" stroke-width="2"/>
+    <circle cx="112" cy="340" r="21" fill="#355b91"/>
+    <text x="112" y="346" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">02</text>
+    <text x="154" y="333" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#213047">Python collection</text>
+    <text x="154" y="356" font-family="Inter,Arial,sans-serif" font-size="15" fill="#617086">Normalise names, collect reviews, match properties</text>
+    <path d="M600 378 v18 m-7 -7 7 7 7 -7" fill="none" stroke="#8293aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+<g>
+    <rect x="66" y="400" width="1068" height="72" rx="16" fill="#ffffff" stroke="#d6dee9" stroke-width="2"/>
+    <circle cx="112" cy="436" r="21" fill="#355b91"/>
+    <text x="112" y="442" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">03</text>
+    <text x="154" y="429" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#213047">Quality & review analysis</text>
+    <text x="154" y="452" font-family="Inter,Arial,sans-serif" font-size="15" fill="#617086">Duplicate checks and Korean-language topic insights</text>
+    <path d="M600 474 v18 m-7 -7 7 7 7 -7" fill="none" stroke="#8293aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+<g>
+    <rect x="66" y="496" width="1068" height="72" rx="16" fill="#eaf2ff" stroke="#7295c8" stroke-width="2"/>
+    <circle cx="112" cy="532" r="21" fill="#355b91"/>
+    <text x="112" y="538" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">04</text>
+    <text x="154" y="525" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#213047">Next.js experience</text>
+    <text x="154" y="548" font-family="Inter,Arial,sans-serif" font-size="15" fill="#617086">Property discovery, maps, reviews and nearby places</text>
+    
+   </g>
+ <rect x="66" y="610" width="1068" height="42" rx="12" fill="#e2eaf5"/>
+ <circle cx="88" cy="631" r="5" fill="#355b91"/>
+ <text x="106" y="636" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#3d5472">Only records that pass source and data-quality checks are shown</text>
+</svg>
