@@ -50,77 +50,77 @@ export const aboutEn: About = {
     experiences: [
       {
         company: "KB Kookmin Bank",
-        timeframe: "Dec 2022 — Present",
-        role: "AI Platform Engineer (Senior Associate, Customer Contact Innovation Dept.)",
+        timeframe: "May 2026 — Present",
+        role: "Customer Contact Innovation Department | Senior Associate",
         achievements: [
           <>
-            <span data-experience-date>May 2026 — Dec 2026</span>
             <strong data-experience-title>KB Video Consultation System — Development and Operations</strong>
             <br />
-            I develop new features for and operate a video-consultation channel that supports remote financial-product subscriptions and related banking services as part of a 6–10-person project team.
-            <br />
-            I also operate the real-name verification and new trust-subscription video-call systems, and develop service improvements based on VOC from frontline employees and customers. My work includes functions related to identity verification, such as ID authenticity checks and face matching.
-            <a
-              href="https://www.bizwnews.com/news/articleView.html?idxno=134113"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--brand-on-background-medium)" }}
-            >
-              &nbsp;&nbsp;Press coverage &rarr;
-            </a>
+            Develop and operate new features for the remote video-consultation channel, which supports financial-product subscriptions and related services. The scope also includes separate video-call workflows for real-name verification and new trust subscriptions, with service improvements based on customer and frontline feedback.
           </>,
+        ],
+      },
+      {
+        company: "KB Kookmin Bank",
+        timeframe: "Apr 2026 — May 2026",
+        role: "Customer Contact Innovation Department | Senior Associate",
+        achievements: [
           <>
-            <span data-experience-date>Apr 2026 — May 2026</span>
-            <strong data-experience-title>Generative AI Agent for KB&apos;s Customer Chatbot</strong>
+            <strong data-experience-title>Generative AI Transition for the Customer Chatbot</strong>
             <br />
-            Contributed to the transition from a rule-based chatbot to a generative answer system that can respond to customer intent and context.
-            <br />
-            On an 11–20-person project team, my scope covered Agent development, RAG knowledge-base construction and embeddings for documents such as product descriptions and terms, and Agent response evaluation. I also developed a Qwen3-VL-based parser to address limitations in processing complex financial documents, supporting knowledge-base construction for more than 5,000 documents.
-            <a
-              href="https://www.etnews.com/20260326000047"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--brand-on-background-medium)" }}
-            >
-              &nbsp;&nbsp;Press coverage →
-            </a>
+            Contributed to the transition from the previous BERT-based intent-classification ML chatbot with predefined answers to a generative AI Agent. My work covered Agent development, RAG knowledge-base and embedding construction for product documents and terms, and response evaluation. The Qwen3-VL parser was applied to selected documents containing complex tables and images; other documents used the existing solution and separate parsing paths.
+            <br/><br/>
+            <span>Historical service metric: materials from September 2022 reported approximately 50,000 traffic events for the customer chatbot in KB Star Banking. This is a historical usage reference for the earlier service, not a performance metric from my 2026 generative-AI project.</span>
           </>,
+        ],
+      },
+      {
+        company: "KB Kookmin Bank",
+        timeframe: "Jun 2025 — Mar 2026",
+        role: "Customer Contact Innovation Department | Senior Associate",
+        achievements: [
           <>
-            <span data-experience-date>Jun 2025 — Mar 2026</span>
             <strong data-experience-title>AI Learning Management Platform</strong>
             <br />
-            An in-house, two-developer project built with one junior developer. I covered most of the development, including infrastructure, cloud, web services, AI models, and analytics. I designed a shared ontology structure across channels and built query-type, query-spike, and fallback analysis. After the generative-AI chatbot transition, I added a response-comparison workflow to review legacy ML and generative chatbot responses side by side. Five business users use the platform.
-          </>,
-          <>
-            <span data-experience-date>Dec 2022 — Sep 2024</span>
-            <strong data-experience-title>Financial AI Center — Photorealistic Avatar-based AI Financial Assistant</strong>
-            <br />
-            On an 11–20-person project team, I operated and maintained the video-processing, NLP, Vision, and Hub servers; managed and improved training data; operated cloud servers on AWS EKS and Kubernetes; optimised cloud costs with Lambda scheduling and HPA; and built DevOps / CI-CD pipelines.
+            Built an internal platform to manage training data and operational workflows across customer chatbots, employee chatbots, and callbots. In a two-person project with one junior developer, I handled most of the core implementation across the shared ontology, REST APIs, web interface, data processing and analytics, and cloud infrastructure.
+            <br/><br/>
+            Added query-type, query-spike, and fallback analysis, followed by a response-verification feature to compare legacy ML chatbot answers with generative chatbot answers against the same queries. The operating team was reduced from 14 to 7 members during the platform's adoption.
           </>,
         ],
       },
       {
-        company: "ETRI (Electronics and Telecommunications Research Institute)",
-        timeframe: (about.work.experiences?.[1] as any)?.timeframe ?? "",
-        role: (about.work.experiences?.[1] as any)?.role ?? "Research Intern",
+        company: "KB Kookmin Bank",
+        timeframe: "Dec 2022 — Sep 2024",
+        role: "Financial AI Center | Senior Associate",
         achievements: [
           <>
-            Developed a deep-learning model for blood pressure estimation from PPG and
-            ECG biosignals.
+            <strong data-experience-title>Photorealistic Avatar-based AI Financial Assistant</strong>
             <br />
-            Research on multi-camera calibration and multi-person skeleton detection.
+            Operated and maintained video-processing, NLP, Vision, and Hub servers for a customer-facing avatar-based AI financial assistant. Managed and improved training data and operated cloud infrastructure on AWS EKS and Kubernetes.
+            <br/><br/>
+            Reduced cloud operating costs by 30% through Lambda scheduling and HPA, and developed DevOps and CI/CD scripts. Also contributed to a virtual-consultant avatar PoC using Unreal Engine and NVIDIA Audio2Face.
           </>,
         ],
       },
       {
-        company: (about.work.experiences?.[2] as any)?.company ?? "Qisens AI",
-        timeframe: (about.work.experiences?.[2] as any)?.timeframe ?? "",
-        role: "AI Engineer Intern (ICT Undergraduate Internship)",
+        company: "Yeungnam University",
+        timeframe: "Mar 2017 — Feb 2023",
+        role: "B.S. Information & Communication Engineering | Undergraduate Research and Internships",
         achievements: [
           <>
-            Developed and optimised an object segmentation model for aerial imagery.
+            <strong data-experience-title>MCL Undergraduate Researcher and Research Projects | Nov 2020 — Feb 2022</strong>
             <br />
-            Improved preprocessing performance by applying a shadow-removal GAN model.
+            Participated in AI and computer-vision research, including an ADHD-suspected-group classification model and pipe-damage localisation, and contributed to academic conference presentations and papers.
+          </>,
+          <>
+            <strong data-experience-title>Qisens AI | AI Engineering Intern | Mar 2022 — Jun 2022</strong>
+            <br />
+            Developed and optimised an aerial-image segmentation model and improved image preprocessing using a shadow-removal model.
+          </>,
+          <>
+            <strong data-experience-title>Electronics and Telecommunications Research Institute (ETRI) | Research Intern | Jul 2022 — Aug 2022</strong>
+            <br />
+            Worked on blood-pressure estimation using PPG and ECG biosignals, as well as multi-camera calibration and multi-person skeleton detection.
           </>,
         ],
       },
