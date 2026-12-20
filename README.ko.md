@@ -55,7 +55,9 @@ Work 페이지에서는 회사에서 수행한 주요 프로젝트를 개인 프
 | [Python Issue Crawler](https://github.com/BaeDoge/python-issue-crawler) | 근거 자료 수집, 역할별 LLM 검수, 격리된 코드 실행 검증, 한국어·영어 MDX 생성 및 다중 저장소 발행 파이프라인 |
 | [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | 과거 사건 날짜 검증, 이미지 라이선스·EXIF 확인, LLM 편집 검수 및 출처를 포함한 카드뉴스 생성 |
 | [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | RSS와 GitHub 자료 수집, 선택적 LLM 분석, PDF·XLSX·JSON 보고서 생성 및 이메일 전달 |
-| [Threads Carousel Studio](https://github.com/BaeDoge/python-image-generator) | 로컬 GPU 이미지 생성 및 6장형 Threads 캐러셀 검증 파이프라인 |
+| [BUYMA Price Manager](https://baeseungho.vercel.app/work/buyma-price-manager) · [GitHub](https://github.com/BaeDoge/python-buyma-management) | 상품 가격 비교, 규칙 기반 변경안 계산, 사전 검토, 일괄 처리 및 실행 이력 관리 도구 |
+| [Stay-at](https://naedonstay.vercel.app/) · [프로젝트 소개](https://baeseungho.vercel.app/work/stay-at-hotel-research) · [GitHub](https://github.com/BaeDoge/nextjs-hotel-platform) | 여러 출처의 숙소 정보와 평점, 한국어 리뷰 인사이트, 지도 및 주변 장소를 제공하는 웹 플랫폼 |
+| [Threads Carousel Studio](https://baeseungho.vercel.app/work/ai-illustration-generator) · [GitHub](https://github.com/BaeDoge/python-image-generator) | 로컬 GPU 이미지 생성, 문구·이미지 검증 및 6장 캐러셀 합성을 연결한 콘텐츠 제작 파이프라인 |
 | [Java 8 Offline Setup Kit](https://github.com/BaeDoge/java8-develop-env) | 제한된 Windows 환경을 위한 CMD 기반 Java 8 및 Gradle 도구 체인 준비 |
 | [BAND NIGHT](https://github.com/BaeDoge/nextjs-band-concert-webpage) | 모바일 중심 공연 초대 및 관객 참여 웹사이트 |
 | [Baejoon](https://github.com/BaeDoge/nextjs-tech-blog) | 알고리즘, 트러블슈팅, 논문 및 오픈소스 분석 기술 블로그 |

@@ -55,7 +55,9 @@ Projects outside the professional-project list are presented as independent engi
 | [Python Issue Crawler](https://github.com/BaeDoge/python-issue-crawler) | Evidence bundles, role-based LLM review, isolated code checks, bilingual MDX, and controlled multi-repository publishing |
 | [20years-ago](https://github.com/BaeDoge/python-20years-ago-platform) | Event-date evidence, image licence and EXIF checks, LLM editorial review, and source-attributed card rendering |
 | [AI News Crawler](https://github.com/BaeDoge/python-ai-news-crawler) | RSS and GitHub collection, optional LLM analysis with fallback, PDF/XLSX/JSON reporting, and email delivery |
-| [Threads Carousel Studio](https://github.com/BaeDoge/python-image-generator) | Local GPU illustration generation and verification pipeline for six-card Threads carousels |
+| [BUYMA Price Manager](https://baeseungho.vercel.app/en/work/buyma-price-manager) · [GitHub](https://github.com/BaeDoge/python-buyma-management) | Product-price comparison, rule-based change proposals, pre-execution review, batch processing, and execution history |
+| [Stay-at](https://naedonstay.vercel.app/) · [Case study](https://baeseungho.vercel.app/en/work/stay-at-hotel-research) · [GitHub](https://github.com/BaeDoge/nextjs-hotel-platform) | Accommodation discovery with multi-source ratings, Korean-language review insights, maps, and nearby places |
+| [Threads Carousel Studio](https://baeseungho.vercel.app/en/work/ai-illustration-generator) · [GitHub](https://github.com/BaeDoge/python-image-generator) | A local GPU content pipeline connecting image generation, copy and image validation, and six-card carousel composition |
 | [Java 8 Offline Setup Kit](https://github.com/BaeDoge/java8-develop-env) | CMD-based Java 8 and Gradle toolchain preparation for restricted Windows environments |
 | [BAND NIGHT](https://github.com/BaeDoge/nextjs-band-concert-webpage) | Mobile-first concert invitation and audience participation platform |
 | [Baejoon](https://github.com/BaeDoge/nextjs-tech-blog) | Technical learning blog for algorithms, troubleshooting, papers, and open-source analysis |
