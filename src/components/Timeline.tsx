@@ -15,7 +15,6 @@ const CATS = [
   { id: "study", label: "학업", labelEn: "Education", color: "#378ADD", light: "#85B7EB" },
   { id: "military", label: "병역", labelEn: "Military Service", color: "#657C62", light: "#A0B89A" },
   { id: "workstudy", label: "근로", labelEn: "Work-study", color: "#8B7BB8", light: "#B5A8D5" },
-  { id: "community", label: "지역 활동", labelEn: "Community", color: "#8A8E9B", light: "#B5B8C2" },
   { id: "research", label: "연구", labelEn: "Research", color: "#7F77DD", light: "#AFA9EC" },
   { id: "intern", label: "인턴십", labelEn: "Internships", color: "#1D9E75", light: "#5DCAA5" },
   { id: "kb", label: "KB 프로젝트", labelEn: "KB Projects", color: "#D85A30", light: "#F0997B" },
@@ -126,8 +125,8 @@ export const TIMELINE_ACTS = [
   },
   {
     c: "external",
-    t: "멘토링·대내외 활동",
-    en: "Mentoring and External Activities",
+    t: "대내외 활동",
+    en: "External Activities",
     sy: 2023, sm: 3, ey: 2026, em: 8,
     d: "영남대학교 취업 멘토링, 한양대학교 AI 강의 멘토링, ECHO, KB IT’s Your Life 멘토링 등",
     dEn: "Career and AI mentoring, ECHO youth social-contribution programme, and KB IT’s Your Life mentoring.",
@@ -169,7 +168,7 @@ export const DETAIL_EVENTS = [
     g: ["전산지원"], gEn: ["IT Support"],
   },
   {
-    c: "community",
+    c: "external",
     t: "경산시 청년정책참여단",
     en: "Gyeongsan Youth Policy Participation Group",
     sy: 2020, sm: 2, ey: 2022, em: 2,

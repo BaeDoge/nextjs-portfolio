@@ -63,8 +63,8 @@ export default async function Work() {
           </Heading>
           <Text variant="body-default-s" onBackground="neutral-weak">
             {isEn
-              ? "Competition projects are separated by team and individual participation."
-              : "팀으로 참여한 공모전과 개인으로 참가한 공모전을 나누어 정리했습니다."}
+              ? "Selected projects developed for competitions."
+              : "공모전으로 진행한 대표 프로젝트입니다."}
           </Text>
         </Column>
         <Column fillWidth gap="s">
@@ -83,12 +83,12 @@ export default async function Work() {
       <Column fillWidth gap="l" marginTop="32">
         <Column gap="xs" paddingX="l">
           <Heading as="h2" variant="heading-strong-xl">
-            {isEn ? "Personal Projects" : "개인 프로젝트"}
+            {isEn ? "Side Projects" : "사이드 프로젝트"}
           </Heading>
           <Text variant="body-default-s" onBackground="neutral-weak">
             {isEn
-              ? "Projects I planned and built independently outside my professional and competition work."
-              : "실무와 공모전 외에 개인적인 관심과 문제 해결을 바탕으로 기획하고 개발한 프로젝트입니다."}
+              ? "Ideas and projects I have explored and built using AI across different areas."
+              : "AI를 활용하여 다양하게 진행한 아이디어와 프로젝트입니다."}
           </Text>
         </Column>
         <Projects category="personal" />

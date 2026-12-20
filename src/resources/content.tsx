@@ -115,7 +115,7 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">화상상담시스템 개발·운영</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">화상상담시스템 개발·운영</strong><br/>
             고객이 영상으로 상담하며 금융상품에 가입하고 관련 업무를 처리할 수 있도록 서비스 기능을 개발·운영하고 있습니다.
             <br/><br/>
             실명인증 및 신탁 신규 가입 등 별도 영상통화 업무도 함께 운영하며, 고객과 상담직원의 VOC를 반영해 사용 흐름을 개선하고 있습니다.
@@ -128,7 +128,7 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">고객용 챗봇 생성형 AI 전환</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">고객용 챗봇 생성형 AI 전환</strong><br/>
             기존 ML 챗봇을 생성형 AI Agent 구조로 전환하며, 상품설명서·약관 기반 RAG 지식베이스 구축과 Agent 답변 품질 평가를 담당했습니다.
           </>,
         ],
@@ -139,7 +139,7 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">AI 학습관리 플랫폼 개발</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">AI 학습관리 플랫폼 개발</strong><br/>
             고객용·직원용 챗봇과 콜봇의 학습데이터 및 운영 이력을 통합 관리하는 사내 플랫폼을 개발했습니다.
             <br/><br/>
             2인 개발 프로젝트에서 데이터 모델, REST API, 운영 화면, 클라우드 인프라 등 주요 기능을 맡았습니다. 질의 분석과 Fallback 관리, ML·생성형 챗봇 답변 비교 기능을 추가했으며, 운영 담당 인원은 14명에서 7명으로 줄었습니다.
@@ -152,7 +152,7 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">AI 금융비서 개발·운영</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">AI 금융비서 개발·운영</strong><br/>
             실사 아바타 기반 AI 금융비서의 영상처리 서버와 NLP·Vision·Hub 서버 운영, 학습데이터 관리·개선을 담당했습니다.
             <br/><br/>
             AWS EKS·Kubernetes를 운영하고 Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감했습니다. Unreal Engine과 NVIDIA Audio2Face를 활용한 가상 상담원 PoC도 수행했습니다.
@@ -165,32 +165,32 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">영남대학교 MCL 학부연구원 | 2020.11 — 2022.02</strong><br/>
+            <strong data-experience-title data-org-mark="YU" data-org-logo="yu">영남대학교 MCL 학부연구원 | 2020.11 — 2022.02</strong><br/>
             영상처리·의료 IT 분야 연구와 논문 작성, 학술대회 발표에 참여했습니다.
           </>,
           <>
-            <strong data-experience-title data-org-mark="Q">Qisens AI 인턴 | 2022.03 — 2022.06</strong><br/>
+            <strong data-experience-title data-org-mark="Q" data-org-logo="q">Qisens AI 인턴 | 2022.03 — 2022.06</strong><br/>
             항공 영상 Segmentation 모델 개발·최적화와 그림자 제거 모델을 활용한 전처리 개선을 수행했습니다.
           </>,
           <>
-            <strong data-experience-title data-org-mark="ETRI">ETRI 연구 인턴 | 2022.07 — 2022.08</strong><br/>
+            <strong data-experience-title data-org-mark="ETRI" data-org-logo="etri">ETRI 연구 인턴 | 2022.07 — 2022.08</strong><br/>
             PPG·ECG 기반 혈압 추정과 Multi-Camera Calibration, Multi-Person Skeleton Detection 연구를 수행했습니다.
           </>,
         ],
       },
       {
-        company: "대내외 활동 · 병역",
+        company: "대내외 활동",
         timeframe: "2026.07 — 2026.08",
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">KB IT’s Your Life 7기 멘토링</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">KB IT’s Your Life 7기 멘토링</strong><br/>
             교육 과정 참여자 대상 멘토링을 수행했습니다.
           </>,
         ],
       },
       {
-        company: "대내외 활동 · 병역",
+        company: "대내외 활동",
         timeframe: "2025.01 — 2025.12",
         role: "",
         achievements: [
@@ -201,18 +201,18 @@ const about: About = {
         ],
       },
       {
-        company: "대내외 활동 · 병역",
+        company: "대내외 활동",
         timeframe: "2023.03 — 2024.10",
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">취업선배 멘토링 · AI 강의 멘토링</strong><br/>
+            <strong data-experience-title data-org-mark="YU" data-org-logo="yu">취업선배 멘토링 · AI 강의 멘토링</strong><br/>
             영남대학교 취업선배 멘토링과 한양대학교 AI 강의 멘토링에 참여했습니다.
           </>,
         ],
       },
       {
-        company: "대내외 활동 · 병역",
+        company: "대내외 활동",
         timeframe: "2020.02 — 2022.02",
         role: "",
         achievements: [
@@ -223,18 +223,18 @@ const about: About = {
         ],
       },
       {
-        company: "대내외 활동 · 병역",
+        company: "대내외 활동",
         timeframe: "2020.03 — 2022.11",
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">하나테크놀러지 교외근로</strong><br/>
+            <strong data-experience-title data-org-mark="YU" data-org-logo="yu">하나테크놀러지 교외근로</strong><br/>
             대학 부속 전산지원 기업에서 교외근로를 수행했습니다.
           </>,
         ],
       },
       {
-        company: "대내외 활동 · 병역",
+        company: "병역",
         timeframe: "2018.02 — 2019.10",
         role: "",
         achievements: [

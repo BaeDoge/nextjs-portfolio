@@ -128,6 +128,7 @@ export async function Projects({ range, exclude, include, compact = false, categ
             content={post.content}
             avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
             link={post.metadata.link || ""}
+            linkLabel={post.metadata.linkLabel || (isEn ? "External link" : "프로젝트 링크")}
           />
         </Column>
       ))}
