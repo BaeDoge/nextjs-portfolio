@@ -444,7 +444,7 @@ function DetailedActivities({ now }: { now: TimelineNow }) {
             {years.map(y => (
               <span key={y} style={{
                 position: "absolute",
-                left: `${((y - SY) * 12 / TM * 100).toFixed(1)}%`,
+                left: percent((y - SY) * 12),
                 transform: "translateX(-50%)",
                 fontSize: 10, fontWeight: 500, color: "var(--neutral-on-background-weak)",
               }}>{y}</span>
@@ -462,7 +462,7 @@ function DetailedActivities({ now }: { now: TimelineNow }) {
                   </div>
                   <div style={{ position: "relative", flex: 1, height: 26, minHeight:26,maxHeight:26,overflow:'hidden',background: "var(--neutral-alpha-weak)", borderRadius: 3 }}>
                     {years.map(y => (
-                      <div key={y} style={{ position: "absolute", left: `${((y - SY) * 12 / TM * 100).toFixed(1)}%`, top: 0, bottom: 0, width: 1, background: "var(--neutral-alpha-weak)", pointerEvents: "none" }} />
+                      <div key={y} style={{ position: "absolute", left: percent((y - SY) * 12), top: 0, bottom: 0, width: 1, background: "var(--neutral-alpha-weak)", pointerEvents: "none" }} />
                     ))}
                     <div style={{ position: "absolute", left: percent(nowOff), top: -3, bottom: -3, width: 2, background: "#E24B4A", borderRadius: 1, zIndex: 4, pointerEvents: "none" }}>
                       <span style={{ position: "absolute", top: -16, left: "50%", transform: "translateX(-50%)", fontSize: 9, color: "#E24B4A", fontWeight: 500, whiteSpace: "nowrap" }}>{isEn ? "Now" : "현재"}</span>
