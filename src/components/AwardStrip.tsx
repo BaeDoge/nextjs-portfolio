@@ -25,6 +25,9 @@ export default function AwardStrip({
 
   // 무한 루프용 두 배 복사. 두 번째 묶음은 화면 읽기/키보드 탐색에서 제외합니다.
   const doubled = [...items, ...items];
+  const openImageLabel = /[가-힣]/.test(title)
+    ? "새 탭에서 이미지 열기"
+    : "Open image in a new tab";
 
   useEffect(() => {
     const track = trackRef.current;
@@ -179,7 +182,7 @@ export default function AwardStrip({
                 href={item.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${item.label} - 새 탭에서 이미지 열기`}
+                aria-label={`${item.label} - ${openImageLabel}`}
                 aria-hidden={isDuplicate}
                 tabIndex={isDuplicate ? -1 : 0}
                 style={{
