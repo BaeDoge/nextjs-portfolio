@@ -6,7 +6,7 @@ const person: Person = {
   firstName: "Seung Ho",
   lastName: "Bae",
   name: `Seung Ho Bae`,
-  role: "AI Platform Engineer",
+  role: "Financial AI Platform Engineer",
   avatar: "/images/avatar.jpg",
   avatar_wide: "/images/avatar_wide.jpg",
   email: CONTACT_EMAIL,
@@ -55,12 +55,12 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>금융권 AI Platform Engineer,<br/>배승호입니다.</>,
+  headline: <>Financial AI Platform Engineer,<br/>배승호입니다.</>,
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">AI Platform Engineer</strong>{" "}
+        <strong className="ml-4">Financial AI Platform Engineer</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
           KB Kookmin Bank
@@ -69,7 +69,7 @@ const home: Home = {
     ),
     href: "/work/ai-lms-platform",
   },
-  subline: <>KB국민은행에서 챗봇·RAG·영상상담 등 금융 AI 서비스의 개발과 운영을 맡고 있습니다.</>,
+  subline: <>AI를 실제 서비스에 연결하고, 복잡한 운영을 더 단순하게 만듭니다.</>,
 };
 
 const about: About = {
@@ -93,23 +93,15 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        <strong>KB국민은행 고객컨택혁신부</strong>에서 Python 기반의 챗봇·콜봇과 비대면 금융 AI 서비스를 개발하고 운영하고 있습니다.
+        안녕하세요. 2022년 대학 졸업 후 4년째 KB국민은행에서 근무하고 있는 배승호입니다.
         <br /><br />
-        고객용·직원용 챗봇과 콜봇의 학습 데이터 및 운영 정보를 통합하는 AI 학습관리 플랫폼을 개발했습니다. 공통 온톨로지 구조와 질의 분석 기능을 설계했고, 생성형 챗봇 전환 이후에는 기존 ML 챗봇과 생성형 챗봇의 답변을 같은 질의 기준으로 비교할 수 있는 검증 기능을 추가했습니다.
+        금융AI센터의 AI 금융비서 프로젝트를 시작으로, 고객용·직원용 챗봇과 콜봇을 통합 관리하는 AI 학습관리 플랫폼을 개발했습니다.
         <br /><br />
-        금융 문서 처리 과정에서 기존 파서가 표와 이미지 정보를 충분히 읽지 못하는 문제를 개선하기 위해 Qwen3-VL 기반 파서를 개발했습니다. 이 파서는 복잡한 표와 이미지가 포함된 일부 문서에 적용했고, 그 외 문서는 기존 솔루션과 Azure API 등 별도 처리 경로를 함께 사용해 5천 건이 넘는 문서의 지식베이스 구축을 지원했습니다. 현재는 KB 화상상담시스템과 관련 영상통화 인증 업무의 개발 및 운영을 맡고 있습니다.
+        현재는 고객컨택혁신부에서 화상상담 서비스를 담당하며, 고객과 상담직원이 이용하는 영상 시스템을 연결하고 사용 경험을 개선하는 업무를 하고 있습니다.
         <br /><br />
-        <span style={{
-          display: "block",
-          marginTop: "4px",
-          paddingLeft: "14px",
-          borderLeft: "2px solid var(--neutral-alpha-medium)",
-          fontSize: "0.88em",
-          lineHeight: 1.8,
-          color: "var(--neutral-on-background-weak)"
-        }}>
-          I&apos;m an AI Platform Engineer at KB Kookmin Bank. My work includes chatbot operations, AI evaluation, document parsing, and video-consultation services.
-        </span>
+        학부 연구실에서 영상·시계열·의료 데이터 등 다양한 도메인의 모델링을 경험했고, 현재는 사내 온프레미스 LLM과 AI 도구를 활용해 반복적인 레거시 업무를 개선하고 있습니다.
+        <br /><br />
+        AI 모델 개발뿐 아니라 AWS·Kubernetes 기반 클라우드 운영, 서버 관리, RPA, 챗봇·콜봇 시스템까지 서비스가 실제 업무에 적용되는 과정 전반을 경험했습니다.
       </>
     ),
   },
@@ -118,71 +110,137 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "KB국민은행 (2022.12 — 현재)",
+        company: "KB국민은행",
         timeframe: "2026.05 — 현재",
-        role: "AI Platform Engineer | 고객컨택혁신부 대리",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>KB 화상상담시스템 신규 기능 개발·운영</strong><br/>
-            비대면 영상상담을 통한 금융상품 가입과 관련 금융서비스 제공 채널의 신규 기능 개발 및 운영을 담당합니다. 실명인증 영상통화와 신탁 신규 영상통화 시스템도 별도로 운영하며, 고객과 현업 직원의 VOC를 반영해 기능을 개선합니다.
+            <strong data-experience-title data-org-mark="KB">화상상담시스템 개발·운영</strong><br/>
+            고객이 영상으로 상담하며 금융상품에 가입하고 관련 업무를 처리할 수 있도록 서비스 기능을 개발·운영하고 있습니다.
+            <br/><br/>
+            실명인증 및 신탁 신규 가입 등 별도 영상통화 업무도 함께 운영하며, 고객과 상담직원의 VOC를 반영해 사용 흐름을 개선하고 있습니다.
           </>,
         ],
       },
       {
-        company: "KB국민은행 (2022.12 — 현재)",
+        company: "KB국민은행",
         timeframe: "2026.04 — 2026.05",
-        role: "AI Platform Engineer | 고객컨택혁신부 대리",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>고객용 챗봇 생성형 AI 전환</strong><br/>
-            BERT 기반 의도 분류와 사전 정의 답변을 사용하던 기존 ML 챗봇을 생성형 AI Agent 구조로 전환하는 프로젝트에서 Agent 개발, 상품설명서·약관 등 주제별 RAG 지식베이스와 임베딩 구축, 응답 성능평가를 담당했습니다. Qwen3-VL 파서는 복잡한 표와 이미지가 포함된 일부 문서에 적용했고, 나머지 문서는 기존 솔루션과 별도 파싱 경로를 함께 사용했습니다.
-            <br/><br/>
-            <span>참고 지표: 2022년 9월 자료 기준 KB스타뱅킹 고객용 챗봇 트래픽 약 5만 건. 이는 생성형 AI 전환 이전 서비스의 이용 규모에 대한 당시 참고 지표이며, 본 프로젝트의 개발 성과 수치와는 구분합니다.</span>
+            <strong data-experience-title data-org-mark="KB">고객용 챗봇 생성형 AI 전환</strong><br/>
+            기존 ML 챗봇을 생성형 AI Agent 구조로 전환하며, 상품설명서·약관 기반 RAG 지식베이스 구축과 Agent 답변 품질 평가를 담당했습니다.
           </>,
         ],
       },
       {
-        company: "KB국민은행 (2022.12 — 현재)",
+        company: "KB국민은행",
         timeframe: "2025.06 — 2026.03",
-        role: "AI Platform Engineer | 고객컨택혁신부 대리",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>AI 학습관리 플랫폼 개발</strong><br/>
-            고객용·직원용 챗봇과 콜봇의 학습데이터 및 운영 작업을 통합 관리하는 사내 플랫폼을 개발했습니다. 후배 개발자 1명과 진행한 2인 프로젝트에서 핵심 개발 대부분을 담당했으며, 공통 온톨로지, REST API, 웹 UI, 데이터 처리·분석 기능과 클라우드 인프라를 구현했습니다.
+            <strong data-experience-title data-org-mark="KB">AI 학습관리 플랫폼 개발</strong><br/>
+            고객용·직원용 챗봇과 콜봇의 학습데이터 및 운영 이력을 통합 관리하는 사내 플랫폼을 개발했습니다.
             <br/><br/>
-            질의 유형·급증 질의·Fallback 분석을 제공하고, 생성형 챗봇 전환 이후에는 동일 질의 기준으로 기존 ML 챗봇과 생성형 챗봇의 답변을 비교하는 검증 기능을 추가했습니다. 운영 인력은 14명에서 7명으로 줄어드는 데 기여했습니다.
+            2인 개발 프로젝트에서 데이터 모델, REST API, 운영 화면, 클라우드 인프라 등 주요 기능을 맡았습니다. 질의 분석과 Fallback 관리, ML·생성형 챗봇 답변 비교 기능을 추가했으며, 운영 담당 인원은 14명에서 7명으로 줄었습니다.
           </>,
         ],
       },
       {
-        company: "KB국민은행 (2022.12 — 현재)",
+        company: "KB국민은행",
         timeframe: "2022.12 — 2024.09",
-        role: "AI Platform Engineer | 금융AI센터 대리",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
-            실사 아바타 기반 대고객 AI 금융비서의 영상처리 서버와 NLP·Vision·Hub 서버 운영 및 유지보수, 학습데이터 관리·개선, AWS EKS·Kubernetes 기반 클라우드 운영을 담당했습니다.
+            <strong data-experience-title data-org-mark="KB">AI 금융비서 개발·운영</strong><br/>
+            실사 아바타 기반 AI 금융비서의 영상처리 서버와 NLP·Vision·Hub 서버 운영, 학습데이터 관리·개선을 담당했습니다.
             <br/><br/>
-            Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감하고, 내부 개발·배포 흐름을 지원하는 DevOps 및 CI/CD 스크립트를 개발했습니다. Unreal Engine과 NVIDIA Audio2Face 기반 가상 상담원 아바타 PoC도 수행했습니다.
+            AWS EKS·Kubernetes를 운영하고 Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감했습니다. Unreal Engine과 NVIDIA Audio2Face를 활용한 가상 상담원 PoC도 수행했습니다.
           </>,
         ],
       },
       {
-        company: "대학교 재학 중 연구·인턴 경험",
-        timeframe: "2017.03 — 2023.02",
-        role: "영남대학교 정보통신공학과 | 학부 연구·인턴 경험",
+        company: "연구·인턴 경험",
+        timeframe: "2020.11 — 2022.08",
+        role: "",
         achievements: [
           <>
-            <strong data-experience-title>MCL 학부연구원 및 연구 프로젝트 | 2020.11 — 2022.02</strong><br/>
-            ADHD 의심군 분류 모델, 배관 손상 위치 추정 등 AI·영상처리 연구에 참여하고 학술대회 발표 및 논문 작성에 기여했습니다.
+            <strong data-experience-title data-org-mark="YU">영남대학교 MCL 학부연구원</strong><br/>
+            영상처리·의료 IT 분야 연구와 논문 작성, 학술대회 발표에 참여했습니다.
           </>,
           <>
-            <strong data-experience-title>Qisens AI | AI 인턴 | 2022.03 — 2022.06</strong><br/>
-            항공 영상 객체 Segmentation 모델 개발·최적화와 그림자 제거 모델을 활용한 영상 전처리 개선을 수행했습니다.
+            <strong data-experience-title data-org-mark="Q">Qisens AI 인턴</strong><br/>
+            항공 영상 Segmentation 모델 개발·최적화와 그림자 제거 모델을 활용한 전처리 개선을 수행했습니다.
           </>,
           <>
-            <strong data-experience-title>한국전자통신연구원(ETRI) | 연구 인턴 | 2022.07 — 2022.08</strong><br/>
-            PPG·ECG 생체신호 기반 혈압 추정 모델과 Multi-Camera Calibration, Multi-Person Skeleton Detection 연구를 수행했습니다.
+            <strong data-experience-title data-org-mark="ETRI">ETRI 연구 인턴</strong><br/>
+            PPG·ECG 기반 혈압 추정과 Multi-Camera Calibration, Multi-Person Skeleton Detection 연구를 수행했습니다.
+          </>,
+        ],
+      },
+      {
+        company: "대내외 활동 · 병역",
+        timeframe: "2026.07 — 2026.08",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="KB">KB IT’s Your Life 7기 멘토링</strong><br/>
+            교육 과정 참여자 대상 멘토링을 수행했습니다.
+          </>,
+        ],
+      },
+      {
+        company: "대내외 활동 · 병역",
+        timeframe: "2025.01 — 2025.12",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="ECHO">ECHO 기업 청년 사회공헌활동</strong><br/>
+            KB국민은행 기업 청년 사회공헌활동에 참여했습니다.
+          </>,
+        ],
+      },
+      {
+        company: "대내외 활동 · 병역",
+        timeframe: "2023.03 — 2024.10",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="YU">취업선배 멘토링 · AI 강의 멘토링</strong><br/>
+            영남대학교 취업선배 멘토링과 한양대학교 AI 강의 멘토링에 참여했습니다.
+          </>,
+        ],
+      },
+      {
+        company: "대내외 활동 · 병역",
+        timeframe: "2020.02 — 2022.02",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="ACT">경산시 청년정책참여단</strong><br/>
+            청년정책 관련 회의에 참여하고 정책 의견을 제안했습니다.
+          </>,
+        ],
+      },
+      {
+        company: "대내외 활동 · 병역",
+        timeframe: "2020.03 — 2022.11",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="YU">하나테크놀러지 교외근로</strong><br/>
+            대학 부속 전산지원 기업에서 교외근로를 수행했습니다.
+          </>,
+        ],
+      },
+      {
+        company: "대내외 활동 · 병역",
+        timeframe: "2018.02 — 2019.10",
+        role: "",
+        achievements: [
+          <>
+            <strong data-experience-title data-org-mark="ARMY">육군 병장 만기전역</strong><br/>
+            3개월 조기진급 후 만기전역했습니다.
           </>,
         ],
       },
@@ -199,7 +257,7 @@ const about: About = {
             정보통신공학과 학사 졸업 2017.03 – 2023.02 · 전공 GPA <strong>4.46 / 4.5</strong><br/>
             전체 GPA 4.21 / 4.5<br />
             전액장학금 (Full-ride scholarship)<br />
-            MCL 학부연구원 · 학술대회 논문 작성 및 발표 참여 경험<br /><br />
+            MCL 학부연구원 · 학술대회 논문 작성 및 발표 경험
           </>
         ),
       },
@@ -213,31 +271,38 @@ const about: About = {
         title: "AI & Machine Learning",
         description: (
           <>
-            <strong>LLM, RAG, AI Agent</strong>, Computer Vision
-            <br />
-            PyTorch, TensorFlow, NLP pipelines, OpenCV and model evaluation.
+            <strong>LLM, RAG, AI Agent, Computer Vision</strong><br/>
+            PyTorch, TensorFlow, Transformers, Hugging Face, LangChain, FAISS, OpenCV, YOLO
           </>
         ),
         images: [],
       },
       {
-        title: "Backend & Full Stack",
+        title: "Backend & Web",
         description: (
           <>
-            <strong>Python (Flask, FastAPI)</strong>, JavaScript / Next.js, React, HTMX
-            <br />
-            REST API design, MySQL, MongoDB and Shell scripting.
+            <strong>Python, FastAPI, REST API</strong><br/>
+            Flask, JavaScript, TypeScript, Next.js, React, HTMX, C++
           </>
         ),
         images: [],
       },
       {
-        title: "Cloud & Infrastructure",
+        title: "Cloud & DevOps",
         description: (
           <>
-            <strong>AWS (EC2, S3, EKS), Kubernetes</strong>, Docker
-            <br />
-            CI/CD pipelines, Linux operations and DevOps practices.
+            <strong>AWS, Kubernetes, Docker</strong><br/>
+            Linux, Nginx, Jenkins, GitLab, Argo CD, Harbor, SonarQube, RPA
+          </>
+        ),
+        images: [],
+      },
+      {
+        title: "Data & Monitoring",
+        description: (
+          <>
+            <strong>MySQL, Redis, MongoDB</strong><br/>
+            Prometheus, Grafana, Weights & Biases, Tableau, Plotly
           </>
         ),
         images: [],
