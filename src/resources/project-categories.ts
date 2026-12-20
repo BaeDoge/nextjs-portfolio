@@ -22,7 +22,7 @@ export const INDIVIDUAL_COMPETITION_PROJECTS = [
   "sk-ai-challenge",
 ] as const;
 
-// Five representative projects are shown with the larger case-study layout.
+// Representative projects are shown with the larger case-study layout.
 export const FEATURED_PROJECTS = [
   "ai-lms-platform",
   "kb-chatbot-agent",
