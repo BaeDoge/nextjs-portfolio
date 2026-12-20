@@ -118,7 +118,7 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "KB국민은행 (KB Kookmin Bank)",
+        company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2026.05 — 현재",
         role: "고객컨택혁신부 | 대리",
         achievements: [
@@ -129,7 +129,7 @@ const about: About = {
         ],
       },
       {
-        company: "KB국민은행 (KB Kookmin Bank)",
+        company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2026.04 — 2026.05",
         role: "고객컨택혁신부 | 대리",
         achievements: [
@@ -142,7 +142,7 @@ const about: About = {
         ],
       },
       {
-        company: "KB국민은행 (KB Kookmin Bank)",
+        company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2025.06 — 2026.03",
         role: "고객컨택혁신부 | 대리",
         achievements: [
@@ -155,7 +155,7 @@ const about: About = {
         ],
       },
       {
-        company: "KB국민은행 (KB Kookmin Bank)",
+        company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2022.12 — 2024.09",
         role: "금융AI센터 | 대리",
         achievements: [
