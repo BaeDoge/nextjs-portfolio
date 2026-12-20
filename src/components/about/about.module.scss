@@ -307,15 +307,17 @@
     background-size: 100% 100%;
 }
 
-.experienceItem [data-org-logo="kb"]::after {
+.experienceItem [data-experience-title][data-org-logo="kb"]::after {
     background-image: url("https://www.kbfg.com/kor/images/about/mo/img_symbol_logo.jpg");
     background-size: 400% auto;
+    background-position: center;
     mix-blend-mode: multiply;
 }
 
-.experienceItem [data-org-logo="gyeongsan"]::after {
+.experienceItem [data-experience-title][data-org-logo="gyeongsan"]::after {
     background-image: url("https://deeproot.kr/images/ci/gyeongbuk-gyeongsan-si/symbol.webp");
     background-size: 74% 74%;
+    background-position: center;
 }
 
 @media (max-width: breakpoints.$s) {

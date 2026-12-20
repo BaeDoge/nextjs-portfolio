@@ -67,6 +67,29 @@ function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
     console.error("Media requires a valid 'src' property.");
     return null;
   }
+  // SVGs are served directly by the browser instead of passing through the
+  // image optimiser, which may reject SVG responses depending on deployment config.
+  if (/\.svg(?:[?#].*)?$/i.test(src)) {
+    return (
+      <img
+        src={src}
+        alt={alt ?? ""}
+        loading="lazy"
+        decoding="async"
+        style={{
+          display: "block",
+          width: "100%",
+          maxWidth: "100%",
+          height: "auto",
+          marginTop: 8,
+          marginBottom: 16,
+          borderRadius: 12,
+          border: "1px solid var(--neutral-alpha-medium)",
+        }}
+      />
+    );
+  }
+
   return (
     <Media
       marginTop="8"
