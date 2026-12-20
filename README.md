@@ -1,3 +1,5 @@
+[한국어 문서](README.ko.md)
+
 # Seung Ho Bae — Personal Portfolio
 
 Personal portfolio of **Seung Ho Bae**, an AI Platform Engineer at KB Kookmin Bank. The site presents my professional experience, selected engineering projects, technical writing, and independent side projects.
