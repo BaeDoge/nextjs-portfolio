@@ -165,15 +165,15 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">영남대학교 MCL 학부연구원</strong><br/>
+            <strong data-experience-title data-org-mark="YU">영남대학교 MCL 학부연구원 | 2020.11 — 2022.02</strong><br/>
             영상처리·의료 IT 분야 연구와 논문 작성, 학술대회 발표에 참여했습니다.
           </>,
           <>
-            <strong data-experience-title data-org-mark="Q">Qisens AI 인턴</strong><br/>
+            <strong data-experience-title data-org-mark="Q">Qisens AI 인턴 | 2022.03 — 2022.06</strong><br/>
             항공 영상 Segmentation 모델 개발·최적화와 그림자 제거 모델을 활용한 전처리 개선을 수행했습니다.
           </>,
           <>
-            <strong data-experience-title data-org-mark="ETRI">ETRI 연구 인턴</strong><br/>
+            <strong data-experience-title data-org-mark="ETRI">ETRI 연구 인턴 | 2022.07 — 2022.08</strong><br/>
             PPG·ECG 기반 혈압 추정과 Multi-Camera Calibration, Multi-Person Skeleton Detection 연구를 수행했습니다.
           </>,
         ],
