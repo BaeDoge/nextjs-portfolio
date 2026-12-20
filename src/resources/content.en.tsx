@@ -20,7 +20,7 @@ export const homeEn: Home = {
     <>
       Financial AI Platform Engineer,
       <br />
-      building AI services for finance.
+      Seung Ho Bae.
     </>
   ),
 };
@@ -36,7 +36,7 @@ export const aboutEn: About = {
     ...about.intro,
     description: (
       <>
-        Hello, I’m Seung Ho Bae. I joined KB Kookmin Bank after graduating from university in 2022, and have been working on financial AI services for four years.
+        Hello, I’m Seung Ho Bae. I joined KB Kookmin Bank in December 2022 and am now in my fourth year working on financial AI services.
         <br /><br />
         I started with the AI Financial Assistant project at the Financial AI Center. After that, I built an AI learning management platform that brings together training data and operations for customer and employee chatbots and callbots.
         <br /><br />
