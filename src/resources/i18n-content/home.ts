@@ -24,7 +24,7 @@ export const homeText: Dictionary<HomeText> = {
       role: "Financial AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
-    subline: "“사람들은 실패를 딛고 성공을 향해 나아간다.” — 메리 케이 애시",
+    subline: "“People fail forward to success.” — Mary Kay Ash",
   },
   en: {
     title: "Seung Ho Bae's Portfolio",
