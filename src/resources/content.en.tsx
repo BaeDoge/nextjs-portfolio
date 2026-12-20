@@ -40,7 +40,7 @@ export const aboutEn: About = {
         <br /><br />
         I built an internal platform that integrates training data and operational information across customer chatbots, employee chatbots, and callbots. I designed a shared ontology structure and query-analysis features, then added a response-comparison workflow to review legacy ML chatbot responses alongside generative chatbot responses.
         <br /><br />
-        For financial documents that the vendor parser could not handle well, I developed a Qwen3-VL-based parser and supported knowledge-base construction for more than 5,000 documents. I currently work on KB&apos;s video consultation and related video-call systems.
+        For financial documents that the vendor parser could not handle well, I developed a Qwen3-VL-based parser for selected documents containing complex tables and images. Other documents were handled through the existing solution and separate parsing paths, including Azure API, as part of knowledge-base construction for more than 5,000 documents. I currently work on KB&apos;s video consultation and related video-call systems.
       </>
     ),
   },
@@ -153,6 +153,7 @@ export const aboutEn: About = {
     ...about.awards,
     title: "Awards",
     items: [
+      { title: "KB RDA Agent Development Competition", award: "Excellence Award", year: "2025", org: "KB Kookmin Bank" },
       { title: "AI Agent Development Competition", award: "Encouragement Award", year: "2024", org: "KB Kookmin Bank" },
       { title: "Embedded Software Competition", award: "Arcdata CEO Award", year: "2021", org: "Arcdata" },
       { title: "SK AI Challenge for Our Society", award: "3rd Place", year: "2021", org: "SK" },
