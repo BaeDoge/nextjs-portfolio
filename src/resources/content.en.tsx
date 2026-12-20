@@ -108,15 +108,15 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">Undergraduate Researcher, Yeungnam University MCL</strong><br/>
+            <strong data-experience-title data-org-mark="YU">Undergraduate Researcher, Yeungnam University MCL | Nov 2020 — Feb 2022</strong><br/>
             Participated in computer-vision and medical-IT research, including conference paper writing and presentations.
           </>,
           <>
-            <strong data-experience-title data-org-mark="Q">AI Intern, Qisens</strong><br/>
+            <strong data-experience-title data-org-mark="Q">AI Intern, Qisens | Mar 2022 — Jun 2022</strong><br/>
             Developed and optimised aerial-image segmentation models and improved preprocessing with a shadow-removal model.
           </>,
           <>
-            <strong data-experience-title data-org-mark="ETRI">Research Intern, ETRI</strong><br/>
+            <strong data-experience-title data-org-mark="ETRI">Research Intern, ETRI | Jul 2022 — Aug 2022</strong><br/>
             Worked on blood-pressure estimation using PPG and ECG, multi-camera calibration, and multi-person skeleton detection.
           </>,
         ],
