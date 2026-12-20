@@ -49,16 +49,19 @@ export async function Projects({ range, exclude, include, compact = false, categ
   const rangedProjects = range
     ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
     : sortedProjects;
+  const isCompetitionCategory = category === "team-competition" || category === "individual-competition";
   const featuredProjects = compact
     ? []
-    : rangedProjects.filter((post) => isFeaturedProject(post.slug));
+    : rangedProjects.filter((post) => isFeaturedProject(post.slug) || isCompetitionCategory);
   const otherProjects = compact
     ? rangedProjects
-    : rangedProjects.filter((post) => !isFeaturedProject(post.slug));
+    : isCompetitionCategory
+      ? []
+      : rangedProjects.filter((post) => !isFeaturedProject(post.slug));
 
   const renderCompact = (post: (typeof rangedProjects)[number]) => {
     const prefix = locale === "ko" ? "" : `/${locale}`;
-    const image = post.metadata.images?.find((src) => /\.(jpe?g|png|webp|avif)$/i.test(src));
+    const image = post.metadata.images?.find((src) => /\.(jpe?g|png|webp|avif|svg)$/i.test(src));
     return (
       <a
         key={post.slug}
