@@ -49,7 +49,7 @@ export const aboutEn: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "KB Kookmin Bank",
+        company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "May 2026 — Present",
         role: "Customer Contact Innovation Department | Senior Associate",
         achievements: [
@@ -61,7 +61,7 @@ export const aboutEn: About = {
         ],
       },
       {
-        company: "KB Kookmin Bank",
+        company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "Apr 2026 — May 2026",
         role: "Customer Contact Innovation Department | Senior Associate",
         achievements: [
@@ -75,7 +75,7 @@ export const aboutEn: About = {
         ],
       },
       {
-        company: "KB Kookmin Bank",
+        company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "Jun 2025 — Mar 2026",
         role: "Customer Contact Innovation Department | Senior Associate",
         achievements: [
@@ -89,7 +89,7 @@ export const aboutEn: About = {
         ],
       },
       {
-        company: "KB Kookmin Bank",
+        company: "KB Kookmin Bank (Dec 2022 — Present)",
         timeframe: "Dec 2022 — Sep 2024",
         role: "Financial AI Center | Senior Associate",
         achievements: [
