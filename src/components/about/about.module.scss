@@ -51,7 +51,8 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.42),
         0 10px 28px rgba(25, 42, 70, 0.045);
     line-height: 1.9;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: keep-all;
     transition:
         border-color 180ms ease,
         box-shadow 180ms ease,
@@ -256,4 +257,70 @@
     width: 1.95rem;
     height: 1.95rem;
     font-size: 0.54rem;
+}
+
+
+/* Actual organization marks aligned to the far right of experience titles. */
+.experienceItem [data-experience-title][data-org-logo] {
+    display: grid;
+    grid-template-columns: 1.8rem minmax(0, 1fr) 2.25rem;
+    align-items: center;
+    column-gap: 0.55rem;
+    width: 100%;
+    padding-bottom: 0.28rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-solid-strong) 24%, transparent);
+}
+
+.experienceItem [data-experience-title][data-org-logo]::before {
+    grid-column: 1;
+    margin: 0;
+}
+
+.experienceItem [data-experience-title][data-org-logo]::after {
+    content: "";
+    display: block;
+    grid-column: 3;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    justify-self: end;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 76% 76%;
+    border: 1px solid rgba(25, 42, 70, 0.12);
+    box-shadow: 0 4px 12px rgba(25, 42, 70, 0.09), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.experienceItem [data-org-logo="etri"]::after {
+    background-image: url("https://www.etri.re.kr/images/eng/sub3/ci_img01.png");
+    background-size: 82% auto;
+}
+
+.experienceItem [data-org-logo="yu"]::after {
+    background-image: url("https://www.yu.ac.kr/app/board/attach/image/338691_1727336960000.do");
+    background-size: 94% 94%;
+}
+
+.experienceItem [data-org-logo="q"]::after {
+    background-image: url("https://logo-resources.thevc.kr/organizations/200x200/3b25998976c78ade50f09b0de06fed276a5caf03582f1f1f316143d9fe3e028a_1543562665834314.jpg");
+    background-size: 100% 100%;
+}
+
+.experienceItem [data-org-logo="kb"]::after {
+    background-image: url("https://www.krhi.co.kr/img/new/partners/kb.png");
+    background-size: 88% auto;
+}
+
+@media (max-width: breakpoints.$s) {
+    .experienceItem [data-experience-title][data-org-logo] {
+        grid-template-columns: 1.7rem minmax(0, 1fr) 2rem;
+        column-gap: 0.4rem;
+        font-size: 0.97em;
+    }
+
+    .experienceItem [data-experience-title][data-org-logo]::after {
+        width: 1.85rem;
+        height: 1.85rem;
+    }
 }
