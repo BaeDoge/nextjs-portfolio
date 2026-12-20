@@ -59,19 +59,49 @@ export default async function About() {
     {
       title: about.work.title,
       display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
+      items: about.work.experiences.map((experience, index) => ({
+        id: `experience-${index}`,
+        label: experience.timeframe,
+      })),
     },
     {
       title: about.studies.title,
       display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
+      items: about.studies.institutions.map((institution) => ({
+        id: institution.name,
+        label: institution.name,
+      })),
     },
     {
       title: about.technical.title,
       display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
+      items: about.technical.skills.map((skill) => ({
+        id: skill.title,
+        label: skill.title,
+      })),
     },
   ];
+
+  const workGroups: {
+    company: string;
+    entries: Array<{
+      experience: (typeof about.work.experiences)[number];
+      index: number;
+    }>;
+  }[] = [];
+
+  about.work.experiences.forEach((experience, index) => {
+    const currentGroup = workGroups[workGroups.length - 1];
+
+    if (currentGroup?.company === experience.company) {
+      currentGroup.entries.push({ experience, index });
+    } else {
+      workGroups.push({
+        company: experience.company,
+        entries: [{ experience, index }],
+      });
+    }
+  });
   return (
     <Column maxWidth="m">
       <Schema
@@ -242,55 +272,76 @@ export default async function About() {
               <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
                 {about.work.title}
               </Heading>
+
               <Column fillWidth gap="l" marginBottom="40">
-                {about.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Row>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
+                {workGroups.map((group, groupIndex) => (
+                  <Column
+                    key={`${group.company}-${groupIndex}`}
+                    className={styles.experienceGroup}
+                    fillWidth
+                    gap="m"
+                  >
+                    <Text variant="heading-strong-l" className={styles.experienceGroupTitle}>
+                      {group.company}
                     </Text>
-                    <Column as="ul" className={styles.experienceList} gap="16">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="li"
-                            className={styles.experienceItem}
-                            variant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        ),
-                      )}
+
+                    <Column className={styles.experienceTimeline} gap="l">
+                      {group.entries.map(({ experience, index }) => (
+                        <Column
+                          key={`experience-${index}`}
+                          id={`experience-${index}`}
+                          className={styles.experienceEntry}
+                          fillWidth
+                          gap="xs"
+                        >
+                          <Flex gap="12" vertical="center" wrap className={styles.experienceMeta}>
+                            <Text className={styles.experiencePeriod}>
+                              {experience.timeframe}
+                            </Text>
+                            <Text variant="body-default-s" onBackground="brand-weak">
+                              {experience.role}
+                            </Text>
+                          </Flex>
+
+                          <Column as="ul" className={styles.experienceList} gap="12">
+                            {experience.achievements.map(
+                              (achievement: React.ReactNode, achievementIndex: number) => (
+                                <Text
+                                  as="li"
+                                  className={styles.experienceItem}
+                                  variant="body-default-m"
+                                  key={`experience-${index}-achievement-${achievementIndex}`}
+                                >
+                                  {achievement}
+                                </Text>
+                              ),
+                            )}
+                          </Column>
+
+                          {experience.images && experience.images.length > 0 && (
+                            <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
+                              {experience.images.map((image, imageIndex) => (
+                                <Row
+                                  key={imageIndex}
+                                  border="neutral-medium"
+                                  radius="m"
+                                  minWidth={image.width}
+                                  height={image.height}
+                                >
+                                  <Media
+                                    enlarge
+                                    radius="m"
+                                    sizes={`${image.width}px`}
+                                    alt={image.alt}
+                                    src={image.src}
+                                  />
+                                </Row>
+                              ))}
+                            </Row>
+                          )}
+                        </Column>
+                      ))}
                     </Column>
-                    {experience.images && experience.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                        {experience.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={`${image.width}px`}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
                   </Column>
                 ))}
               </Column>
