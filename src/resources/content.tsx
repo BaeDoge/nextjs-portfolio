@@ -114,83 +114,77 @@ const about: About = {
     ),
   },
   work: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Work Experience",
     experiences: [
       {
         company: "KB국민은행 (KB Kookmin Bank)",
-        timeframe: "2022.12 — Present",
-        role: "AI Platform Engineer (대리, 고객컨택혁신부)",
+        timeframe: "2026.05 — 현재",
+        role: "고객컨택혁신부 | 대리",
         achievements: [
           <>
-            <span data-experience-date>2026.05~2026.12</span>
             <strong data-experience-title>KB 화상상담시스템 신규 기능 개발·운영</strong><br/>
-            프로젝트 팀 6~10명 규모로, 비대면 영상상담을 통한 금융상품 가입과 관련 금융서비스 제공 채널의 신규 기능 개발 및 운영을 담당합니다.
-            <br />
-            실명인증 영상통화와 신탁 신규 영상통화 시스템도 함께 운영하며, 현업 직원과 고객의 VOC를 반영한 서비스 개선을 수행합니다. 신분증 진위확인과 얼굴 대조를 포함한 본인확인 절차 관련 기능도 담당합니다.
-            <a href="https://www.bizwnews.com/news/articleView.html?idxno=134113" target="_blank" rel="noopener noreferrer"
-               style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;관련 보도 &rarr;
-            </a>
+            비대면 영상상담을 통한 금융상품 가입과 관련 금융서비스 제공 채널의 신규 기능 개발 및 운영을 담당합니다. 실명확인 영상통화와 신탁 신규 영상통화 시스템도 별도로 운영하며, 고객과 현업 직원의 VOC를 반영해 기능을 개선합니다.
           </>,
+        ],
+      },
+      {
+        company: "KB국민은행 (KB Kookmin Bank)",
+        timeframe: "2026.04 — 2026.05",
+        role: "고객컨택혁신부 | 대리",
+        achievements: [
           <>
-            <span data-experience-date>2026.04~2026.05</span>
-            <strong data-experience-title>KB 고객용 챗봇 생성형 AI Agent 개발</strong><br/>
-            BERT 기반 의도 분류와 사전 정의된 답변을 사용하던 기존 ML 챗봇을, 고객 질문의 맥락과 관련 금융 문서를 반영하는 생성형 답변 구조로 전환하는 프로젝트입니다.
-            <br />
-            프로젝트 팀 11~20명 규모로, Agent 개발과 상품설명서·약관 등 주제별 문서의 RAG 지식베이스 및 임베딩 구축, Agent 응답 성능평가를 담당했습니다. 복잡한 표와 이미지가 포함된 일부 금융 문서에는 Qwen3-VL 기반 파서를 개발·적용했으며, 그 외 문서는 기존 솔루션과 Azure API 등 별도 처리 경로를 함께 사용해 5천 건이 넘는 문서의 지식베이스 구축을 지원했습니다.
-            <a href="https://www.etnews.com/20260326000047" target="_blank" rel="noopener noreferrer"
-              style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;관련 보도 &rarr;
-            </a>
+            <strong data-experience-title>고객용 챗봇 생성형 AI 전환</strong><br/>
+            BERT 기반 의도 분류와 사전 정의 답변을 사용하던 기존 ML 챗봇을 생성형 AI Agent 구조로 전환하는 프로젝트에서 Agent 개발, 상품설명서·약관 등 주제별 RAG 지식베이스와 임베딩 구축, 응답 성능평가를 담당했습니다. Qwen3-VL 파서는 복잡한 표와 이미지가 포함된 일부 문서에 적용했고, 나머지 문서는 기존 솔루션과 별도 파싱 경로를 함께 사용했습니다.
+            <br/><br/>
+            <span>참고 지표: 2022년 9월 자료 기준 KB스타뱅킹 고객용 챗봇 트래픽 약 5만 건. 이는 생성형 AI 전환 이전 서비스의 이용 규모에 대한 당시 참고 지표이며, 본 프로젝트의 개발 성과 수치와는 구분합니다.</span>
           </>,
+        ],
+      },
+      {
+        company: "KB국민은행 (KB Kookmin Bank)",
+        timeframe: "2025.06 — 2026.03",
+        role: "고객컨택혁신부 | 대리",
+        achievements: [
           <>
-            <span data-experience-date>2025.06~2026.03</span>
             <strong data-experience-title>AI 학습관리 플랫폼 개발</strong><br/>
-            고객용 챗봇, 직원용 챗봇, 콜봇의 학습데이터와 운영 작업을 통합 관리해 채널별 수기 업무와 중복 관리를 줄이는 사내 플랫폼입니다.
-            <br />
-            후배 개발자 1명과 함께한 2인 개발 프로젝트로, 인프라·클라우드·웹서버·AI 모델·분석 기능 등 개발 대부분을 담당했습니다. 여러 채널의 데이터를 연결하는 공통 온톨로지 구조와 질의 유형·급증 질의·Fallback 분석 기능을 구현했습니다. 생성형 챗봇 전환 이후에는 기존 ML 챗봇과 생성형 챗봇의 답변을 같은 질의 기준으로 비교할 수 있는 검증 기능을 추가했으며, 현업 사용자 5명이 활용하고 있습니다.
-            <a href="https://www.etnews.com/20250914000047" target="_blank" rel="noopener noreferrer"
-               style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;관련 보도 &rarr;
-            </a>
-          </>,
-          <>
-            <span data-experience-date>2022.12~2024.09</span>
-            <strong data-experience-title>금융AI센터 — 실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
-            프로젝트 팀 11~20명 규모로, 영상처리 서버와 NLP·Vision·Hub 서버의 운영 및 유지보수, 학습데이터 관리·개선, AWS EKS·Kubernetes 기반 클라우드 서버 운영을 담당했습니다.
-            <br />
-            Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감하고, 내부망 Jira·Jenkins 기반 DevOps 및 CI/CD 파이프라인을 구축했습니다.
-            <a href="https://www.etnews.com/20240306000220" target="_blank" rel="noopener noreferrer"
-               style={{ color: "var(--brand-on-background-medium)" }}>
-              &nbsp;&nbsp;관련 보도 &rarr;
-            </a>
+            고객용·직원용 챗봇과 콜봇의 학습데이터 및 운영 작업을 통합 관리하는 사내 플랫폼을 개발했습니다. 후배 개발자 1명과 진행한 2인 프로젝트에서 핵심 개발 대부분을 담당했으며, 공통 온톨로지, REST API, 웹 UI, 데이터 처리·분석 기능과 클라우드 인프라를 구현했습니다.
+            <br/><br/>
+            질의 유형·급증 질의·Fallback 분석을 제공하고, 생성형 챗봇 전환 이후에는 동일 질의 기준으로 기존 ML 챗봇과 생성형 챗봇의 답변을 비교하는 검증 기능을 추가했습니다. 운영 인력은 14명에서 7명으로 줄어드는 데 기여했습니다.
           </>,
         ],
       },
       {
-        company: "ETRI (한국전자통신연구원)",
-        timeframe: "2022.07 — 2022.08",
-        role: "Research Intern — Medical IT Convergence Lab",
+        company: "KB국민은행 (KB Kookmin Bank)",
+        timeframe: "2022.12 — 2024.09",
+        role: "금융AI센터 | 대리",
         achievements: [
           <>
-            PPG·ECG 생체신호 기반 혈압 추정 딥러닝 모델 개발.<br />
-            Multi Camera Calibration · Multi Person Skeleton Detection 연구.
+            <strong data-experience-title>실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
+            실사 아바타 기반 대고객 AI 금융비서의 영상처리 서버와 NLP·Vision·Hub 서버 운영 및 유지보수, 학습데이터 관리·개선, AWS EKS·Kubernetes 기반 클라우드 운영을 담당했습니다.
+            <br/><br/>
+            Lambda 스케줄링과 HPA를 적용해 클라우드 운영 비용을 30% 절감하고, 내부 개발·배포 흐름을 지원하는 DevOps 및 CI/CD 스크립트를 개발했습니다. Unreal Engine과 NVIDIA Audio2Face 기반 가상 상담원 아바타 PoC도 수행했습니다.
           </>,
         ],
-        images: [],
       },
       {
-        company: "Qisens AI",
-        timeframe: "2022.03 — 2022.06",
-        role: "AI Engineer Intern (ICT 학부인턴십)",
+        company: "영남대학교 (Yeungnam University)",
+        timeframe: "2017.03 — 2023.02",
+        role: "정보통신공학과 | 학부 연구 및 인턴 경험",
         achievements: [
           <>
-            항공 영상 객체 Segmentation 모델 개발 및 최적화.<br />
-            그림자 제거 GAN 모델 적용으로 영상 전처리 성능 개선.
+            <strong data-experience-title>MCL 학부연구원 및 연구 프로젝트 | 2020.11 — 2022.02</strong><br/>
+            ADHD 의심군 분류 모델, 배관 손상 위치 추정 등 AI·영상처리 연구에 참여하고 학술대회 발표 및 논문 작성에 기여했습니다.
+          </>,
+          <>
+            <strong data-experience-title>Qisens AI | AI 인턴 | 2022.03 — 2022.06</strong><br/>
+            항공 영상 객체 Segmentation 모델 개발·최적화와 그림자 제거 모델을 활용한 영상 전처리 개선을 수행했습니다.
+          </>,
+          <>
+            <strong data-experience-title>한국전자통신연구원(ETRI) | 연구 인턴 | 2022.07 — 2022.08</strong><br/>
+            PPG·ECG 생체신호 기반 혈압 추정 모델과 Multi-Camera Calibration, Multi-Person Skeleton Detection 연구를 수행했습니다.
           </>,
         ],
-        images: [],
       },
     ],
   },
