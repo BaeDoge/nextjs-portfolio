@@ -37,8 +37,11 @@ export default function AwardStrip({
     if (!viewport || !track || items.length === 0) return;
 
     const updateCopies = () => {
+      const firstItem = track.children[0] as HTMLElement | undefined;
       const firstRepeatedItem = track.children[items.length] as HTMLElement | undefined;
-      const oneSetWidth = firstRepeatedItem?.offsetLeft ?? 0;
+      const oneSetWidth = firstItem && firstRepeatedItem
+        ? firstRepeatedItem.getBoundingClientRect().left - firstItem.getBoundingClientRect().left
+        : 0;
       if (oneSetWidth <= 0) return;
 
       const requiredCopies = Math.max(2, Math.ceil(viewport.clientWidth / oneSetWidth) + 2);
@@ -69,8 +72,11 @@ export default function AwardStrip({
     };
 
     const getLoopWidth = () => {
+      const firstItem = track.children[0] as HTMLElement | undefined;
       const firstRepeatedItem = track.children[items.length] as HTMLElement | undefined;
-      return firstRepeatedItem?.offsetLeft ?? 0;
+      return firstItem && firstRepeatedItem
+        ? firstRepeatedItem.getBoundingClientRect().left - firstItem.getBoundingClientRect().left
+        : 0;
     };
 
     const tick = () => {
