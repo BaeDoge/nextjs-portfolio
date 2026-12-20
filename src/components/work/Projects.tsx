@@ -119,9 +119,11 @@ export async function Projects({ range, exclude, include, compact = false, categ
     <Column fillWidth gap="l" marginBottom="40" paddingX="l">
       {featuredProjects.map((post) => (
         <Column key={post.slug} fillWidth gap="xs">
-          <Text variant="label-strong-s" onBackground="brand-weak">
-            {isEn ? "Featured project" : "대표 프로젝트"}
-          </Text>
+          {!isCompetitionCategory && (
+            <Text variant="label-strong-s" onBackground="brand-weak">
+              {isEn ? "Featured project" : "대표 프로젝트"}
+            </Text>
+          )}
           <ProjectCard
             priority
             href={locale === "ko" ? `/work/${post.slug}` : `/${locale}/work/${post.slug}`}
