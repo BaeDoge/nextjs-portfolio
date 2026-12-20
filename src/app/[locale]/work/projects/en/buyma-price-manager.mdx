@@ -1,0 +1,66 @@
+---
+title: "BUYMA Price Manager — Price Comparison and Change Management"
+publishedAt: "2026-12-20"
+summary: "A Python automation tool for comparing product prices, calculating rule-based proposals, reviewing changes before execution, and recording run history."
+images: []
+tag: "Python / Automation"
+link: "https://github.com/BaeDoge/python-buyma-management"
+---
+
+<Feedback icon variant="success" title="Project summary" description="A Python workflow that brings price comparison, proposal review, controlled changes, and execution history into one application" />
+
+## Overview
+
+BUYMA Price Manager is a Python application that compares product price information, calculates proposed changes based on configurable rules, and presents the results for review before execution.
+
+## Features
+
+- Collects and compares reference product information
+- Calculates proposed changes using configurable pricing rules
+- Previews each proposed change and its constraints before applying it
+- Supports both individual and batch processing
+- Records run summaries and item-level outcomes
+- Includes scheduling support and Windows executable packaging
+
+## Workflow
+
+```text
+Collect reference information
+          │
+          ▼
+Compare prices and conditions
+          │
+          ▼
+Calculate rule-based proposals
+          │
+          ▼
+Preview and review proposed changes
+          │
+          ▼
+User confirmation and processing
+          │
+          ▼
+Record results and execution history
+```
+
+## Implementation Considerations
+
+### Review before execution
+
+The application calculates candidate changes and displays them before execution. This preview-first approach helps users review the proposed scope and reduce mistakes, especially during batch operations.
+
+### Shared processing for individual and batch work
+
+Price calculation, required-data checks, and result recording are organised so that individual and batch workflows can use consistent processing logic.
+
+### Execution history
+
+Each run stores a summary linked to item-level outcomes, making it easier to trace completed work and inspect failures.
+
+## Technology
+
+`Python 3.11+` `Playwright` `pandas` `gspread` `FastAPI` `PyYAML` `uv` `pytest`
+
+## Takeaways
+
+Automating repetitive web-based management requires more than data collection and calculation. The workflow also needs pre-execution review, exception handling, and traceable history. I designed the application with execution controls and tests so that automation would not amplify mistakes.

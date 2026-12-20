@@ -1,7 +1,7 @@
 ---
-title: "Deep Learning Model for ADHD Prediction"
+title: "ADHD-Suspected Group Classification from Children's Facial Videos"
 publishedAt: "2022-03-01"
-summary: "A research project at the MCL lab exploring whether facial-movement features in children’s video could help classify ADHD-suspected cases."
+summary: "Explored an ADHD-suspected-group classification model using facial videos of 100 elementary-school students and labels based on a medical professional's assessment."
 images:
   - "/projects/adhd-research/main.jpg"
 tag: "Medical AI"
@@ -10,60 +10,38 @@ tag: "Medical AI"
 <Feedback
   icon
   variant="success"
-  title="One-line summary"
-  description="A project to build a model for early ADHD detection from facial movement and gaze shifts in childhood video"
+  title="Research summary"
+  description="An experimental deep-learning prototype exploring whether facial movement features can help classify ADHD-suspected cases in children"
 />
 
+## Overview
 
-## Research Overview
+This undergraduate research project was conducted at the MCL (Mobile Communication Lab) at Yeungnam University. It explored whether visual features in children's facial videos—such as eye movement, subtle expression changes, face direction, and head movement—could be used to classify ADHD-suspected cases.
 
-This was a one-year project at the MCL (Mobile Communication Lab) at Yeungnam University.
-The earlier ADHD (attention-deficit/hyperactivity disorder) is found in childhood, the more effective treatment is,
-but the current approach depends solely on clinical assessment by medical professionals, which limits accessibility.
+## Data Collection and Labels
 
-The idea started from a question: if children are asked to focus on a single point for one minute,
-could we classify children suspected of ADHD early with vision alone, using subtle movement patterns in the facial video
-(**mouth-corner movement, eye movement, head tilting, and so on**)? That could be a real contribution to the medical field.
+With prior coordination, facial videos were recorded from **100 elementary-school students**. The ADHD-suspected-group labels were based on the judgement of a professor at Yeungnam University Medical Center.
 
+The video review focused on:
 
-## Data Collection
+- Eye movement and blinking
+- Subtle facial-expression changes
+- Face direction and head movement
 
-I recorded one-minute facial videos of third- and fourth-grade elementary school students.
+## Model Approach
 
-Collected data:
-- Eye movement (eye tracking, blink detection)
-- Subtle changes in facial muscle expressions
-- Head direction and head movement patterns
-- Facial movement from the gyro sensor in a hat the children wore
+The experiments combined image-based feature extraction with temporal analysis. CNN-based features and facial landmarks were considered, while an LSTM-based classifier was used to examine movement patterns over time. Facial micro-movement features were also explored as supplementary inputs.
 
-The ground-truth labels for the ADHD-suspected group were provided by Professor Seung-Pil Jung of the Yeungnam University College of Medicine
-(now president of the Korea Institute of Radiological & Medical Sciences).
+## Experimental Result and Limitations
 
-## Model
+The model achieved **70% classification accuracy** in the experiment conducted at the time.
 
-I applied an image-processing-based eye-feature extraction technique
-(a CNN trained on Korean eye data, combined with Dlib facial landmarks).
+This is a result from the dataset and experimental setup used in the research. The currently available project records do not establish the train/test split, class-level performance, or cross-validation design, so the figure should not be interpreted as generalisable diagnostic accuracy. This was a research prototype, not a clinically validated diagnostic or screening tool.
 
-To capture temporal patterns I used an LSTM-based time-series classifier,
-and I also used facial micro-movement features based on VibraImage Technology as additional features.
+## What I Learned
 
-## Results
+I gained experience across the research workflow, from preparing video collection with participating schools to defining visual features, building the model, and reviewing experimental results. The work reinforced how important data-collection conditions and evaluation design are when medical assessments are used to create labels for an AI model.
 
-The project reported **70% classification accuracy** for the ADHD-suspected group in the experiments conducted at the time. The public-facing project notes do not include the evaluation sample size, train/test split, per-class performance, or cross-validation details. I therefore do not present this figure as independently validated generalisation performance.
+## Technology
 
-This was an exploratory research prototype using video-derived features, not a clinically validated diagnostic tool or medical device. The camera and sensor setup available at the time also limited how reliably subtle facial movements could be captured.
-
-## Tech Stack
-
-`Python` `TensorFlow` `LSTM` `CNN` `OpenCV` `MediaPipe` `VibraImage`
-
-## Lesson & Learned
-
-This was a long, year-long study.
-
-I visited three elementary schools myself to collect the video data, and I went through the whole research process:
-labeling for training the eye-movement model, model development, and performance analysis.
-
-Because trust in AI and data matters most in the medical field, I came to feel that it demands in-depth research and reliable hypothesis testing.
-
-![testt](/projects/adhd-research/activity.jpg)
+`Python` `TensorFlow` `CNN` `LSTM` `OpenCV` `Dlib`

@@ -16,16 +16,20 @@ tag: "Generative AI / RAG"
 
 ## Background
 
-This customer chatbot modernisation project ran from April to May 2026. The previous chatbot relied on predefined rules and keyword-oriented answers. When a customer's wording or context differed from the expected patterns, it could be difficult to retrieve the information they were looking for.
+This customer chatbot modernisation project ran from April to May 2026. The previous chatbot used a BERT-based intent-classification model to identify the question type and return a predefined answer linked to that intent. Wording outside the registered intent patterns could lead to intent misclassification or a fallback response.
 
 The goal was to build a consultation Agent that could **understand the intent and context of a customer's question, retrieve relevant financial documents, and generate a natural-language response**. The project team had 11–20 members; my responsibilities covered Agent development, knowledge-base construction, and response evaluation. An Electronic Times report published on March 26, 2026 also described KB Kookmin Bank's direction to move beyond keyword-centred chatbot interactions towards intent analysis and natural-language responses.
 
 [Electronic Times — KB Kookmin Bank upgrades its chatbot to an AI consultation agent (Mar 26, 2026)](https://www.etnews.com/20260326000047)
 
-## From rule-based chatbot to generative Agent
+## Historical Service Usage Reference
+
+Materials from September 2022 reported approximately **50,000 traffic events** for the customer-facing chatbot in KB Star Banking. This is a historical reference for the earlier service and should not be read as an outcome metric from my 2026 generative-AI transition project.
+
+## From the Previous ML Chatbot to a Generative Agent
 
 <Compare>
-  <ComparePanel title="Previous rule-based chatbot" tone="neutral">
+  <ComparePanel title="Previous BERT-based ML chatbot" tone="neutral">
     - Predefined answers and keyword-oriented matching
     - Harder to find the intended answer when wording changed
     - Limited flexibility outside predefined scenarios
@@ -90,7 +94,7 @@ While building the RAG knowledge base, I found that the vendor-provided parser d
 
 Rather than relying only on the existing parser, I compared open-source models in an external GPU environment and selected Qwen3-VL to use its visual document-understanding capabilities. I converted PDF pages into images, designed prompts for the document structures, and built a pipeline that extracts the content into structured HTML. I added post-processing and validation modules so that the parsed output could be checked before it was used in the knowledge base.
 
-After testing on an external GPU, I packaged the parser with Docker and deployed it to an internal V100 GPU environment. The parser supported knowledge-base construction for more than 5,000 financial documents.
+After testing on an external GPU, I packaged the parser with Docker and deployed it to an internal V100 GPU environment. The Qwen3-VL parser was applied to selected documents containing complex tables and images. For the broader collection of more than 5,000 financial documents, the knowledge base used a combination of the existing solution and separate parsing paths, including Azure API.
 
 ## Technologies and capabilities
 

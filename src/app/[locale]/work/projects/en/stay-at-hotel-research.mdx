@@ -1,0 +1,67 @@
+---
+title: "Stay-at — Hotel Information and Review Insights Platform"
+publishedAt: "2026-12-20"
+summary: "A travel research platform that combines property details, ratings and Korean-language review insights from multiple platforms, and nearby-place information."
+images: []
+tag: "Next.js / Python / Data Platform"
+link: "https://github.com/BaeDoge/nextjs-hotel-platform"
+---
+
+<Feedback icon variant="success" title="Project summary" description="A web platform that collects and organises accommodation information and reviews, then presents Korean-language review insights and nearby places" />
+
+## Overview
+
+Stay-at is an accommodation research platform designed to help Korean-speaking users compare properties and explore destinations. It brings together property details, ratings and review information from multiple platforms, topic-level insights from Korean-language reviews, and nearby-place information.
+
+## Features
+
+- Organises property names, locations, images, and amenities
+- Consolidates ratings and review data from multiple review platforms
+- Analyses topics and sentiment context in available Korean-language reviews
+- Shows nearby stations, shops, and amenities
+- Supports property discovery through regional and map-based views
+- Checks data sources and collection quality before information is included
+
+## System Overview
+
+```text
+Property and review sources
+          │
+          ▼
+Python collection pipeline
+  ├── Property-data normalisation
+  ├── Review collection
+  ├── Duplicate and quality checks
+  └── Korean-language review analysis
+          │
+          ▼
+Unified data store
+          │
+          ▼
+Next.js web application
+  ├── Property discovery and details
+  ├── Regional and map-based exploration
+  └── Review insights and nearby places
+```
+
+## Technical Implementation
+
+### Collection and Normalisation
+
+A Python pipeline uses browser automation with Playwright to collect property information. It normalises different property names and source structures, and applies matching and validation steps to reduce duplicate registrations.
+
+### Review Analysis
+
+Review information from multiple sources is normalised into a common structure. Korean-language review content is analysed by topic to provide decision-supporting summaries. The public experience focuses on aggregated results and topic insights rather than exposing full review text.
+
+### Web Application and Map Exploration
+
+The web application uses Next.js and Supabase to present accommodation information, regional discovery, and map-based location views. Nearby-place information is derived from open map data to help users understand the transport and amenities around a property.
+
+## Technology
+
+`Next.js` `React` `TypeScript` `Supabase` `Python` `Playwright` `RapidFuzz` `LLM-based Review Analysis` `OpenStreetMap Data`
+
+## Takeaways
+
+Different sources use inconsistent property names and review formats, so normalisation, duplicate prevention, and data-quality validation are essential. I also worked on presenting review findings with topic and context rather than reducing the information to a single score.
