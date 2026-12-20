@@ -120,7 +120,7 @@ const about: About = {
       {
         company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2026.05 — 현재",
-        role: "고객컨택혁신부 | 대리",
+        role: "AI Platform Engineer | 고객컨택혁신부 대리",
         achievements: [
           <>
             <strong data-experience-title>KB 화상상담시스템 신규 기능 개발·운영</strong><br/>
@@ -131,7 +131,7 @@ const about: About = {
       {
         company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2026.04 — 2026.05",
-        role: "고객컨택혁신부 | 대리",
+        role: "AI Platform Engineer | 고객컨택혁신부 대리",
         achievements: [
           <>
             <strong data-experience-title>고객용 챗봇 생성형 AI 전환</strong><br/>
@@ -144,7 +144,7 @@ const about: About = {
       {
         company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2025.06 — 2026.03",
-        role: "고객컨택혁신부 | 대리",
+        role: "AI Platform Engineer | 고객컨택혁신부 대리",
         achievements: [
           <>
             <strong data-experience-title>AI 학습관리 플랫폼 개발</strong><br/>
@@ -157,7 +157,7 @@ const about: About = {
       {
         company: "KB국민은행 (2022.12 — 현재)",
         timeframe: "2022.12 — 2024.09",
-        role: "금융AI센터 | 대리",
+        role: "AI Platform Engineer | 금융AI센터 대리",
         achievements: [
           <>
             <strong data-experience-title>실사 아바타 기반 AI 금융비서 개발·운영</strong><br/>
