@@ -248,6 +248,7 @@ const about: About = {
     display: true,
     title: "Awards",
     items: [
+      { title: "KB RDA Agent 개발 경진대회", award: "우수상", year: "2025", org: "KB국민은행" },
       { title: "AI Agent 개발 경진대회", award: "장려상", year: "2024", org: "KB Kookmin Bank" },
       { title: "임베디드 SW 경진대회", award: "아크데이타 대표이사상", year: "2021", org: "아크데이타" },
       { title: "SK AI Challenge for Our Society", award: "3위", year: "2021", org: "SK" },
