@@ -13,13 +13,17 @@ const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
 const CATS = [
   { id: "study", label: "학업", labelEn: "Education", color: "#378ADD", light: "#85B7EB" },
-  { id: "res", label: "연구", labelEn: "Research", color: "#7F77DD", light: "#AFA9EC" },
+  { id: "military", label: "병역", labelEn: "Military Service", color: "#657C62", light: "#A0B89A" },
+  { id: "workstudy", label: "근로", labelEn: "Work-study", color: "#8B7BB8", light: "#B5A8D5" },
+  { id: "community", label: "지역 활동", labelEn: "Community", color: "#8A8E9B", light: "#B5B8C2" },
+  { id: "research", label: "연구", labelEn: "Research", color: "#7F77DD", light: "#AFA9EC" },
   { id: "intern", label: "인턴십", labelEn: "Internships", color: "#1D9E75", light: "#5DCAA5" },
-  { id: "kb", label: "KB국민은행", labelEn: "KB Kookmin Bank", color: "#D85A30", light: "#F0997B" },
+  { id: "kb", label: "KB 프로젝트", labelEn: "KB Projects", color: "#D85A30", light: "#F0997B" },
+  { id: "external", label: "대내외 활동", labelEn: "Activities", color: "#BA7517", light: "#EF9F27" },
   { id: "comp", label: "공모전·수상", labelEn: "Competitions & Awards", color: "#EF9F27", light: "#FAC775" },
 ];
 
-// 컬러 참고표 (Once UI 팔레트 기준)
+// 컬러 참고표// 컬러 참고표 (Once UI 팔레트 기준)
 // Purple  계열: #7F77DD (mid) / #AFA9EC (light)
 // Teal    계열: #1D9E75 (mid) / #5DCAA5 (light)
 // Coral   계열: #D85A30 (mid) / #F0997B (light)
@@ -51,48 +55,158 @@ export const TIMELINE_ACTS = [
     gEn: ["Information & Communication Engineering", "GPA 4.21/4.5"],
   },
   {
-    c: "res",
-    t: "MCL 학부연구생",
+    c: "research",
+    t: "MCL 학부연구원",
     en: "Undergraduate Researcher, Mobile Communication Lab",
     sy: 2020, sm: 11, ey: 2022, em: 2,
     d: "영상처리·의료 IT 연구와 논문 작성 및 학술대회 발표에 참여",
     dEn: "Worked on computer-vision and medical-IT research, including conference paper writing and presentations.",
-    g: ["영상처리", "의료 IT", "논문 작성"],
-    gEn: ["Computer Vision", "Medical IT", "Paper Writing"],
+    g: ["영상처리", "의료 IT"],
+    gEn: ["Computer Vision", "Medical IT"],
   },
   {
     c: "intern",
-    t: "Qisens AI · ETRI 인턴십",
-    en: "AI Internships at Qisens and ETRI",
-    sy: 2022, sm: 3, ey: 2022, em: 8,
-    d: "Qisens에서 항공 영상 Segmentation을, ETRI에서 PPG/ECG 기반 혈압 추정 모델 연구를 수행",
-    dEn: "Worked on aerial-image segmentation at Qisens and PPG/ECG-based blood-pressure estimation research at ETRI.",
-    g: ["Semantic Segmentation", "PPG / ECG", "딥러닝"],
-    gEn: ["Semantic Segmentation", "PPG / ECG", "Deep Learning"],
+    t: "Qisens AI",
+    en: "AI Engineering Intern, Qisens",
+    sy: 2022, sm: 3, ey: 2022, em: 6,
+    d: "항공 영상 Segmentation 모델 개발·최적화 및 그림자 제거 전처리 개선",
+    dEn: "Developed and optimised aerial-image segmentation models and shadow-removal preprocessing.",
+    g: ["Segmentation", "Computer Vision"],
+    gEn: ["Segmentation", "Computer Vision"],
+  },
+  {
+    c: "intern",
+    t: "한국전자통신연구원(ETRI)",
+    en: "Research Intern, Electronics and Telecommunications Research Institute",
+    sy: 2022, sm: 7, ey: 2022, em: 8,
+    d: "PPG·ECG 기반 혈압 추정, Multi-Camera Calibration, Multi-Person Skeleton Detection",
+    dEn: "Worked on PPG/ECG blood-pressure estimation, multi-camera calibration, and multi-person skeleton detection.",
+    g: ["PPG / ECG", "Computer Vision"],
+    gEn: ["PPG / ECG", "Computer Vision"],
   },
   {
     c: "kb",
-    t: "KB국민은행 · 금융 AI 서비스 개발·운영",
-    en: "KB Kookmin Bank · Financial AI Service Development & Operations",
-    sy: 2022, sm: 12, ey: NOW_YEAR, em: NOW_MONTH,
-    d: "AI 금융비서부터 챗봇·콜봇, RAG 지식베이스와 학습관리 플랫폼, 화상상담시스템까지 금융 AI 서비스의 개발과 운영을 담당",
-    dEn: "Developing and operating financial AI services, from an AI financial assistant to chatbots, callbots, RAG knowledge bases, an AI learning platform, and video consultation.",
-    g: ["LLM / RAG", "Backend", "Cloud", "Vision"],
-    gEn: ["LLM / RAG", "Backend", "Cloud", "Vision"],
+    t: "AI 금융비서 개발·운영",
+    en: "AI Financial Assistant — Development & Operations",
+    sy: 2022, sm: 12, ey: 2024, em: 9,
+    d: "영상처리·NLP·Vision·Hub 서버와 학습데이터 운영, AWS EKS·Kubernetes 관리",
+    dEn: "Operated video-processing, NLP, Vision, and Hub servers, training data, AWS EKS, and Kubernetes.",
+    g: ["AI Assistant", "Cloud", "Vision"],
+    gEn: ["AI Assistant", "Cloud", "Vision"],
+  },
+  {
+    c: "kb",
+    t: "AI 학습관리 플랫폼",
+    en: "AI Learning Management Platform",
+    sy: 2025, sm: 6, ey: 2026, em: 3,
+    d: "고객용·직원용 챗봇과 콜봇의 학습데이터 및 운영 통합 관리",
+    dEn: "Unified training-data and operations management for customer and employee chatbots and callbots.",
+    g: ["FastAPI", "Data Platform", "RAG"],
+    gEn: ["FastAPI", "Data Platform", "RAG"],
+  },
+  {
+    c: "kb",
+    t: "고객용 챗봇 생성형 AI 전환",
+    en: "Generative AI Transition for Customer Chatbot",
+    sy: 2026, sm: 4, ey: 2026, em: 5,
+    d: "상품설명서·약관 기반 RAG 지식베이스 구축과 Agent 답변 품질 평가",
+    dEn: "Built RAG knowledge bases from product documents and terms, and evaluated Agent responses.",
+    g: ["LLM", "RAG", "AI Agent"],
+    gEn: ["LLM", "RAG", "AI Agent"],
+  },
+  {
+    c: "kb",
+    t: "화상상담시스템 개발·운영",
+    en: "Video Consultation System — Development & Operations",
+    sy: 2026, sm: 5, ey: NOW_YEAR, em: NOW_MONTH,
+    d: "영상상담과 실명인증·신탁 가입 등 영상통화 업무의 기능 개발 및 운영",
+    dEn: "Developing and operating video consultation and related video-call workflows.",
+    g: ["Video Service", "Backend"],
+    gEn: ["Video Service", "Backend"],
+  },
+  {
+    c: "external",
+    t: "멘토링·대내외 활동",
+    en: "Mentoring and External Activities",
+    sy: 2023, sm: 3, ey: 2026, em: 8,
+    d: "영남대학교 취업 멘토링, 한양대학교 AI 강의 멘토링, ECHO, KB IT’s Your Life 멘토링 등",
+    dEn: "Career and AI mentoring, ECHO youth social-contribution programme, and KB IT’s Your Life mentoring.",
+    g: ["Mentoring", "Community"],
+    gEn: ["Mentoring", "Community"],
   },
   {
     c: "comp",
-    t: "AI·데이터·Vision 공모전",
+    t: "AI·데이터·Vision 공모전 및 수상",
     en: "AI, Data, and Computer-Vision Competitions",
-    sy: 2021, sm: 1, ey: 2024, em: 11,
-    d: "30회 이상 도전했고 10건 이상의 수상 실적을 쌓았습니다. 2024년 KB 생성형 AI Agent 경진대회 장려상 포함.",
-    dEn: "Participated in more than 30 competitions and received 10+ awards, including an Encouragement Award in KB's 2024 Generative AI Agent Competition.",
-    g: ["도전 30+", "수상 10+", "KB AI Agent"],
-    gEn: ["30+ Entries", "10+ Awards", "KB AI Agent"],
+    sy: 2020, sm: 12, ey: 2024, em: 11,
+    d: "KB·SK·영남대학교·학회 등 여러 공모전 참여 및 10건 이상의 수상",
+    dEn: "Competition projects with KB, SK, Yeungnam University, and academic societies; 10+ awards.",
+    g: ["10+ Awards", "AI", "Data"],
+    gEn: ["10+ Awards", "AI", "Data"],
   },
 ];
 
 type Act = typeof TIMELINE_ACTS[0];
+
+export const DETAIL_EVENTS = [
+  ...TIMELINE_ACTS,
+  {
+    c: "military",
+    t: "육군 병장 만기전역",
+    en: "Republic of Korea Army — Sergeant",
+    sy: 2018, sm: 2, ey: 2019, em: 10,
+    d: "3개월 조기진급 후 만기전역",
+    dEn: "Completed mandatory military service after early promotion by three months.",
+    g: ["병장", "조기진급"], gEn: ["Sergeant", "Early Promotion"],
+  },
+  {
+    c: "workstudy",
+    t: "하나테크놀러지 교외근로",
+    en: "Hana Technology — University IT Support Work",
+    sy: 2020, sm: 3, ey: 2022, em: 11,
+    d: "대학 부속 전산지원 기업에서 교외근로 수행",
+    dEn: "Worked at a university-affiliated IT support company.",
+    g: ["전산지원"], gEn: ["IT Support"],
+  },
+  {
+    c: "community",
+    t: "경산시 청년정책참여단",
+    en: "Gyeongsan Youth Policy Participation Group",
+    sy: 2020, sm: 2, ey: 2022, em: 2,
+    d: "청년정책 관련 회의 참여 및 정책 의견 제안",
+    dEn: "Joined youth-policy meetings and submitted suggestions.",
+    g: ["정책 참여"], gEn: ["Policy Participation"],
+  },
+  {
+    c: "external",
+    t: "취업선배 멘토링 · AI 강의 멘토링",
+    en: "Career and AI Mentoring",
+    sy: 2023, sm: 3, ey: 2024, em: 10,
+    d: "영남대학교 취업선배 멘토링 및 한양대학교 AI 강의 멘토링 참여",
+    dEn: "Career mentoring at Yeungnam University and AI lecture mentoring at Hanyang University.",
+    g: ["Yeungnam", "Hanyang"], gEn: ["Yeungnam", "Hanyang"],
+  },
+  {
+    c: "external",
+    t: "ECHO 기업 청년 사회공헌활동",
+    en: "ECHO Corporate Youth Social Contribution Programme",
+    sy: 2025, sm: 1, ey: 2025, em: 12,
+    d: "KB국민은행 기업 청년 사회공헌활동 참여",
+    dEn: "Participated in KB Kookmin Bank’s youth social-contribution programme.",
+    g: ["ECHO"], gEn: ["ECHO"],
+  },
+  {
+    c: "external",
+    t: "KB IT’s Your Life 7기 멘토링",
+    en: "KB IT’s Your Life — 7th Cohort Mentor",
+    sy: 2026, sm: 7, ey: 2026, em: 8,
+    d: "교육 과정 참여자 대상 멘토링 수행",
+    dEn: "Mentored participants in the training programme.",
+    g: ["Mentoring"], gEn: ["Mentoring"],
+  },
+];
+
+
 
 function useFadeIn(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -266,12 +380,12 @@ function AlternatingTimeline() {
   );
 }
 
-// ── 가로 타임라인 매트릭스 ────────────────────────────────────
+// ── 주요 활동 상세 보기 ───────────────────────────────────────
 function TimelineMatrix() {
   const isEn = useLocale() === "en";
   const [active, setActive] = useState<Act | null>(null);
   const catMap = Object.fromEntries(CATS.map(c => [c.id, c]));
-  const rowMap = Object.fromEntries(CATS.map(c => [c.id, TIMELINE_ACTS.filter(a => a.c === c.id)]));
+  const rowMap = Object.fromEntries(CATS.map(c => [c.id, DETAIL_EVENTS.filter(a => a.c === c.id)]));
   const nowOff = mo(NOW_YEAR, NOW_MONTH);
   const { ref, style } = useFadeIn(0);
 
@@ -282,7 +396,7 @@ function TimelineMatrix() {
         color: "var(--neutral-on-background-weak)",
         letterSpacing: "0.5px", marginBottom: 14, textTransform: "uppercase",
       }}>
-        {isEn ? "Timeline Matrix" : "타임라인 매트릭스"}
+        {isEn ? "Detailed Activities" : "상세 활동"}
       </p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
