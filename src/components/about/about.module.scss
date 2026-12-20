@@ -308,8 +308,14 @@
 }
 
 .experienceItem [data-org-logo="kb"]::after {
-    background-image: url("https://www.krhi.co.kr/img/new/partners/kb.png");
-    background-size: 88% auto;
+    background-image: url("https://www.kbfg.com/kor/images/about/mo/img_symbol_logo.jpg");
+    background-size: 400% auto;
+    mix-blend-mode: multiply;
+}
+
+.experienceItem [data-org-logo="gyeongsan"]::after {
+    background-image: url("https://deeproot.kr/images/ci/gyeongbuk-gyeongsan-si/symbol.webp");
+    background-size: 74% 74%;
 }
 
 @media (max-width: breakpoints.$s) {

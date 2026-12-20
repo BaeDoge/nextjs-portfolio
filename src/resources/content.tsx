@@ -69,7 +69,11 @@ const home: Home = {
     ),
     href: "/work/ai-lms-platform",
   },
-  subline: <>AI를 실제 서비스에 연결하고, 복잡한 운영을 더 단순하게 만듭니다.</>,
+  subline: <>
+    “Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”
+    <br/><br/>
+    “컴퓨터가 이해할 수 있는 코드는 누구나 짤 수 있다. 좋은 프로그래머는 사람이 이해할 수 있는 코드를 짠다.”
+  </>,
 };
 
 const about: About = {
@@ -195,7 +199,7 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="ECHO">ECHO 기업 청년 사회공헌활동</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">ECHO 기업 청년 사회공헌활동</strong><br/>
             KB국민은행 기업 청년 사회공헌활동에 참여했습니다.
           </>,
         ],
@@ -217,7 +221,7 @@ const about: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="ACT">경산시 청년정책참여단</strong><br/>
+            <strong data-experience-title data-org-mark="GS" data-org-logo="gyeongsan">경산시 청년정책참여단</strong><br/>
             청년정책 관련 회의에 참여하고 정책 의견을 제안했습니다.
           </>,
         ],

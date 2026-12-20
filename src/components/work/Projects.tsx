@@ -49,16 +49,19 @@ export async function Projects({ range, exclude, include, compact = false, categ
   const rangedProjects = range
     ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
     : sortedProjects;
+  const isCompetitionCategory = category === "team-competition" || category === "individual-competition";
   const featuredProjects = compact
     ? []
-    : rangedProjects.filter((post) => isFeaturedProject(post.slug));
+    : rangedProjects.filter((post) => isFeaturedProject(post.slug) || isCompetitionCategory);
   const otherProjects = compact
     ? rangedProjects
-    : rangedProjects.filter((post) => !isFeaturedProject(post.slug));
+    : isCompetitionCategory
+      ? []
+      : rangedProjects.filter((post) => !isFeaturedProject(post.slug));
 
   const renderCompact = (post: (typeof rangedProjects)[number]) => {
     const prefix = locale === "ko" ? "" : `/${locale}`;
-    const image = post.metadata.images?.find((src) => /\.(jpe?g|png|webp|avif)$/i.test(src));
+    const image = post.metadata.images?.find((src) => /\.(jpe?g|png|webp|avif|svg)$/i.test(src));
     return (
       <a
         key={post.slug}
@@ -80,13 +83,13 @@ export async function Projects({ range, exclude, include, compact = false, categ
           <img
             src={image}
             alt=""
-            width={104}
+            width={128}
             height={72}
             loading="lazy"
-            style={{ width: 104, height: 72, flexShrink: 0, objectFit: "cover", borderRadius: 8 }}
+            style={{ width: 128, height: 72, flexShrink: 0, objectFit: "cover", borderRadius: 8 }}
           />
         ) : (
-          <div style={{ width: 104, height: 72, flexShrink: 0, borderRadius: 8, background: "var(--neutral-alpha-weak)" }} />
+          <div style={{ width: 128, height: 72, flexShrink: 0, borderRadius: 8, background: "var(--neutral-alpha-weak)" }} />
         )}
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.45, color: "var(--neutral-on-background-strong)" }}>
@@ -116,9 +119,11 @@ export async function Projects({ range, exclude, include, compact = false, categ
     <Column fillWidth gap="l" marginBottom="40" paddingX="l">
       {featuredProjects.map((post) => (
         <Column key={post.slug} fillWidth gap="xs">
-          <Text variant="label-strong-s" onBackground="brand-weak">
-            {isEn ? "Featured project" : "대표 프로젝트"}
-          </Text>
+          {!isCompetitionCategory && (
+            <Text variant="label-strong-s" onBackground="brand-weak">
+              {isEn ? "Featured project" : "대표 프로젝트"}
+            </Text>
+          )}
           <ProjectCard
             priority
             href={locale === "ko" ? `/work/${post.slug}` : `/${locale}/work/${post.slug}`}

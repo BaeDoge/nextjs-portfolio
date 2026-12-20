@@ -271,15 +271,6 @@ export default function PublicationList() {
                       🏆 {isEn ? (pub.awardEn ?? pub.award) : pub.award}
                     </span>
                   )}
-                  {pub.paperImages && pub.paperImages.length > 0 && (
-                    <span style={{
-                      fontSize: 10, padding: "1px 8px", borderRadius: 20,
-                      background: "#E6F1FB", color: "#185FA5",
-                      border: "1px solid #378ADD33",
-                    }}>
-                      📄 {isEn ? `Document images: ${pub.paperImages.length}` : `작성 문서 이미지 ${pub.paperImages.length}페이지`}
-                    </span>
-                  )}
                 </div>
 
                 {/* 제목 */}
@@ -324,12 +315,6 @@ export default function PublicationList() {
                 {/* 논문 이미지 썸네일 */}
                 {pub.paperImages && pub.paperImages.length > 0 && (
                   <div style={{ marginBottom: 12 }}>
-                    <div style={{
-                      fontSize: 11, color: "var(--neutral-on-background-weak)",
-                      marginBottom: 6,
-                    }}>
-                      {isEn ? "Paper-writing material (select to enlarge)" : "논문 작성 자료 (클릭하면 크게 볼 수 있습니다)"}
-                    </div>
                     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                       {pub.paperImages.map((src, pi) => (
                         <div
