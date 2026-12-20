@@ -103,9 +103,9 @@ export const aboutEn: About = {
         ],
       },
       {
-        company: "Yeungnam University",
+        company: "University Years — Research & Internships",
         timeframe: "Mar 2017 — Feb 2023",
-        role: "B.S. Information & Communication Engineering | Undergraduate Research and Internships",
+        role: "Yeungnam University | B.S. Information & Communication Engineering",
         achievements: [
           <>
             <strong data-experience-title>MCL Undergraduate Researcher and Research Projects | Nov 2020 — Feb 2022</strong>
