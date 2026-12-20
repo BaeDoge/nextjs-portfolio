@@ -168,9 +168,9 @@ const about: About = {
         ],
       },
       {
-        company: "영남대학교 (Yeungnam University)",
+        company: "대학교 재학 중 연구·인턴 경험",
         timeframe: "2017.03 — 2023.02",
-        role: "정보통신공학과 | 학부 연구 및 인턴 경험",
+        role: "영남대학교 정보통신공학과 | 학부 연구·인턴 경험",
         achievements: [
           <>
             <strong data-experience-title>MCL 학부연구원 및 연구 프로젝트 | 2020.11 — 2022.02</strong><br/>
