@@ -1,7 +1,7 @@
 ---
-title: "PPG-Based Deep Learning Blood Pressure Estimation Model"
+title: "Deep Learning Blood Pressure Estimation from PPG and ECG"
 publishedAt: "2022-08-01"
-summary: "A PPG-based blood pressure estimation experiment using 101,087 MIMIC-III signal segments, with a reported evaluation MAE of 8.9248 mmHg."
+summary: "A research project using MIMIC-III biosignals to estimate blood pressure from PPG and ECG, with an evaluation MAE of 8.9248 mmHg."
 images:
   - "/projects/etri-intern/main.jpg"
   - "/projects/etri-intern/ppg-research.jpg"
@@ -11,79 +11,28 @@ tag: "Medical AI"
 <Feedback
   icon
   variant="success"
-  title="One-line summary"
-  description="Developing a blood pressure estimation model from PPG and ECG features, based on MIMIC-III data"
-/>
+  title="At a glance"
+  description="Developed and evaluated a deep-learning model for blood-pressure estimation using PPG and ECG signals from MIMIC-III"
+ />
 
-## ETRI Research
+## Research Overview
 
-In the summer of 2022 I did a two-month internship at the Medical IT Convergence Research Lab of the ETRI Daegyeong Research Center.
+This project was part of a 2022 internship at the Medical IT Convergence Research Lab of the ETRI Daegyeong Research Center. Using the MIMIC-III dataset, I developed a **deep-learning model to estimate blood pressure from PPG and ECG biosignals**.
 
-My task was to develop a **deep learning model that estimates blood pressure from PPG signals**.
-The goal was to measure blood pressure with just a finger sensor and no cuff (the blood pressure band),
-but the sensor data itself has low precision and high variability, so it was not an easy project.
+## Model Approach
 
-For developing the model, I used the MIMIC-III medical dataset.
+The model explored waveform information together with time-domain features. In addition to waveform morphology, the experiments considered temporal characteristics such as beat intervals and signal rise and fall times for blood-pressure estimation.
 
-<Feedback
-  icon
-  variant="info"
-  title="MIMIC-III dataset"
-  description="ICU data from Beth Israel Deaconess Medical Center. Biosignals from about 1,600 patients are publicly available. Extracting continuous segments of at least 8 seconds and removing noise yields 101,087 samples."
-/>
+## Evaluation Result
 
-## 3-Branch Functional Model
+The final model achieved an evaluation **MAE of 8.9248 mmHg**.
 
-Most earlier studies fed the PPG waveform into an LSTM sequentially.
-But I realized there are more time-domain features that can be extracted from PPG.
+This metric comes from an experiment using MIMIC-III data. It does not establish prospective performance in a clinical setting or compliance with a particular medical-device or clinical standard.
 
-<Grid fillWidth columns="2" gap="16" marginBottom="16" marginTop="8">
-  <Column border="neutral-alpha-medium" padding="16" radius="m" gap="8">
-    <Text variant="label-strong-s">Waveform shape (Morphology)</Text>
-    <Text variant="body-default-s" onBackground="neutral-weak">Morphological properties of the waveform itself, such as systolic peak height, diastolic trough position, and the shape of the dicrotic notch</Text>
-  </Column>
-  <Column border="neutral-alpha-medium" padding="16" radius="m" gap="8">
-    <Text variant="label-strong-s">Time-domain features</Text>
-    <Text variant="body-default-s" onBackground="neutral-weak">Time-based statistics such as BPM, inter-beat interval (IBI), rise time, and fall time</Text>
-  </Column>
-</Grid>
+## Experience
 
-When I fed both into a single input, the model could not process the two kinds of features independently and performance did not change,
-so I split it into three branches.
+During the two-month research internship, I worked with medical biosignal preprocessing, time-series analysis, and deep-learning model experiments. I also contributed to documenting the research results for an academic conference presentation and paper.
 
-```text
-[PPG waveform]       → Branch 1 (General CNN-LSTM) ─┐
-[PPG waveform]       → Branch 2 (Wide CNN-LSTM)    ─┼→ Dense → SBP prediction
-[Time features]      → Branch 3 (Time-domain DNN)  ─┘
-```
+## Technology
 
-Branches 1 and 2 use different window sizes to capture the local and global characteristics of the sensor data,
-and Branch 3 takes time-domain data extracted with the Heartpy library.
-
-## Performance Comparison
-
-<Table
-  data={{
-    headers: [
-      { content: "Model configuration", key: "model" },
-      { content: "MAE (mmHg)", key: "mae", sortable: true }
-    ],
-    rows: [
-      ["General CNN-LSTM only", "9.9805"],
-      ["+ Wide CNN-LSTM added", "9.4603"],
-      ["Full 3-Branch (final)", "8.9248 ↓ 12% better"]
-    ]
-  }}
-/>
-
-The final model reported an evaluation MAE of **8.9248 mmHg**. This is an experimental result from signal segments extracted from the public MIMIC-III dataset; it does not establish performance in prospective patient measurements or compliance with the AAMI standard.
-
-The improvement was largest when the time-domain branch was added. This suggests that the time domain contains blood-pressure-related information not captured by waveform shape alone.
-
-## Lesson & Learned
-
-"Understanding the data comes before model architecture." I think this was the first project where I properly felt how true that is.
-I came up with the branch structure only by taking the PPG signal apart myself.
-
-I worked at the institute for just two months, but I gained experience building a model that takes time-series data as input,
-and to leave something behind from what I learned, I wrote a short paper and presented it at an academic conference.
+`Python` `Deep Learning` `CNN-LSTM` `PPG` `ECG` `MIMIC-III`
