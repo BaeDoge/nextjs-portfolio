@@ -23,7 +23,7 @@ const CATS = [
   { id: "comp", label: "공모전·수상", labelEn: "Competitions & Awards", color: "#EF9F27", light: "#FAC775" },
 ];
 
-// 컬러 참고표// 컬러 참고표 (Once UI 팔레트 기준)
+// 컬러 참고표 (Once UI 팔레트 기준)
 // Purple  계열: #7F77DD (mid) / #AFA9EC (light)
 // Teal    계열: #1D9E75 (mid) / #5DCAA5 (light)
 // Coral   계열: #D85A30 (mid) / #F0997B (light)
@@ -149,7 +149,7 @@ export const TIMELINE_ACTS = [
 type Act = typeof TIMELINE_ACTS[0];
 
 export const DETAIL_EVENTS = [
-  ...TIMELINE_ACTS,
+  ...TIMELINE_ACTS.filter((event) => event.c !== "external"),
   {
     c: "military",
     t: "육군 병장 만기전역",
@@ -381,7 +381,7 @@ function AlternatingTimeline() {
 }
 
 // ── 주요 활동 상세 보기 ───────────────────────────────────────
-function TimelineMatrix() {
+function DetailedActivities() {
   const isEn = useLocale() === "en";
   const [active, setActive] = useState<Act | null>(null);
   const catMap = Object.fromEntries(CATS.map(c => [c.id, c]));
@@ -499,7 +499,7 @@ export default function Timeline() {
       <AlternatingTimeline />
       <div ref={mRef} style={mStyle}>
         <div style={{ borderTop: "0.5px solid var(--neutral-alpha-weak)", marginBottom: "2rem" }} />
-        <TimelineMatrix />
+        <DetailedActivities />
       </div>
     </div>
   );
