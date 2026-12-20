@@ -3,13 +3,35 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
 
-const SY = 2017, EY = 2027, TM = (EY - SY) * 12;
+const SY = 2017;
 const mo = (y: number, m: number) => (y - SY) * 12 + (m - 1);
-const pc = (o: number) => `${(o / TM * 100).toFixed(2)}%`;
-const sp = (s: number, e: number) => `${((e - s) / TM * 100).toFixed(2)}%`;
-// "현재" 표시 위치와 진행 중인 항목의 끝 시점. 달이 바뀌면 이 값만 고칩니다.
-const NOW_YEAR = 2026, NOW_MONTH = 12;
-const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+
+// Keep the server render deterministic, then refresh using the Seoul calendar on the client.
+const INITIAL_NOW = { year: 2026, month: 12 };
+type TimelineNow = { year: number; month: number };
+
+function readCurrentSeoulMonth(): TimelineNow {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "numeric",
+  }).formatToParts(new Date());
+  const year = Number(parts.find((part) => part.type === "year")?.value);
+  const month = Number(parts.find((part) => part.type === "month")?.value);
+  return Number.isFinite(year) && month >= 1 && month <= 12
+    ? { year, month }
+    : INITIAL_NOW;
+}
+
+function getTimelineScale(currentYear: number) {
+  const endYear = Math.max(currentYear + 1, 2027);
+  const totalMonths = (endYear - SY) * 12;
+  return {
+    years: Array.from({ length: endYear - SY }, (_, index) => SY + index),
+    percent: (offset: number) => `${(offset / totalMonths * 100).toFixed(2)}%`,
+    span: (start: number, end: number) => `${((end - start) / totalMonths * 100).toFixed(2)}%`,
+  };
+}
 
 const CATS = [
   { id: "study", label: "학업", labelEn: "Education", color: "#378ADD", light: "#85B7EB" },
@@ -117,7 +139,7 @@ export const TIMELINE_ACTS = [
     c: "kb",
     t: "화상상담시스템 개발·운영",
     en: "Video Consultation System — Development & Operations",
-    sy: 2026, sm: 5, ey: NOW_YEAR, em: NOW_MONTH,
+    sy: 2026, sm: 5, ey: INITIAL_NOW.year, em: INITIAL_NOW.month, current: true,
     d: "영상상담과 실명인증·신탁 가입 등 영상통화 업무의 기능 개발 및 운영",
     dEn: "Developing and operating video consultation and related video-call workflows.",
     g: ["Video Service", "Backend"],
@@ -145,7 +167,11 @@ export const TIMELINE_ACTS = [
   },
 ];
 
-type Act = typeof TIMELINE_ACTS[0];
+type Act = (typeof TIMELINE_ACTS)[number] & { current?: boolean };
+
+function resolveCurrentDates(acts: Act[], now: TimelineNow): Act[] {
+  return acts.map((act) => act.current ? { ...act, ey: now.year, em: now.month } : act);
+}
 
 export const DETAIL_EVENTS = [
   ...TIMELINE_ACTS.filter((event) => event.c !== "external"),
@@ -238,7 +264,7 @@ function AltItem({ a, idx, isLast, catMap, isEn }: {
 }) {
   const c = catMap[a.c];
   const isLeft = idx % 2 === 0;
-  const isPulse = a.c === "kb" && a.ey === NOW_YEAR && a.em === NOW_MONTH;
+  const isPulse = a.current === true;
   const { ref, style } = useFadeIn(idx * 60);
 
   const card = (
@@ -336,10 +362,10 @@ function AltItem({ a, idx, isLast, catMap, isEn }: {
 }
 
 // ── 교차 세로 타임라인 ────────────────────────────────────────
-function AlternatingTimeline() {
+function AlternatingTimeline({ now }: { now: TimelineNow }) {
   const isEn = useLocale() === "en";
   const catMap = Object.fromEntries(CATS.map(c => [c.id, c]));
-  const sorted = [...TIMELINE_ACTS].sort((a, b) => mo(a.sy, a.sm) - mo(b.sy, b.sm));
+  const sorted = resolveCurrentDates(TIMELINE_ACTS, now).sort((a, b) => mo(a.sy, a.sm) - mo(b.sy, b.sm));
 
   return (
     <div style={{ position: "relative" }}>
@@ -380,12 +406,14 @@ function AlternatingTimeline() {
 }
 
 // ── 주요 활동 상세 보기 ───────────────────────────────────────
-function DetailedActivities() {
+function DetailedActivities({ now }: { now: TimelineNow }) {
   const isEn = useLocale() === "en";
   const [active, setActive] = useState<Act | null>(null);
   const catMap = Object.fromEntries(CATS.map(c => [c.id, c]));
-  const rowMap = Object.fromEntries(CATS.map(c => [c.id, DETAIL_EVENTS.filter(a => a.c === c.id)]));
-  const nowOff = mo(NOW_YEAR, NOW_MONTH);
+  const resolvedEvents = resolveCurrentDates(DETAIL_EVENTS, now);
+  const rowMap = Object.fromEntries(CATS.map(c => [c.id, resolvedEvents.filter(a => a.c === c.id)]));
+  const { years, percent, span } = getTimelineScale(now.year);
+  const nowOff = mo(now.year, now.month);
   const { ref, style } = useFadeIn(0);
 
   return (
@@ -413,7 +441,7 @@ function DetailedActivities() {
       }}>
         <div style={{ minWidth: 560 }}>
           <div style={{ marginLeft: 108, position: "relative", height: 22, marginBottom: 4 }}>
-            {YEARS.map(y => (
+            {years.map(y => (
               <span key={y} style={{
                 position: "absolute",
                 left: `${((y - SY) * 12 / TM * 100).toFixed(1)}%`,
@@ -433,15 +461,15 @@ function DetailedActivities() {
                     {isEn ? c.labelEn : c.label}
                   </div>
                   <div style={{ position: "relative", flex: 1, height: 26, minHeight:26,maxHeight:26,overflow:'hidden',background: "var(--neutral-alpha-weak)", borderRadius: 3 }}>
-                    {YEARS.map(y => (
+                    {years.map(y => (
                       <div key={y} style={{ position: "absolute", left: `${((y - SY) * 12 / TM * 100).toFixed(1)}%`, top: 0, bottom: 0, width: 1, background: "var(--neutral-alpha-weak)", pointerEvents: "none" }} />
                     ))}
-                    <div style={{ position: "absolute", left: pc(nowOff), top: -3, bottom: -3, width: 2, background: "#E24B4A", borderRadius: 1, zIndex: 4, pointerEvents: "none" }}>
+                    <div style={{ position: "absolute", left: percent(nowOff), top: -3, bottom: -3, width: 2, background: "#E24B4A", borderRadius: 1, zIndex: 4, pointerEvents: "none" }}>
                       <span style={{ position: "absolute", top: -16, left: "50%", transform: "translateX(-50%)", fontSize: 9, color: "#E24B4A", fontWeight: 500, whiteSpace: "nowrap" }}>{isEn ? "Now" : "현재"}</span>
                     </div>
                     {acts.map((a, i) => (
                       <div key={i} onClick={() => setActive(active === a ? null : a)} title={isEn ? a.en : a.t} style={{
-                        position: "absolute", left: pc(mo(a.sy, a.sm)), width: sp(mo(a.sy, a.sm), mo(a.ey, a.em)),
+                        position: "absolute", left: percent(mo(a.sy, a.sm)), width: span(mo(a.sy, a.sm), mo(a.ey, a.em)),
                         top: 2, height: 22, background: c.color, borderRadius: 3, cursor: "pointer",
                         zIndex: acts.length - i, opacity: acts.length > 1 ? (1 - i * 0.2) : 1,
                         outlineWidth: active === a ? 2 : 0, outlineStyle: "solid", outlineColor: c.light, outlineOffset: 1,
@@ -493,12 +521,21 @@ function DetailedActivities() {
 
 export default function Timeline() {
   const { ref: mRef, style: mStyle } = useFadeIn(0);
+  const [now, setNow] = useState<TimelineNow>(INITIAL_NOW);
+
+  useEffect(() => {
+    const updateNow = () => setNow(readCurrentSeoulMonth());
+    updateNow();
+    const interval = window.setInterval(updateNow, 60 * 60 * 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
-      <AlternatingTimeline />
+      <AlternatingTimeline now={now} />
       <div ref={mRef} style={mStyle}>
         <div style={{ borderTop: "0.5px solid var(--neutral-alpha-weak)", marginBottom: "2rem" }} />
-        <DetailedActivities />
+        <DetailedActivities now={now} />
       </div>
     </div>
   );
