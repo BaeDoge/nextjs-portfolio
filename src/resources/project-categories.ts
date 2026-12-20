@@ -22,14 +22,18 @@ export const INDIVIDUAL_COMPETITION_PROJECTS = [
   "sk-ai-challenge",
 ] as const;
 
-// Representative projects are shown with the larger case-study layout.
+// Representative professional and side projects use the larger case-study layout.
+export const FEATURED_PERSONAL_PROJECT_ORDER = [
+  "baejoon-tech-blog",
+  "knowledge-vault",
+] as const;
+
 export const FEATURED_PROJECTS = [
   "ai-lms-platform",
   "kb-chatbot-agent",
   "kb-video-consulting",
   "kb-ai-financial-assistant",
-  "python-issue-crawler",
-  "ai-news-crawler",
+  ...FEATURED_PERSONAL_PROJECT_ORDER,
 ] as const;
 
 const RELATED_PROJECTS: Record<string, string[]> = {
@@ -57,6 +61,9 @@ const RELATED_PROJECTS: Record<string, string[]> = {
 
 const professionalOrder = new Map<string, number>(
   PROFESSIONAL_PROJECT_ORDER.map((slug, index) => [slug, index]),
+);
+const featuredPersonalOrder = new Map<string, number>(
+  FEATURED_PERSONAL_PROJECT_ORDER.map((slug, index) => [slug, index]),
 );
 const teamCompetitionSet = new Set<string>(TEAM_COMPETITION_PROJECTS);
 const individualCompetitionSet = new Set<string>(INDIVIDUAL_COMPETITION_PROJECTS);
@@ -91,12 +98,19 @@ type ProjectLike = {
 /** Professional projects follow the agreed order; other items are ordered by date. */
 export function sortProjectsByPriority<T extends ProjectLike>(projects: T[]): T[] {
   return [...projects].sort((a, b) => {
-    const aOrder = professionalOrder.get(a.slug);
-    const bOrder = professionalOrder.get(b.slug);
+    const aProfessional = professionalOrder.get(a.slug);
+    const bProfessional = professionalOrder.get(b.slug);
 
-    if (aOrder !== undefined && bOrder !== undefined) return aOrder - bOrder;
-    if (aOrder !== undefined) return -1;
-    if (bOrder !== undefined) return 1;
+    if (aProfessional !== undefined && bProfessional !== undefined) return aProfessional - bProfessional;
+    if (aProfessional !== undefined) return -1;
+    if (bProfessional !== undefined) return 1;
+
+    const aPersonal = featuredPersonalOrder.get(a.slug);
+    const bPersonal = featuredPersonalOrder.get(b.slug);
+
+    if (aPersonal !== undefined && bPersonal !== undefined) return aPersonal - bPersonal;
+    if (aPersonal !== undefined) return -1;
+    if (bPersonal !== undefined) return 1;
 
     return (
       new Date(b.metadata.publishedAt).getTime() -
