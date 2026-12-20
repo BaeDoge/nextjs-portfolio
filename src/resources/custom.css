@@ -367,3 +367,20 @@ samp {
   overflow-wrap: anywhere;
   text-wrap: initial;
 }
+
+
+/* MDX callouts use a light paper background in both themes.
+   Keep their body copy dark even when the site is in dark mode. */
+.mdx-callout .mdx-callout-title {
+  color: #182435 !important;
+}
+
+.mdx-callout .mdx-callout-content,
+.mdx-callout .mdx-callout-content * {
+  color: #253142 !important;
+}
+
+.mdx-callout .mdx-callout-content a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
