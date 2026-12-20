@@ -98,13 +98,19 @@ export default function AwardStrip({
       }
     };
 
-    track.addEventListener("mouseenter", () => pause("hover"));
-    track.addEventListener("mouseleave", () => resume("hover"));
-    track.addEventListener("focusin", () => pause("focus"));
+    const onMouseEnter = () => pause("hover");
+    const onMouseLeave = () => resume("hover");
+    const onFocusIn = () => pause("focus");
+    const onTouchStart = () => pause("touch");
+    const onTouchEnd = () => resume("touch");
+
+    track.addEventListener("mouseenter", onMouseEnter);
+    track.addEventListener("mouseleave", onMouseLeave);
+    track.addEventListener("focusin", onFocusIn);
     track.addEventListener("focusout", onFocusOut);
-    track.addEventListener("touchstart", () => pause("touch"), { passive: true });
-    track.addEventListener("touchend", () => resume("touch"), { passive: true });
-    track.addEventListener("touchcancel", () => resume("touch"), { passive: true });
+    track.addEventListener("touchstart", onTouchStart, { passive: true });
+    track.addEventListener("touchend", onTouchEnd, { passive: true });
+    track.addEventListener("touchcancel", onTouchEnd, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
     motionPreference.addEventListener("change", onMotionPreferenceChange);
 
@@ -112,7 +118,13 @@ export default function AwardStrip({
 
     return () => {
       stop();
+      track.removeEventListener("mouseenter", onMouseEnter);
+      track.removeEventListener("mouseleave", onMouseLeave);
+      track.removeEventListener("focusin", onFocusIn);
       track.removeEventListener("focusout", onFocusOut);
+      track.removeEventListener("touchstart", onTouchStart);
+      track.removeEventListener("touchend", onTouchEnd);
+      track.removeEventListener("touchcancel", onTouchEnd);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionPreference.removeEventListener("change", onMotionPreferenceChange);
     };
@@ -149,7 +161,7 @@ export default function AwardStrip({
       <div style={{ overflow: "hidden", width: "100%" }}>
         <div
           ref={trackRef}
-          role="list"
+          role="group"
           aria-label={title}
           style={{
             display: "flex",
@@ -167,7 +179,6 @@ export default function AwardStrip({
                 href={item.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                role="listitem"
                 aria-label={`${item.label} - 새 탭에서 이미지 열기`}
                 aria-hidden={isDuplicate}
                 tabIndex={isDuplicate ? -1 : 0}
