@@ -112,3 +112,64 @@
         padding: 0.8rem 0.85rem;
     }
 }
+
+
+.experienceGroup {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--neutral-alpha-weak);
+}
+
+.experienceGroupTitle {
+    letter-spacing: -0.025em;
+}
+
+.experienceTimeline {
+    margin-left: 0.2rem;
+    padding-left: 1.15rem;
+    border-left: 1px solid var(--neutral-alpha-medium);
+}
+
+.experienceEntry {
+    position: relative;
+    scroll-margin-top: 6rem;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: -1.47rem;
+        top: 0.42rem;
+        width: 0.58rem;
+        height: 0.58rem;
+        border-radius: 50%;
+        background: var(--brand-solid-strong);
+        border: 2px solid var(--page-background);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand-solid-strong) 24%, transparent);
+    }
+}
+
+.experienceMeta {
+    min-height: 1.6rem;
+}
+
+.experiencePeriod {
+    color: var(--brand-on-background-medium);
+    font-size: 0.76rem;
+    font-weight: 650;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+}
+
+@media (max-width: breakpoints.$s) {
+    .experienceTimeline {
+        margin-left: 0;
+        padding-left: 0.9rem;
+    }
+
+    .experienceEntry::before {
+        left: -1.22rem;
+    }
+
+    .experiencePeriod {
+        font-size: 0.72rem;
+    }
+}
