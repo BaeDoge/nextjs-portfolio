@@ -444,7 +444,7 @@ export default async function About() {
             </>
           )}
           <Column gap="l" paddingY="xl">
-            <Heading as="h2" variant="display-strong-s">Research & Paper-Writing Experience</Heading>
+            <Heading as="h2" variant="display-strong-s">Research & Paper</Heading>
             <Text variant="body-default-s" onBackground="neutral-weak">
               {isEn
                 ? "Research topics and paper-writing experience from my undergraduate lab and project work."
