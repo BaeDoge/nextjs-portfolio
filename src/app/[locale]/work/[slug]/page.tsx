@@ -136,7 +136,33 @@ export default async function Project({
         </Row>
       </Row>
       {post.metadata.images.length > 0 && (
-        <Media priority aspectRatio="16 / 9" radius="m" sizes="(max-width: 960px) 100vw, 960px" alt={post.metadata.title} src={post.metadata.images[0]} />
+        /\\.svg(?:[?#].*)?$/i.test(post.metadata.images[0]) ? (
+          <img
+            src={post.metadata.images[0]}
+            alt={post.metadata.title}
+            width={1200}
+            height={675}
+            fetchPriority="high"
+            decoding="async"
+            style={{
+              display: "block",
+              width: "100%",
+              height: "auto",
+              aspectRatio: "16 / 9",
+              objectFit: "cover",
+              borderRadius: 12,
+            }}
+          />
+        ) : (
+          <Media
+            priority
+            aspectRatio="16 / 9"
+            radius="m"
+            sizes="(max-width: 960px) 100vw, 960px"
+            alt={post.metadata.title}
+            src={post.metadata.images[0]}
+          />
+        )
       )}
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
