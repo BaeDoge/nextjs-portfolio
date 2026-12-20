@@ -136,7 +136,7 @@ export default async function Project({
         </Row>
       </Row>
       {post.metadata.images.length > 0 && (
-        /\\.svg(?:[?#].*)?$/i.test(post.metadata.images[0]) ? (
+        /\.svg(?:[?#].*)?$/i.test(post.metadata.images[0]) ? (
           <img
             src={post.metadata.images[0]}
             alt={post.metadata.title}
