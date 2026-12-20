@@ -380,7 +380,14 @@ samp {
   color: #253142 !important;
 }
 
-.mdx-callout .mdx-callout-content a {
+.mdx-callout .mdx-callout-content a,
+.mdx-callout-box a {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Legacy CalloutBox blocks also keep dark copy on the light callout surface. */
+.mdx-callout-box,
+.mdx-callout-box * {
+  color: #253142 !important;
 }
