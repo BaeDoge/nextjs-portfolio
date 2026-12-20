@@ -19,6 +19,7 @@ type Metadata = {
   tag?: string;
   team: Team[];
   link?: string;
+  draft?: boolean;
 };
 
 import { notFound } from "next/navigation";
@@ -49,6 +50,7 @@ function readMDXFile(filePath: string) {
     tag: data.tag || "",
     team: data.team || [],
     link: data.link || "",
+    draft: data.draft === true,
   };
 
   return { metadata, content };
@@ -65,7 +67,7 @@ function getMDXData(dir: string) {
       slug,
       content,
     };
-  });
+  }).filter(({ metadata }) => !metadata.draft);
 }
 
 type PostCollection = "blog" | "work";

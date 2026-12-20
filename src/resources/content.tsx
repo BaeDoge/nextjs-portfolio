@@ -199,7 +199,7 @@ const about: About = {
             정보통신공학과 학사 졸업 2017.03 – 2023.02 · 전공 GPA <strong>4.46 / 4.5</strong><br/>
             전체 GPA 4.21 / 4.5<br />
             전액장학금 (Full-ride scholarship)<br />
-            MCL 학부연구원 · 학회 논문 작성 및 학술대회 참여 경험<br /><br />
+            MCL 학부연구원 · 학술대회 논문 작성 및 발표 참여 경험<br /><br />
           </>
         ),
       },
