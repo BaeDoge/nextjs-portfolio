@@ -350,3 +350,20 @@
 [data-hero-particle-control] {
   display: none !important;
 }
+
+
+/* Keep Korean words intact while allowing long unbroken strings to wrap safely. */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+pre,
+code,
+kbd,
+samp {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-wrap: initial;
+}
