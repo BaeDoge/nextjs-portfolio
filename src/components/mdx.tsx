@@ -69,7 +69,7 @@ function createImage({ alt, src, ...props }: MediaProps & { src: string }) {
   }
   // SVGs are served directly by the browser instead of passing through the
   // image optimiser, which may reject SVG responses depending on deployment config.
-  if (/\\.svg(?:[?#].*)?$/i.test(src)) {
+  if (/\.svg(?:[?#].*)?$/i.test(src)) {
     return (
       <img
         src={src}
