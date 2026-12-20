@@ -5,6 +5,7 @@
 "use client";
 import { useState, useEffect , useRef } from "react";
 import { useLocale } from "next-intl";
+import { SKILL_GROUPS } from "@/resources/skill-groups";
 
 // ══════════════════════════════════════════════════════════════
 // 1. 실시간 방문자 카운터 (Supabase 연동)
@@ -65,44 +66,6 @@ export function StatusBadge() {
 // 사용: <SkillGrid />
 // SKILL_DATA에 항목 추가/수정
 // ══════════════════════════════════════════════════════════════
-const SKILL_GROUPS = [
-  {
-    mark: "AI",
-    title: "AI & Machine Learning",
-    titleEn: "AI & Machine Learning",
-    focus: true,
-    items: ["LLM", "RAG", "AI Agent", "Computer Vision", "PyTorch", "TensorFlow", "Transformers", "Hugging Face", "LangChain", "FAISS", "OpenCV", "YOLO"],
-  },
-  {
-    mark: "API",
-    title: "Backend & Web",
-    titleEn: "Backend & Web",
-    focus: true,
-    items: ["Python", "FastAPI", "Flask", "REST API", "JavaScript", "TypeScript", "Next.js", "React", "HTMX", "C++"],
-  },
-  {
-    mark: "OPS",
-    title: "Cloud & DevOps",
-    titleEn: "Cloud & DevOps",
-    focus: true,
-    items: ["AWS", "Kubernetes", "Docker", "Linux", "Nginx", "Jenkins", "GitLab", "Argo CD", "Harbor", "SonarQube", "RPA"],
-  },
-  {
-    mark: "DATA",
-    title: "Data & Monitoring",
-    titleEn: "Data & Monitoring",
-    focus: false,
-    items: ["MySQL", "MongoDB", "Redis", "Prometheus", "Grafana", "Weights & Biases", "Tableau", "Plotly", "SQLite"],
-  },
-  {
-    mark: "TEAM",
-    title: "Collaboration & Tools",
-    titleEn: "Collaboration & Tools",
-    focus: false,
-    items: ["Git", "GitHub Actions", "Confluence"],
-  },
-];
-
 export function SkillGrid() {
   const isEn = useLocale() === "en";
 
