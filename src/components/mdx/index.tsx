@@ -136,6 +136,7 @@ export function Callout({
   const meta = CALLOUT_META[type] ?? CALLOUT_META.info;
   return (
     <aside
+      className="mdx-callout"
       role="note"
       style={{
         display: "grid",
@@ -170,6 +171,7 @@ export function Callout({
       </span>
       <div style={{ minWidth: 0 }}>
         <span
+          className="mdx-callout-label"
           style={{
             display: "block",
             marginBottom: 3,
@@ -183,11 +185,11 @@ export function Callout({
           {meta.label}
         </span>
         {title && (
-          <strong style={{ display: "block", marginBottom: 7, fontSize: 14, lineHeight: 1.45 }}>
+          <strong className="mdx-callout-title" style={{ display: "block", marginBottom: 7, fontSize: 14, lineHeight: 1.45 }}>
             {title}
           </strong>
         )}
-        <div>{children}</div>
+        <div className="mdx-callout-content">{children}</div>
       </div>
     </aside>
   );
