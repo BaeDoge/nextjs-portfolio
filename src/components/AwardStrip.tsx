@@ -1,7 +1,7 @@
 // src/components/AwardStrip.tsx
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface StripItem {
   src: string;
@@ -11,8 +11,8 @@ interface StripItem {
 interface AwardStripProps {
   title: string;
   items: StripItem[];
-  speed?: number;      // px/frame, 기본 0.5
-  imageRatio?: string; // CSS aspect-ratio, 기본 "3/4"
+  speed?: number;
+  imageRatio?: string;
 }
 
 export default function AwardStrip({
@@ -21,13 +21,36 @@ export default function AwardStrip({
   speed = 0.5,
   imageRatio = "3/4",
 }: AwardStripProps) {
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [copyCount, setCopyCount] = useState(2);
 
-  // 무한 루프용 두 배 복사. 두 번째 묶음은 화면 읽기/키보드 탐색에서 제외합니다.
-  const doubled = [...items, ...items];
   const openImageLabel = /[가-힣]/.test(title)
     ? "새 탭에서 이미지 열기"
     : "Open image in a new tab";
+
+  // The certificate collection can be shorter than the viewport.
+  // Add enough repeated sets to keep the track filled at every viewport width.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track || items.length === 0) return;
+
+    const updateCopies = () => {
+      const firstRepeatedItem = track.children[items.length] as HTMLElement | undefined;
+      const oneSetWidth = firstRepeatedItem?.offsetLeft ?? 0;
+      if (oneSetWidth <= 0) return;
+
+      const requiredCopies = Math.max(2, Math.ceil(viewport.clientWidth / oneSetWidth) + 2);
+      setCopyCount((current) => current === requiredCopies ? current : requiredCopies);
+    };
+
+    const observer = new ResizeObserver(updateCopies);
+    observer.observe(viewport);
+    updateCopies();
+
+    return () => observer.disconnect();
+  }, [items.length]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -45,14 +68,19 @@ export default function AwardStrip({
       }
     };
 
+    const getLoopWidth = () => {
+      const firstRepeatedItem = track.children[items.length] as HTMLElement | undefined;
+      return firstRepeatedItem?.offsetLeft ?? 0;
+    };
+
     const tick = () => {
       raf = null;
 
       if (pauseReasons.size === 0 && !document.hidden && !motionPreference.matches) {
         x -= speed;
-        const half = track.scrollWidth / 2;
-        if (Math.abs(x) >= half) x = 0;
-        track.style.transform = `translateX(${x}px)`;
+        const loopWidth = getLoopWidth();
+        if (loopWidth > 0 && x <= -loopWidth) x += loopWidth;
+        track.style.transform = `translate3d(${x}px, 0, 0)`;
       }
 
       start();
@@ -95,7 +123,7 @@ export default function AwardStrip({
       if (motionPreference.matches) {
         stop();
         x = 0;
-        track.style.transform = "translateX(0)";
+        track.style.transform = "translate3d(0, 0, 0)";
       } else {
         start();
       }
@@ -131,22 +159,29 @@ export default function AwardStrip({
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionPreference.removeEventListener("change", onMotionPreferenceChange);
     };
-  }, [items.length, speed]);
+  }, [items.length, speed, copyCount]);
+
+  const repeatedItems = Array.from({ length: copyCount }, (_, copyIndex) =>
+    items.map((item, itemIndex) => ({ ...item, copyIndex, itemIndex })),
+  ).flat();
 
   return (
     <div style={{ width: "100%", marginTop: "3rem", paddingBottom: "2rem" }}>
-      {/* 구분선 + 타이틀 */}
       <div style={{
-        display: "flex", alignItems: "center",
-        gap: 14, marginBottom: 16,
+        display: "flex",
+        alignItems: "center",
+        gap: 14,
+        marginBottom: 18,
       }}>
         <div style={{
-          flex: 1, height: "0.5px",
+          flex: 1,
+          height: "0.5px",
           background: "var(--neutral-alpha-weak)",
         }} />
         <span style={{
-          fontSize: 11,
-          color: "var(--neutral-on-background-weak)",
+          fontSize: 12,
+          fontWeight: 600,
+          color: "var(--neutral-on-background-medium)",
           letterSpacing: "0.5px",
           textTransform: "uppercase",
           whiteSpace: "nowrap",
@@ -155,30 +190,30 @@ export default function AwardStrip({
           {title}
         </span>
         <div style={{
-          flex: 1, height: "0.5px",
+          flex: 1,
+          height: "0.5px",
           background: "var(--neutral-alpha-weak)",
         }} />
       </div>
 
-      {/* 스크롤 트랙 */}
-      <div style={{ overflow: "hidden", width: "100%" }}>
+      <div ref={viewportRef} style={{ overflow: "hidden", width: "100%" }}>
         <div
           ref={trackRef}
           role="group"
           aria-label={title}
           style={{
             display: "flex",
-            gap: 10,
+            alignItems: "flex-start",
+            gap: 12,
             width: "max-content",
             willChange: "transform",
           }}
         >
-          {doubled.map((item, i) => {
-            const isDuplicate = i >= items.length;
-
+          {repeatedItems.map((item) => {
+            const isDuplicate = item.copyIndex > 0;
             return (
               <a
-                key={`${item.src}-${i}`}
+                key={`${item.src}-${item.copyIndex}-${item.itemIndex}`}
                 href={item.src}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -188,24 +223,23 @@ export default function AwardStrip({
                 style={{
                   display: "block",
                   flexShrink: 0,
-                  width: 120,
-                  borderRadius: 8,
+                  width: 156,
+                  borderRadius: 10,
                   overflow: "hidden",
-                  border: "0.5px solid var(--neutral-alpha-medium)",
+                  border: "1px solid var(--neutral-alpha-medium)",
                   background: "var(--background-overlay)",
                   color: "inherit",
                   textDecoration: "none",
                   cursor: "pointer",
                   transition: "transform 0.2s, box-shadow 0.2s",
                 }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.transform = "scale(1.04)";
-                  (e.currentTarget as HTMLElement).style.boxShadow =
-                    "0 4px 16px rgba(0,0,0,0.15)";
+                onMouseEnter={(event) => {
+                  event.currentTarget.style.transform = "translateY(-3px)";
+                  event.currentTarget.style.boxShadow = "0 8px 22px rgba(0,0,0,0.14)";
                 }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.transform = "scale(1)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "none";
+                onMouseLeave={(event) => {
+                  event.currentTarget.style.transform = "translateY(0)";
+                  event.currentTarget.style.boxShadow = "none";
                 }}
               >
                 <img
@@ -218,14 +252,13 @@ export default function AwardStrip({
                     objectFit: "cover",
                     display: "block",
                   }}
-                  onError={e => {
-                    const el = e.target as HTMLImageElement;
-                    el.style.display = "none";
-                    const placeholder = el.nextSibling as HTMLElement;
+                  onError={(event) => {
+                    const image = event.currentTarget;
+                    image.style.display = "none";
+                    const placeholder = image.nextElementSibling as HTMLElement | null;
                     if (placeholder) placeholder.style.display = "flex";
                   }}
                 />
-                {/* 이미지 없을 때 플레이스홀더 */}
                 <div style={{
                   display: "none",
                   width: "100%",
@@ -233,16 +266,21 @@ export default function AwardStrip({
                   alignItems: "center",
                   justifyContent: "center",
                   background: "var(--neutral-alpha-weak)",
-                  fontSize: 20,
+                  color: "var(--neutral-on-background-weak)",
+                  fontSize: 24,
                 }}>
-                  📄
+                  <span aria-hidden="true">▤</span>
                 </div>
                 <div style={{
-                  padding: "6px 8px",
-                  fontSize: 10,
-                  color: "var(--neutral-on-background-weak)",
-                  lineHeight: 1.4,
+                  minHeight: 48,
+                  padding: "9px 10px",
+                  fontSize: 12,
+                  fontWeight: 550,
+                  color: "var(--neutral-on-background-medium)",
+                  lineHeight: 1.5,
                   textAlign: "center",
+                  overflowWrap: "break-word",
+                  wordBreak: "keep-all",
                 }}>
                   {item.label}
                 </div>
