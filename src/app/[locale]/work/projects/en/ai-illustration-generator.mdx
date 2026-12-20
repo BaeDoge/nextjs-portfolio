@@ -1,113 +1,79 @@
 ---
-title: "AI Illustration Studio — Character Artwork and Short Comic Generation"
+title: "Threads Carousel Studio — Six-Card Content Generation Pipeline"
 publishedAt: "2026-11-16"
-summary: "A local AI image-generation workflow that connects scene planning, image candidates, quality checks, and multi-panel composition for character-focused illustrations and short comics."
+summary: "A Python project connecting LLM-based content planning, local GPU image generation, copy and image validation, and six-card carousel composition."
 images:
   - "/projects/(side)_illustration/main.png"
 tag: "Python / Generative AI"
 link: "https://github.com/BaeDoge/python-image-generator"
 ---
 
-<Feedback icon variant="success" title="At a glance" description="An experimental pipeline that combines LLM-based scene planning with local image generation and multi-panel composition" />
+<Feedback icon variant="success" title="Project summary" description="A local AI content workflow that turns a topic into a storyboard, generates and validates images, and composes a six-card carousel" />
 
-## Background
+## Overview
 
-Generating one image from a prompt is only part of the challenge. For a short comic or a sequence of illustrations, the scenes need to follow a coherent direction, the visual style should remain recognisable, and the generated candidates need to be reviewed before they are composed.
+Threads Carousel Studio is a Python project that plans a six-card carousel from a short topic and its supporting information, generates images for each scene, validates the copy and images, and composes the final set of cards.
 
-I started this project to automate that workflow: plan a sequence of scenes from text, generate multiple image candidates for each scene, compare the results, and assemble selected images into a visual sequence. Recent experiments have focused on friendly animal characters such as dogs, cats, and rabbits, with simple shapes and restrained detail.
+## Features
+
+- Creates a content concept, tone, six-card storyboard, and image prompts from the supplied topic and information
+- Generates image candidates locally with a Stable Diffusion XL pipeline
+- Checks copy for unsupported claims, prohibited wording, repetition, and structural issues
+- Runs basic image-quality checks and CLIP-based candidate ranking
+- Supports optional semantic scene review with a vision-language model
+- Retries scenes that fail validation with simplified prompts
+- Composes six carousel images with captions and visual assets
+- Saves validation results and run metadata as JSON files
 
 ## Generation Pipeline
 
-<TechStack items={["Python", "PyTorch", "Diffusers", "Stable Diffusion XL", "Pillow", "CLIP", "CUDA"]} />
-
-~~~text
-Topic and scene information
-       │
-       ▼
+```text
+Topic and content information
+           │
+           ▼
 LLM-based planning
-  ├── Story flow
-  ├── Scene descriptions
-  └── Visual style selection
-       │
-       ▼
-Style Prompt Builder
-       │
-       ▼
-SDXL image generation
-  └── Multiple candidates per scene
-       │
-       ▼
-Image verification and selection
+  ├── Concept and tone
+  ├── Six-card storyboard
+  └── Scene-level image prompts
+           │
+           ▼
+Local SDXL image generation
+           │
+           ▼
+Image candidate validation
   ├── Basic quality checks
-  ├── CLIP similarity ranking
+  ├── CLIP-based ranking
   └── Optional VLM semantic review
-       │
-       ▼
-Pillow-based panel composition
-       │
-       ▼
-Image sequence and verification report
-~~~
+           │
+           ▼
+Copy and image composition
+           │
+           ▼
+Six-card carousel and validation report
+```
 
-## Core Implementation
+## Implementation Considerations
 
-<MetricRow
-  items={[
-    { value: "896 × 1152", label: "Default generation resolution" },
-    { value: "3", label: "Story scene panels" },
-    { value: "6", label: "Panels in the current sample layout" }
-  ]}
-/>
+### Consistency between copy and images
 
-<Table
-  data={{
-    headers: [
-      { content: "Stage", key: "step" },
-      { content: "Implementation", key: "implementation" },
-      { content: "Responsibility", key: "role" }
-    ],
-    rows: [
-      ["Planning", "LLM + planner.py", "Topic analysis, scene flow, and prompt generation"],
-      ["Style", "styles.py", "Style presets including flat pastel, paper cut, watercolor, and clay 3D"],
-      ["Generation", "Diffusers / SDXL", "Generate multiple image candidates per scene"],
-      ["Verification", "verify.py", "Basic image quality, CLIP ranking, and optional VLM review"],
-      ["Composition", "Pillow / compose.py", "Arrange text and images into individual panels"],
-      ["Report", "verify.json", "Record validation results and unresolved warnings"]
-    ]
-  }}
-/>
+The workflow separates planning from validation so that generated images can be checked against the scene descriptions. Copy validation focuses on structure and wording, while image validation checks basic quality and, when configured, semantic alignment.
 
-### 1. Scene Planning and Style Composition
+### Retry after validation failures
 
-The LLM turns the topic and scene information into a short sequence, then converts each scene into an image-generation description. A style is selected from code-defined presets, and shared positive and negative prompt elements are combined with the individual scene prompt to reduce visual drift.
+When image candidates fail the configured checks, the scene description is simplified and generation is retried. Validation outcomes are saved for human review.
 
-### 2. Image Candidate Generation
+### Local GPU generation
 
-The application runs a Diffusers Stable Diffusion XL pipeline on a local GPU. It generates multiple candidates for each scene and records the seed so that results can be reproduced under the same conditions. The model path, optional LoRA, and CPU offload behaviour can be configured for the local environment.
+Image generation runs in a local CUDA environment. Planning, validation, and image generation are separated so that each component can be adjusted independently.
 
-### 3. Candidate Verification and Retry
+## Technology
 
-<AccordionGroup
-  items={[
-    { title: "Basic quality checks", content: <Text variant="body-default-s" onBackground="neutral-weak">The pipeline checks for basic issues such as overly dark or nearly empty images, and compositions that are too flat or visually sparse.</Text> },
-    { title: "CLIP and optional VLM review", content: <Text variant="body-default-s" onBackground="neutral-weak">CLIP scores are used to compare candidates against the scene description. When a VLM is configured, it can provide additional checks on whether the image matches the intended scene and contains the expected visual elements.</Text> },
-    { title: "Retry with a simpler scene", content: <Text variant="body-default-s" onBackground="neutral-weak">When candidates fail the configured checks, the scene description is simplified and generated again. The final verification results are saved to verify.json for human review.</Text> }
-  ]}
-/>
+`Python` `PyTorch` `Diffusers` `Stable Diffusion XL` `CUDA` `Pillow` `CLIP` `LLM` `VLM`
 
-## Development Environment
+## Outputs
 
-The public repository uses Python 3.11, PyTorch, and Diffusers to run image generation on a CUDA-capable GPU. The default pipeline is based on SDXL, with support for specifying another checkpoint or a LoRA.
-
-~~~bash
-uv sync
-python main.py check
-~~~
-
-Demo mode can be used to inspect the planning flow and image-generation output with test input. Actual image generation requires the model files and a correctly configured CUDA environment.
-
-
+Each run produces six composed images, copy and image validation results, and content-planning metadata. The workflow supports reviewing generated outputs before any external distribution step.
 
 ## Takeaways
 
-The project gave me hands-on experience with the workflow surrounding generative image models: scene planning, prompt construction, candidate generation, validation, and panel composition. I am continuing to explore ways to preserve a character's visual identity across scenes and create short illustrated stories that feel consistent from panel to panel.
+Generative-content quality depends on more than the image model itself. This project gave me hands-on experience connecting planning, prompt construction, candidate generation, automated checks, retries, and layout composition into a coherent pipeline.
