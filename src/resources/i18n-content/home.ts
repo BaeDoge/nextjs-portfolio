@@ -34,6 +34,6 @@ export const homeText: Dictionary<HomeText> = {
       role: "AI Platform Engineer",
       company: "KB Kookmin Bank",
     },
-    subline: "I connect AI with real services and make complex operations simpler.",
+    subline: "“Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”",
   },
 };
