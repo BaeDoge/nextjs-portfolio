@@ -58,7 +58,7 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">Video Consultation System — Development & Operations</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">Video Consultation System — Development & Operations</strong><br/>
             Develop and operate features for video consultations that support financial-product subscriptions and related customer services.
             <br/><br/>
             The scope also includes separate video-call workflows for real-name verification and new trust subscriptions, with improvements based on feedback from customers and frontline advisors.
@@ -71,7 +71,7 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">Generative AI Transition for the Customer Chatbot</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">Generative AI Transition for the Customer Chatbot</strong><br/>
             Contributed to the transition from the legacy ML chatbot to a generative AI Agent, building RAG knowledge bases from product documents and terms and evaluating Agent responses.
           </>,
         ],
@@ -82,7 +82,7 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">AI Learning Management Platform</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">AI Learning Management Platform</strong><br/>
             Built an internal platform to manage training data and operational records across customer chatbots, employee chatbots, and callbots.
             <br/><br/>
             In a two-person project, I handled key parts of the data model, REST APIs, operations interface, and cloud infrastructure. I added query analysis, fallback management, and response comparison between ML and generative chatbots. The operations team decreased from 14 people to 7.
@@ -95,7 +95,7 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">AI Financial Assistant — Development & Operations</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">AI Financial Assistant — Development & Operations</strong><br/>
             Operated the video-processing, NLP, Vision, and Hub servers for an avatar-based AI financial assistant, and maintained and improved its training data.
             <br/><br/>
             Managed AWS EKS and Kubernetes. Applied Lambda scheduling and HPA to reduce cloud operating costs by 30%, and built a virtual-consultant PoC with Unreal Engine and NVIDIA Audio2Face.
@@ -108,32 +108,32 @@ export const aboutEn: About = {
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">Undergraduate Researcher, Yeungnam University MCL | Nov 2020 — Feb 2022</strong><br/>
+            <strong data-experience-title data-org-mark="YU" data-org-logo="yu">Undergraduate Researcher, Yeungnam University MCL | Nov 2020 — Feb 2022</strong><br/>
             Participated in computer-vision and medical-IT research, including conference paper writing and presentations.
           </>,
           <>
-            <strong data-experience-title data-org-mark="Q">AI Intern, Qisens | Mar 2022 — Jun 2022</strong><br/>
+            <strong data-experience-title data-org-mark="Q" data-org-logo="q">AI Intern, Qisens | Mar 2022 — Jun 2022</strong><br/>
             Developed and optimised aerial-image segmentation models and improved preprocessing with a shadow-removal model.
           </>,
           <>
-            <strong data-experience-title data-org-mark="ETRI">Research Intern, ETRI | Jul 2022 — Aug 2022</strong><br/>
+            <strong data-experience-title data-org-mark="ETRI" data-org-logo="etri">Research Intern, ETRI | Jul 2022 — Aug 2022</strong><br/>
             Worked on blood-pressure estimation using PPG and ECG, multi-camera calibration, and multi-person skeleton detection.
           </>,
         ],
       },
       {
-        company: "Activities & Military Service",
+        company: "External Activities",
         timeframe: "Jul 2026 — Aug 2026",
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="KB">KB IT’s Your Life — 7th Cohort Mentor</strong><br/>
+            <strong data-experience-title data-org-mark="KB" data-org-logo="kb">KB IT’s Your Life — 7th Cohort Mentor</strong><br/>
             Mentored participants in the training programme.
           </>,
         ],
       },
       {
-        company: "Activities & Military Service",
+        company: "External Activities",
         timeframe: "Jan 2025 — Dec 2025",
         role: "",
         achievements: [
@@ -144,18 +144,18 @@ export const aboutEn: About = {
         ],
       },
       {
-        company: "Activities & Military Service",
+        company: "External Activities",
         timeframe: "Mar 2023 — Oct 2024",
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">Career and AI Mentoring</strong><br/>
+            <strong data-experience-title data-org-mark="YU" data-org-logo="yu">Career and AI Mentoring</strong><br/>
             Took part in career mentoring at Yeungnam University and AI lecture mentoring at Hanyang University.
           </>,
         ],
       },
       {
-        company: "Activities & Military Service",
+        company: "External Activities",
         timeframe: "Feb 2020 — Feb 2022",
         role: "",
         achievements: [
@@ -166,18 +166,18 @@ export const aboutEn: About = {
         ],
       },
       {
-        company: "Activities & Military Service",
+        company: "External Activities",
         timeframe: "Mar 2020 — Nov 2022",
         role: "",
         achievements: [
           <>
-            <strong data-experience-title data-org-mark="YU">Hana Technology — University IT Support Work</strong><br/>
+            <strong data-experience-title data-org-mark="YU" data-org-logo="yu">Hana Technology — University IT Support Work</strong><br/>
             Worked at a university-affiliated IT support company.
           </>,
         ],
       },
       {
-        company: "Activities & Military Service",
+        company: "Military Service",
         timeframe: "Feb 2018 — Oct 2019",
         role: "",
         achievements: [
