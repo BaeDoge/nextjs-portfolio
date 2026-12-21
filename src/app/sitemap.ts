@@ -1,4 +1,4 @@
-import { getPosts } from "@/utils/utils";
+import { getPosts, getListedPostsByLocale } from "@/utils/utils";
 import { baseURL, routes as routesConfig } from "@/resources";
 import { routing } from "@/i18n/routing";
 
@@ -18,7 +18,7 @@ function withLocaleVariants(path: string, lastModified: string) {
 }
 
 export default async function sitemap() {
-  const posts = getPosts("blog");
+  const posts = getListedPostsByLocale("blog", routing.defaultLocale);
   const projects = getPosts("work");
 
   // 정적 페이지의 수정일은 "오늘"이 아니라 가장 최근 콘텐츠 날짜를 사용합니다.

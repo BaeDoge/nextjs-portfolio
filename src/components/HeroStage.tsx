@@ -1,6 +1,6 @@
 "use client";
 
-// 메인 첫 화면의 인물 카드. 첫 진입 파티클 인트로와 3D 틸트만 유지합니다.
+// 메인 첫 화면의 인물 카드. 파티클 초상화 인트로와 포인터 반응형 3D 틸트를 적용합니다.
 //  - 처음 열리면 사진이 점(파티클)으로 모여들며 완성되고, 자연스럽게 선명한 사진으로 바뀝니다.
 //  - 마우스를 따라 사진이 기울고 빛이 번집니다 (3D 틸트).
 //  - public/hero/loop.mp4 가 있으면 사진 대신 AI로 만든 루프 영상을 재생합니다 (docs/hero-video.md 참고).
@@ -41,13 +41,13 @@ export default function HeroStage({ src, videoSrc, name, role }: Props) {
       const py = (e.clientY - r.top) / r.height;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        tilt.style.transform = `rotateX(${(0.5 - py) * 7}deg) rotateY(${(px - 0.5) * 9}deg)`;
+        tilt.style.transform = `rotateX(${(0.5 - py) * 12}deg) rotateY(${(px - 0.5) * 15}deg) scale(1.025)`;
         stage.style.setProperty("--mx", `${px * 100}%`);
         stage.style.setProperty("--my", `${py * 100}%`);
       });
     };
     const onLeave = () => {
-      tilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+      tilt.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
     };
     stage.addEventListener("pointermove", onMove);
     stage.addEventListener("pointerleave", onLeave);

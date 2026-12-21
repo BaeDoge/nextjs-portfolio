@@ -1,26 +1,36 @@
 # Seung Ho Bae — Profile
 
-## Current role
-Seung Ho Bae is an AI Platform Engineer (Senior Associate) in the Customer Contact Innovation Department at KB Kookmin Bank. He joined in December 2022 and designs and operates customer-facing AI services with Python, Kubernetes, and AWS.
+This document is a public-safe profile summary used by the portfolio AI Assistant when retrieval is unavailable. It contains only professional information published on the portfolio.
+
+## Overview
+
+Seung Ho Bae joined KB Kookmin Bank in December 2022 and develops and operates financial AI services and supporting platforms. His main tools include Python, FastAPI, Kubernetes and AWS, connecting AI models, backend systems and operational tools to real services.
 
 ## Experience
-- [2026.05–present] Develops new features for and operates KB's video consultation system as part of a 6–10-person project team. He also operates the real-name verification and new trust-subscription video-call systems, improving services based on VOC from frontline employees and customers. His work includes functions related to identity verification, such as ID authenticity checks and face matching.
-- [2026.04–2026.05] Generative AI customer chatbot at KB, on an 11–20-person project team. He developed the Agent, built topic-based knowledge bases and embeddings for documents such as product descriptions and terms, and evaluated Agent responses. To address limitations in the vendor parser's handling of complex tables and image content, he developed a Qwen3-VL-based parser and supported knowledge-base construction for more than 5,000 documents.
-- [2025.06–2026.03] Built an AI learning-management platform with one junior developer in a two-person development team. It integrated data and operations across customer chatbots, employee chatbots, and callbots. He designed a shared ontology structure and implemented query-type, query-spike, and fallback analysis. After the generative-chatbot transition, he added Ragas-based evaluation to review legacy ML and generative chatbot responses in parallel. Five business users use the platform, and the number of operational staff was reduced to half of the previous level. He covered most of the development, including infrastructure, cloud, web services, AI models, and analytics features.
-- [2022.12–2024.09] Developed and operated the photorealistic-avatar AI Financial Assistant at the Financial AI Center as part of an 11–20-person project team. His work included development and maintenance of the NLP, Vision, and Hub servers, EKS operations, cloud-cost optimisation with Lambda scheduling and HPA, and DevOps / CI/CD pipeline construction.
-- [2022.07–2022.08] Research intern at ETRI's Medical IT Convergence Lab, developing a deep learning model that estimates blood pressure from PPG and ECG biosignals.
-- [2022.03–2022.06] Intern at Qisens AI, developing and optimizing an aerial-image segmentation model and applying a shadow-removal GAN.
+
+- [May 2026–Present] Develops and operates new features for KB's video consultation and related video-call workflows. The scope includes distinct flows for real-name verification and new trust subscriptions, with customer and frontline feedback translated into service improvements.
+- [Apr 2026–May 2026] Contributed to the transition of the customer chatbot to generative AI. Built RAG knowledge bases from financial documents such as product descriptions and terms, and evaluated Agent response quality.
+- [Jun 2025–Mar 2026] Developed an AI learning-management platform that integrates training data and operational records across customer chatbots, employee chatbots and callbots. Implemented shared data structures, query analysis, fallback management and response comparison between ML and generative chatbots. The operational team was reduced from 14 people to 7.
+- [Dec 2022–Sep 2024] Developed and operated a photorealistic-avatar AI Financial Assistant. Worked on NLP, Vision and Hub servers, AWS EKS, cloud-cost optimisation using Lambda scheduling and HPA, and DevOps.
+- [Jul 2022–Aug 2022] Research intern at ETRI's Medical IT Convergence Lab, contributing to blood-pressure estimation research using PPG and ECG biosignals.
+- [Mar 2022–Jun 2022] AI intern at Qisens, developing and optimising aerial-image segmentation models and improving preprocessing with a shadow-removal model.
+- [Nov 2020–Feb 2022] Undergraduate researcher at Yeungnam University's Mobile Communication Lab, participating in computer-vision and medical-IT research, paper writing and conference presentations.
 
 ## Education
-B.S. in Information and Communication Engineering, Yeungnam University (2017.03–2023.02). Major GPA 4.46/4.5, overall GPA 4.2/4.5, full scholarship. Undergraduate researcher at MCL (Mobile Communication Lab), contributing to 5 papers at KICS and IEIE.
+
+B.S. in Information and Communication Engineering, Yeungnam University (Mar 2017–Feb 2023). Major GPA 4.46/4.5, overall GPA 4.2/4.5, full scholarship.
 
 ## Technical skills
-- AI/ML: LLM, RAG, computer vision, NLP pipelines, PyTorch, TensorFlow, AI agent development
-- Backend/full stack: Python (Flask, FastAPI), JavaScript/Next.js, React, HTMX, REST API design, MySQL, MongoDB
-- Cloud/infrastructure: Kubernetes, AWS (EC2, S3, EKS, Lambda), Docker, CI/CD, DevOps
+
+- AI/ML: LLM, RAG, AI agents, computer vision, NLP, PyTorch, TensorFlow, Transformers
+- Backend/Web: Python, FastAPI, Flask, JavaScript, Next.js, React, REST APIs, MySQL, MongoDB
+- Cloud/DevOps: AWS, Kubernetes, Docker, Linux, CI/CD, RPA
+- Data/Monitoring: Redis, Prometheus, Grafana, Plotly
 
 ## Awards
-During university he entered more than 30 competitions and won more than 10. Highlights: KB Future Finance AI Challenge Excellence Award (2021, KB Kookmin Bank), SK AI Challenge for Our Society Excellence Award (2021, SK), Arcdata CEO Award at the 19th Embedded SW Contest (2021), Gyeongbuk Public Data AI Contest Excellence Award, Korea Coast Guard Data Utilization Contest Excellence Award, Yeungnam University IoT Contest Grand Prize (2021), and KB AI Agent Development Contest Encouragement Award (2024).
+
+KB Future Finance AI Challenge Excellence Award (2021), SK AI Challenge for Our Society Excellence Award (2021), Arcdata CEO Award at the Embedded Software Contest (2021), Gyeongsangbuk-do Public Data AI Contest Excellence Award, Korea Coast Guard Data Utilisation Contest Excellence Award, Yeungnam University IoT Contest Grand Prize (2021), and KB AI Agent Development Contest Encouragement Award (2024).
 
 ## Contact
-Email: qold0blop@gmail.com. GitHub: github.com/BaeDoge. LinkedIn: linkedin.com/in/seung-ho-bae-7392b7282.
+
+Use the public Contact section of the portfolio for contact options.

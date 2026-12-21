@@ -102,8 +102,8 @@ Assistant는 외부 서비스와 인증정보에 의존합니다. 응답은 등�
 요구 사항: Node.js 24.x, npm.
 
 ~~~bash
-git clone https://github.com/BaeDoge/nextjs-portpolio.git
-cd nextjs-portpolio
+git clone https://github.com/BaeDoge/nextjs-portfolio.git
+cd nextjs-portfolio
 npm ci
 ~~~
 
@@ -156,8 +156,8 @@ npm start
 
 프로젝트 페이지는 MDX 파일로 작성합니다.
 
-- 한국어: src/app/[locale]/work/projects/<slug>.mdx
-- 영어: src/app/[locale]/work/projects/en/<slug>.mdx
+- 한국어: src/app/[locale]/work/projects/*.mdx
+- 영어: src/app/[locale]/work/projects/en/*.mdx
 
 다국어 전환 기능이 번역 페이지를 찾을 수 있도록 두 위치에서 같은 파일명을 사용합니다. Frontmatter는 title, publishedAt, summary, images, tag, link 등을 지원합니다. Work 페이지는 업무 프로젝트, 팀·개인 공모전, 독립 개인 프로젝트를 구분해 표시합니다.
 
@@ -179,4 +179,4 @@ scripts/                 # 유지보수 및 연동 스크립트
 
 ## 라이선스
 
-저장소의 LICENSE 파일에서 적용되는 라이선스와 저작자 표시 조건을 확인하세요. 이 사이트는 Once UI / Magic Portfolio 프로젝트를 기반으로 하므로 코드를 재사용하거나 재배포하기 전에 해당 라이선스를 검토해야 합니다.
+저장소의 LICENSE는 해당 파일에 명시된 범위의 자료에 CC BY-NC 4.0을 적용합니다. 이 사이트는 Once UI / Magic Portfolio 프로젝트를 기반으로 제작했으며, 원본 템플릿 파일과 외부 패키지, 폰트, 이미지 등은 각각의 원본 라이선스 조건이 적용될 수 있습니다. 이 저장소의 LICENSE가 원본 프로젝트나 제3자 자산의 라이선스를 대체하지는 않습니다. 재사용·재배포 전에 [Once UI / Magic Portfolio](https://once-ui.com/products/magic-portfolio)와 각 자산의 라이선스를 별도로 확인하세요.

@@ -1,26 +1,36 @@
 # 배승호 프로필
 
-## 현재 직무
-배승호는 KB국민은행 고객컨택혁신부에서 AI Platform Engineer(대리)로 일하고 있다. 2022년 12월 입행했고 Python, Kubernetes, AWS를 활용해 대고객 AI 서비스를 설계하고 운영한다.
+이 문서는 포트폴리오 AI Assistant의 검색 실패 시 사용하는 공개용 프로필 요약입니다. 포트폴리오에 공개된 경력과 기술 정보만 포함합니다.
+
+## 소개
+
+배승호는 2022년 12월 KB국민은행에 입행해 금융 AI 서비스와 관련 운영 플랫폼을 개발·운영하고 있습니다. Python, FastAPI, Kubernetes, AWS를 주로 사용하며 AI 모델과 백엔드, 운영 도구를 실제 서비스에 연결하는 일을 해왔습니다.
 
 ## 경력
-- [2026.05~현재] KB 화상상담시스템 신규 기능 개발·운영. 프로젝트 팀 6~10명 규모로, 실명인증 영상통화와 신탁 신규 영상통화 시스템도 함께 운영하며 현업 직원과 고객의 VOC를 반영한 서비스 개선을 진행한다. 신분증 진위확인과 얼굴 대조를 포함한 본인확인 절차 관련 기능도 담당한다.
-- [2026.04~2026.05] KB 고객용 챗봇 생성형 AI 전환. 프로젝트 팀 11~20명 규모로, Agent 개발, 상품설명서·약관 등 주제별 지식베이스 및 임베딩 구축, Agent 응답 성능평가를 담당했다. 기존 파서가 복잡한 금융 문서의 표와 이미지 정보를 충분히 처리하지 못해 Qwen3-VL 기반 파서를 개발했으며, 5천 건이 넘는 문서의 지식베이스 구축을 지원했다.
-- [2025.06~2026.03] AI 학습관리 플랫폼 개발. 후배 개발자 1명과 함께한 2인 개발 프로젝트로, 고객용 챗봇·직원용 챗봇·콜봇의 데이터와 운영 업무를 통합했다. 공통 온톨로지 구조, 질의 유형·급증 질의·Fallback 분석을 구현했으며 인프라·클라우드·웹서버·AI 모델·분석 기능 등 개발 대부분을 담당했다. 생성형 챗봇 전환 이후에는 Ragas 기반 평가 기능을 추가해 기존 ML 챗봇과 생성형 챗봇 응답을 함께 검증할 수 있도록 했다. 현업 사용자 5명이 활용하며 실제 운영 담당 인원은 기존의 절반으로 줄었다.
-- [2022.12~2024.09] 프로젝트 팀 11~20명 규모의 금융AI센터에서 실사 아바타 기반 AI 금융비서를 개발·운영했다. NLP·Vision·Hub 서버 개발과 유지보수, EKS 인프라 관리, Lambda scheduling과 HPA를 통한 클라우드 비용 최적화, DevOps와 CI/CD 파이프라인 구축을 맡았다.
-- [2022.07~2022.08] ETRI 의료IT융합연구실 연구 인턴. PPG·ECG 생체신호 기반 혈압 추정 딥러닝 모델을 개발했다.
-- [2022.03~2022.06] Qisens AI 인턴. 항공 영상 객체 Segmentation 모델 개발과 최적화, 그림자 제거 GAN 모델 적용을 했다.
+
+- [2026.05~현재] KB 화상상담시스템과 관련 영상통화 업무의 신규 기능 개발 및 운영을 담당합니다. 실명인증과 신탁 신규 가입 등 목적이 다른 영상통화 흐름을 구분해 운영하고, 고객과 현업 직원의 의견을 기능 개선에 반영합니다.
+- [2026.04~2026.05] 고객용 챗봇의 생성형 AI 전환에 참여했습니다. 상품설명서와 약관 등 금융 문서를 바탕으로 RAG 지식베이스를 구축하고 Agent 응답 품질을 평가했습니다.
+- [2025.06~2026.03] 고객용·직원용 챗봇과 콜봇의 학습데이터 및 운영 이력을 통합하는 AI 학습관리 플랫폼을 개발했습니다. 공통 데이터 구조, 질의 분석, Fallback 관리와 ML·생성형 챗봇 응답 비교 기능을 구현했습니다. 운영 담당 인원은 14명에서 7명으로 줄었습니다.
+- [2022.12~2024.09] 실사 아바타 기반 AI 금융비서를 개발·운영했습니다. NLP·Vision·Hub 서버와 AWS EKS 환경을 다뤘으며, Lambda 스케줄링과 HPA를 활용한 클라우드 비용 최적화 및 DevOps 업무를 수행했습니다.
+- [2022.07~2022.08] ETRI 의료IT융합연구실 연구 인턴으로 PPG·ECG 생체신호 기반 혈압 추정 모델 연구에 참여했습니다.
+- [2022.03~2022.06] Qisens AI 인턴으로 항공 영상 Segmentation 모델 개발·최적화와 그림자 제거 전처리 개선을 수행했습니다.
+- [2020.11~2022.02] 영남대학교 MCL 학부연구원으로 영상처리와 의료 IT 관련 연구, 논문 작성 및 학술대회 발표에 참여했습니다.
 
 ## 학력
-영남대학교 정보통신공학과 학사 졸업(2017.03~2023.02). 전공 GPA 4.46/4.5, 전체 GPA 4.2/4.5, 전액장학금. MCL(Mobile Communication Lab) 학부연구원으로 한국통신학회·대한임베디드공학회 논문 5편에 기여했다.
 
-## 기술 스택
-- AI/ML: LLM, RAG, Computer Vision, NLP 파이프라인, PyTorch, TensorFlow, AI Agent 개발
-- 백엔드/풀스택: Python(Flask, FastAPI), JavaScript/Next.js, React, HTMX, REST API 설계, MySQL, MongoDB
-- 클라우드/인프라: Kubernetes, AWS(EC2, S3, EKS, Lambda), Docker, CI/CD, DevOps
+영남대학교 정보통신공학과 학사(2017.03~2023.02). 전공 GPA 4.46/4.5, 전체 GPA 4.2/4.5, 전액장학금.
+
+## 기술
+
+- AI/ML: LLM, RAG, AI Agent, Computer Vision, NLP, PyTorch, TensorFlow, Transformers
+- Backend/Web: Python, FastAPI, Flask, JavaScript, Next.js, React, REST API, MySQL, MongoDB
+- Cloud/DevOps: AWS, Kubernetes, Docker, Linux, CI/CD, RPA
+- Data/Monitoring: Redis, Prometheus, Grafana, Plotly
 
 ## 수상
-대학 시절 공모전에 30회 이상 도전했고 10회 이상 수상했다. 주요 수상: KB Future Finance AI Challenge 우수상(2021, KB국민은행), SK AI Challenge for Our Society 우수상(2021, SK), 제19회 임베디드SW 경진대회 아크데이타 대표이사상(2021), 경상북도 공공데이터 AI 공모전 우수상, 해양경찰청 데이터 활용 공모전 우수상, 영남대학교 IoT 경진대회 최우수상(2021), KB AI Agent 개발 경진대회 장려상(2024).
+
+KB Future Finance AI Challenge 우수상(2021), SK AI Challenge for Our Society 우수상(2021), 임베디드 SW 경진대회 아크데이타 대표이사상(2021), 경상북도 공공데이터 AI 공모전 우수상, 해양경찰청 데이터 활용 공모전 우수상, 영남대학교 IoT 경진대회 최우수상(2021), KB AI Agent 개발 경진대회 장려상(2024).
 
 ## 연락
-이메일은 qold0blop@gmail.com 이다. GitHub는 github.com/BaeDoge, LinkedIn은 linkedin.com/in/seung-ho-bae-7392b7282 이다.
+
+연락 방법은 포트폴리오의 공개 Contact 섹션을 참고하세요.

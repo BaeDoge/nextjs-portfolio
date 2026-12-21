@@ -1,7 +1,7 @@
 ---
 title: "KB Video Consultation System — Development and Operations"
 publishedAt: "2026-05-01"
-summary: "Operating KB's video consultation, real-name verification, and new trust video-call systems, while turning customer and frontline feedback into feature improvements."
+summary: "A case study of developing and operating distinct video workflows for consultation, real-name verification and new trust subscriptions, while translating VOC into feature improvements."
 images:
   - "/projects/hwasang/main.png"
 tag: "Financial AI / Video Service"
@@ -13,53 +13,64 @@ linkLabel: "KB service information"
   icon
   variant="info"
   title="Project responsibility"
-  description="Since May 2026, I have been responsible for feature development and operations across KB's video consultation and related video-call systems as part of a 6–10-person project team."
+  description="Since May 2026, I have been responsible for feature development and operations across KB's video consultation and related video-call workflows."
 />
 
 ## Project overview
 
-The KB Video Consultation System allows customers to speak with a specialist over video without visiting a branch, receive product guidance, and use selected remote financial services.
+The KB Video Consultation System allows customers to speak with a specialist over video without visiting a branch, receive financial-product guidance and continue with related services.
 
-My scope also includes a real-name verification video-call system and a video-call system for new trust-product subscriptions. Although all three use video calls, their business goals, customer-verification steps, and exception paths differ. I operate and improve each system according to its own workflow rather than treating them as one generic video service.
+My scope also includes a real-name verification video-call system and a video-call workflow for new trust subscriptions. All three use video calls, but the reason for the call and the business steps that must be completed differ. The main design consideration is therefore to organise features and operations around each financial workflow rather than treating every video call as the same generic process.
 
-## Systems and responsibilities
+## Representative workflows
 
-| System | Business purpose | My scope |
-| --- | --- | --- |
-| KB Video Consultation System | Remote consultation, product guidance, and related financial services | Feature development and operations; customer and frontline VOC |
-| Real-name Verification Video Call | Customer real-name checks required for remote financial workflows | Video-call workflow operations and related feature improvements |
-| New Trust Subscription Video Call | Video-call workflow during new trust-product subscriptions | Operations and improvements to the new-subscription process |
+### 1. Customer consultation and product guidance
 
-## My role and contribution
+A customer connects with a specialist over video without visiting a branch. The consultation can include financial-product guidance and related customer services. Development and operations need to consider how the consultation stage connects to the next service step, rather than treating the video connection as the entire customer journey.
 
-My work covers both new feature development and improvements identified during day-to-day operations. I focus on turning feedback from customers and frontline employees into actionable changes by checking where the issue occurs in the actual business process.
+### 2. Real-name verification video call
 
-- **Feature development:** Build functions required for remote consultation and financial workflows, and check how they fit into existing service flows.
-- **Service operations:** Review operational issues and distinguish their causes according to each system's purpose and process stage.
-- **Real-name verification:** Operate and improve the video-call workflow and related functions used for customer real-name checks.
-- **New trust subscriptions:** Operate the video-call system used during new trust-product subscriptions and update functions as the business process changes.
-- **VOC-driven improvements:** Review feedback from customers and frontline employees, identify recurring difficulties, and translate them into concrete feature changes.
+This workflow is used to confirm a customer's real name for a remote financial process. Unlike a consultation, its primary purpose is customer verification. Even though it uses the same video-call medium, I review its requirements and impact separately so that changes intended for consultation do not unintentionally alter the verification workflow.
 
-## What I consider when making improvements
+### 3. Video call for a new trust subscription
 
-The underlying video-call technology may be similar, but different business purposes require different checks and exception paths. When handling a new feature or improvement request, I consider the following:
+This workflow supports video-call steps during a new trust-product subscription. It is not assumed to share the same screen sequence or completion criteria as consultation or real-name verification. Features are operated and improved in line with the new-subscription process and its follow-up steps.
 
-1. **Identify the business stage:** Distinguish whether the request relates to consultation, real-name verification, or a new trust subscription.
-2. **Check the impact on existing flows:** Review whether a proposed change affects established consultation or subscription steps.
-3. **Clarify the operational need:** Rather than translating VOC directly into a feature, understand the actual usage context and whether the issue recurs.
-4. **Review from an operations perspective:** Check that customers and specialists can complete the workflow after the change, including relevant exception cases.
+## Design and operational decisions
+
+### Share the video-call foundation, not one generic business flow
+
+The three systems share video communication as a foundation, but their business goals and verification steps differ. Before applying a change, I distinguish the target service and the workflows that may be affected. This separates functions that can be reused from requirements that must remain specific to each financial process.
+
+### Turn VOC into a defined feature scope
+
+When feedback comes from customers or frontline employees, I first identify the user and process stage where it occurs. I then classify whether it belongs to consultation, real-name verification or a new trust subscription, and review the impact on existing functions. The goal is to translate feedback into a concrete change to the service rather than treating it only as an enquiry to close.
+
+## My responsibilities
+
+- **Feature development:** Build functions for remote consultation and video-call workflows, and check their impact on existing service steps.
+- **Service operations:** Review operational issues in the context of each system's business purpose and process stage.
+- **Workflow impact review:** Distinguish shared video-call capabilities from service-specific requirements and exception paths.
+- **VOC-driven improvements:** Analyse customer and frontline feedback in context and turn it into feature improvements.
+
+## Delivered scope
+
+Within the information that can be shared publicly, the outcome is the continued operation of three distinct video-call workflows, alongside new feature development and improvements based on frontline feedback.
+
+| Area | Development and operational outcome |
+| --- | --- |
+| Customer video consultation | New feature development and operations for remote consultation and product guidance |
+| Real-name verification | Operations and improvements for a verification workflow separate from consultation |
+| New trust subscriptions | Operations and improvements aligned with the new-subscription process |
+| Shared improvement practice | Customer and frontline VOC translated into changes at the relevant workflow stage |
+
+Internal screens, detailed verification rules, customer transaction information and non-public operational metrics are not included. The case study instead makes the supported business scenarios, design decisions and my development and operations responsibilities explicit.
 
 ## Service workflows
 
 ![KB video service workflows](/projects/hwasang/video-service-workflows.svg)
 
-This diagram separates the video-call workflows by business purpose. Consultation, real-name verification, and new trust subscriptions have different responsibilities and follow-up steps, so improvements and operations are considered against each workflow.
-
-## My contribution
-
-My main responsibility is not to rebuild the video-call technology itself, but to help existing remote financial services continue to work in real operating conditions by delivering new features and improvements. I review feedback from customers and frontline employees in the context of the business workflow, while accounting for the differences between the three systems.
-
-I have left out internal screens, processing rules, and transaction-related figures that are not appropriate for public disclosure. This case study focuses on my actual responsibilities and development and operations scope rather than unsupported performance metrics.
+This overview separates the three video-call workflows by business purpose. Consultation, real-name verification and new trust subscriptions are operated according to their own process stages and follow-up steps.
 
 ## References
 

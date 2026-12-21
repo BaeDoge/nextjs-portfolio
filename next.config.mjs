@@ -13,6 +13,9 @@ const nextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    // A 960px content column at 2x does not need a 3840px candidate.
+    deviceSizes: [360, 540, 640, 750, 828, 960, 1080, 1200, 1440, 1600, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 192, 256],
     minimumCacheTTL: 31536000,
     // 외부 이미지 허용 도메인 (GitHub avatar, README 통계 위젯 등)
     remotePatterns: [

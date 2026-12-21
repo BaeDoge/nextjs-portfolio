@@ -212,7 +212,7 @@
 .hero-glare {
   position: absolute;
   inset: 0;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 60%);
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 60%);
   mix-blend-mode: soft-light;
   pointer-events: none;
 }
