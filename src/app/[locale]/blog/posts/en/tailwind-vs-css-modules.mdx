@@ -61,6 +61,51 @@ Without shared color values, dark mode ended up with mismatched values, so I mad
 }
 ```
 
+## How I Split Them in a Component
+
+When using both approaches, it was easier to read the component when I separated layout from state-specific styling instead of forcing the entire component into one approach.
+
+| Situation | Approach | Why |
+| --- | --- | --- |
+| Alignment, spacing, layout | Tailwind | The structure is visible in JSX |
+| Responsive grids | Tailwind | Breakpoint rules stay together |
+| Combinations of hover, focus, and disabled states | CSS Modules | Each state can be named and maintained |
+| Reusable keyframes | CSS Modules | Animation rules do not crowd the JSX |
+| Shared project-wide colors | CSS variables | Light and dark themes use the same tokens |
+
+For example, Tailwind can handle the button's placement and spacing, while CSS Modules handle states tied to its behavior:
+
+```tsx
+<button
+  className={styles.button + " inline-flex items-center gap-2 px-4 py-2"}
+  disabled={isSaving}
+  data-state={isSaving ? "loading" : "idle"}
+>
+  {isSaving ? "Saving" : "Save"}
+</button>
+```
+
+```css
+.button {
+  border-radius: 0.5rem;
+  background: var(--surface);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[data-state="loading"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+```
+
+The point is not to decide that Tailwind or CSS Modules is universally better. It is to separate styles that describe the visible layout from states that deserve their own rules. In a team project, agreeing on that boundary early can also reduce duplicate styling.
+
 ## Conclusion
 
 Rather than choosing one of the two, clearly separating where each applies was more efficient for maintenance.
