@@ -46,34 +46,29 @@ import localFont from "next/font/local";
 import { Geist_Mono } from "next/font/google";
 import { CONTACT_EMAIL } from "./contact";
 
-const pretendardSrc =
-  "../../public/font/Pretendard/web/variable/woff2/PretendardVariable.woff2";
-const wantedSansSrc =
-  "../../public/font/WantedSans/webfonts/variable/complete/woff2/WantedSansVariable.woff2";
-
 const korean = localFont({
-  src: pretendardSrc,
+  src: "../../public/font/Pretendard/web/variable/woff2/PretendardVariable.woff2",
   variable: "--font-korean",
   weight: "45 920",
   display: "swap",
 });
 
 const heading = localFont({
-  src: wantedSansSrc,
+  src: "../../public/font/WantedSans/webfonts/variable/complete/woff2/WantedSansVariable.woff2",
   variable: "--font-heading",
   weight: "400 1000",
   display: "swap",
 });
 
 const body = localFont({
-  src: pretendardSrc,
+  src: "../../public/font/Pretendard/web/variable/woff2/PretendardVariable.woff2",
   variable: "--font-body",
   weight: "45 920",
   display: "swap",
 });
 
 const label = localFont({
-  src: wantedSansSrc,
+  src: "../../public/font/WantedSans/webfonts/variable/complete/woff2/WantedSansVariable.woff2",
   variable: "--font-label",
   weight: "400 1000",
   display: "swap",
