@@ -1,17 +1,25 @@
-// 간단한 비밀번호 보호 관리자 페이지
-// 접근: /admin?key=YOUR_ADMIN_KEY
+// 관리자 페이지는 PAGE_ACCESS_PASSWORD로 인증한 서명 쿠키가 있어야 접근할 수 있습니다.
 
 import { createClient } from "@supabase/supabase-js";
-import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { verifyAdminSessionToken } from "@/utils/admin-auth";
 
-
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
+  const cookieStore = await cookies();
+  const authenticated = verifyAdminSessionToken(
+    cookieStore.get("authToken")?.value,
+    process.env.PAGE_ACCESS_PASSWORD,
+  );
+
+  // RouteGuard shows the login form; the server must not query private data before auth.
+  if (!authenticated) return null;
+
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  );
   // 월간 통계
   const { data: monthly } = await supabase
     .from("monthly_views")

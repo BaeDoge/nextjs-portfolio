@@ -54,6 +54,13 @@ export default async function Gallery() {
         items={isEn ? CERT_ITEMS_EN : CERT_ITEMS}
         speed={1.0}
       />
+
+      {/* 경력·활동 증빙 스트립 */}
+      <AwardStrip
+        title={isEn ? "Experience Records" : "경력 증빙"}
+        items={isEn ? EXPERIENCE_ITEMS_EN : EXPERIENCE_ITEMS}
+        speed={0.9}
+      />
     </Flex>
   );
 }
@@ -74,6 +81,9 @@ const CERT_ITEMS = [
   { src: "/certificates/ai-application.jpg", label: "AI 온라인 실무 응용 교육과정" },
   { src: "/certificates/ai-basic.jpg", label: "AI 온라인 실무 기본 교육과정" },
   { src: "/certificates/ai-cert.jpg", label: "인공지능 자격(전문가)" },
+  { src: "/certificates/dasp.jpg", label: "데이터아키텍처 준전문가(DAsP)" },
+  { src: "/certificates/sqld.jpg", label: "SQL 개발자(SQLD)" },
+  { src: "/certificates/adsp.jpg", label: "데이터분석 준전문가(ADsP)" },
   { src: "/certificates/aice.png", label: "AICE Associate" },
   { src: "/certificates/ai-employment.jpg", label: "AI 취업교육" },
   { src: "/certificates/qisens-intern.jpg", label: "Qisens AI 인턴 수행확인서" },
@@ -106,6 +116,9 @@ const CERT_ITEMS_EN = [
   { src: "/certificates/ai-application.jpg", label: "AI Online Practical Training — Applied Course" },
   { src: "/certificates/ai-basic.jpg", label: "AI Online Practical Training — Fundamentals" },
   { src: "/certificates/ai-cert.jpg", label: "Certified AI Expert" },
+  { src: "/certificates/dasp.jpg", label: "DAsP — Data Architecture Semi-Professional" },
+  { src: "/certificates/sqld.jpg", label: "SQLD — SQL Developer" },
+  { src: "/certificates/adsp.jpg", label: "ADsP — Advanced Data Analytics Semi-Professional" },
   { src: "/certificates/aice.png", label: "AICE Associate" },
   { src: "/certificates/ai-employment.jpg", label: "AI Career Training" },
   { src: "/certificates/qisens-intern.jpg", label: "Qisens AI Internship Certificate" },
@@ -119,4 +132,15 @@ const CERT_ITEMS_EN = [
   { src: "/certificates/insure05.jpg", label: "Life & Third-Party Insurance Registration Training (45 Hours)" },
   { src: "/certificates/pccp.jpg", label: "PCCP Level 3 — Python 3" },
   { src: "/certificates/pcce.jpg", label: "PCCE Master — Python 3" },
+];
+
+
+const EXPERIENCE_ITEMS = [
+  { src: "/certificates/etri-career.png", label: "한국전자통신연구원(ETRI) 경력증명서" },
+  { src: "/certificates/work-record.png", label: "국가근로장학금 근로내역증명서" },
+];
+
+const EXPERIENCE_ITEMS_EN = [
+  { src: "/certificates/etri-career.png", label: "ETRI Career Certificate" },
+  { src: "/certificates/work-record.png", label: "National Work-Study Scholarship Employment Record" },
 ];

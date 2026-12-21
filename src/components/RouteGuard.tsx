@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { routes, protectedRoutes } from "@/resources";
 import { Flex, Spinner, Button, Heading, Column, PasswordInput } from "@once-ui-system/core";
 import NotFound from "@/app/[locale]/not-found";
@@ -22,6 +22,7 @@ function isRouteEnabled(pathname: string | null | undefined) {
 
 const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const pathname = usePathname();
+  const router = useRouter();
   const routeEnabled = isRouteEnabled(pathname);
   const isPasswordRequired = Boolean(protectedRoutes[pathname as keyof typeof protectedRoutes]);
 
@@ -58,6 +59,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     if (response.ok) {
       setIsAuthenticated(true);
       setError(undefined);
+      router.refresh();
     } else {
       setError("Incorrect password");
     }

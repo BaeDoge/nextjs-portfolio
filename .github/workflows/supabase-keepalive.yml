@@ -6,7 +6,7 @@ name: Keepalive
 # - 공개 저장소는 60일 동안 활동이 없으면 스케줄이 꺼지므로, 성공할 때마다 워크플로우를 다시 활성화합니다.
 #
 # 저장소 Secrets:  NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, HEALTH_KEY(= Vercel의 CRON_SECRET)
-# 저장소 Variables(선택): SITE_URL (기본값 https://nextjs-portpolio.vercel.app)
+# 저장소 Variables(선택): SITE_URL (기본값 https://baeseungho.vercel.app)
 
 on:
   schedule:
@@ -30,7 +30,7 @@ jobs:
       SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
       HEALTH_KEY: ${{ secrets.HEALTH_KEY }}
-      SITE_URL: ${{ vars.SITE_URL || 'https://nextjs-portpolio.vercel.app' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://baeseungho.vercel.app' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Supabase 조회 (읽기 전용, 최소 쿼리)

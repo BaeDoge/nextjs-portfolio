@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import * as cookie from "cookie";
+import {
+  ADMIN_SESSION_MAX_AGE_SECONDS,
+  createAdminSessionToken,
+  verifyAdminPassword,
+} from "@/utils/admin-auth";
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const { password } = body;
   const correctPassword = process.env.PAGE_ACCESS_PASSWORD;
 
   if (!correctPassword) {
@@ -11,22 +13,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });
   }
 
-  if (password === correctPassword) {
-    const response = NextResponse.json({ success: true }, { status: 200 });
-
-    response.headers.set(
-      "Set-Cookie",
-      cookie.serialize("authToken", "authenticated", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        maxAge: 60 * 60,
-        sameSite: "strict",
-        path: "/",
-      }),
-    );
-
-    return response;
-  } else {
+  const body = (await request.json().catch(() => null)) as { password?: unknown } | null;
+  if (!verifyAdminPassword(body?.password, correctPassword)) {
     return NextResponse.json({ message: "Incorrect password" }, { status: 401 });
   }
+
+  const response = NextResponse.json({ success: true });
+  response.cookies.set("authToken", createAdminSessionToken(correctPassword), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    maxAge: ADMIN_SESSION_MAX_AGE_SECONDS,
+    sameSite: "strict",
+    path: "/",
+  });
+
+  return response;
 }
