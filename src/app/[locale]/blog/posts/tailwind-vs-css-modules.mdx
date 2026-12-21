@@ -61,6 +61,51 @@ keyframes가 포함된 스타일은 CSS 파일로 관리하는 것이 효율적�
 }
 ```
 
+## 실제 컴포넌트에서 나누는 기준
+
+두 방식을 함께 사용할 때는 컴포넌트 하나를 통째로 어느 한쪽에 넣기보다, 구조와 상태 표현을 분리하는 편이 읽기 쉬웠습니다.
+
+| 상황 | 적용 방식 | 이유 |
+| --- | --- | --- |
+| 정렬, 간격, 배치 | Tailwind | JSX에서 구조를 바로 확인할 수 있음 |
+| 반응형 그리드 | Tailwind | 화면 크기별 규칙을 한곳에서 확인 가능 |
+| hover, focus, disabled 조합 | CSS Modules | 상태별 스타일을 이름으로 관리 가능 |
+| 반복되는 keyframes | CSS Modules | 애니메이션 선언이 JSX를 복잡하게 만들지 않음 |
+| 프로젝트 전체 공통 색상 | CSS 변수 | 라이트·다크 테마에서 같은 기준 사용 |
+
+예를 들어 버튼의 배치와 크기는 Tailwind로 두고, 비활성화나 로딩 상태처럼 컴포넌트의 동작과 연결되는 스타일은 모듈에 둘 수 있습니다.
+
+```tsx
+<button
+  className={styles.button + " inline-flex items-center gap-2 px-4 py-2"}
+  disabled={isSaving}
+  data-state={isSaving ? "loading" : "idle"}
+>
+  {isSaving ? "저장 중" : "저장"}
+</button>
+```
+
+```css
+.button {
+  border-radius: 0.5rem;
+  background: var(--surface);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[data-state="loading"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+```
+
+핵심은 Tailwind와 CSS Modules 중 어느 쪽이 더 낫다고 정하는 것이 아니라, JSX에서 바로 읽을 구조와 별도 규칙으로 관리할 상태를 구분하는 것입니다. 팀에서 함께 작업한다면 이 기준을 프로젝트 초기에 정해 두는 편이 중복 스타일을 줄이는 데 도움이 됩니다.
+
 ## 결론
 
 두 방식 중 하나를 선택하기보다 적용 범위를 명확히 구분하는 것이 유지보수 측면에서 효율적이었습니다.
