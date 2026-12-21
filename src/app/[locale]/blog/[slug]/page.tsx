@@ -17,7 +17,6 @@ import {
 import { baseURL, about, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { getPosts, getPostsByLocale } from "@/utils/utils";
-import { isPublicBlogPost } from "@/resources/blog-curation";
 import { withAlternates } from "@/utils/seo";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -53,22 +52,15 @@ export async function generateMetadata({
 
   if (!post) return {};
 
-  const metadata = Meta.generate({
-    title: post.metadata.title,
-    description: post.metadata.summary,
-    baseURL: baseURL,
-    image:
-      post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`,
-    path: `${blog.path}/${post.slug}`,
-  });
-
-  // Keep old direct links available but ask search engines not to index unlisted posts.
-  const curatedMetadata = isPublicBlogPost(post.slug)
-    ? metadata
-    : { ...metadata, robots: { index: false, follow: false } };
-
   return withAlternates(
-    curatedMetadata,
+    Meta.generate({
+      title: post.metadata.title,
+      description: post.metadata.summary,
+      baseURL: baseURL,
+      image:
+        post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`,
+      path: `${blog.path}/${post.slug}`,
+    }),
     `${blog.path}/${post.slug}`,
     locale,
   );

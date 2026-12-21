@@ -1,4 +1,4 @@
-import { getListedPostsByLocale } from "@/utils/utils";
+import { getPostsByLocale } from "@/utils/utils";
 import { getLocale } from "next-intl/server";
 import { Grid } from "@once-ui-system/core";
 import Post from "./Post";
@@ -21,7 +21,7 @@ export async function Posts({
   direction,
 }: PostsProps) {
   const locale = await getLocale();
-  let allBlogs = getListedPostsByLocale("blog", locale);
+  let allBlogs = getPostsByLocale("blog", locale);
   if (exclude.length) {
     allBlogs = allBlogs.filter((post) => !exclude.includes(post.slug));
   }

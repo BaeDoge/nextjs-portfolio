@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { isPublicBlogPost } from "@/resources/blog-curation";
 
 type Team = {
   name: string;
@@ -102,11 +101,4 @@ export function getPostsByLocale(collection: PostCollection, locale: string) {
   const enBySlug = new Map(enPosts.map((p) => [p.slug, p]));
 
   return koPosts.map((p) => enBySlug.get(p.slug) ?? p);
-}
-
-
-/** Posts selected for public archive cards and sitemap entries. */
-export function getListedPostsByLocale(collection: PostCollection, locale: string) {
-  const posts = getPostsByLocale(collection, locale);
-  return collection === "blog" ? posts.filter((post) => isPublicBlogPost(post.slug)) : posts;
 }
