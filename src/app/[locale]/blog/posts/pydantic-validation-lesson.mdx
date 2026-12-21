@@ -25,7 +25,7 @@ from typing import Any
 
 from pydantic import BaseModel, field_validator
 
-PHONE_RE = re.compile(r"01[016789]\\d{7,8}")
+PHONE_RE = re.compile(r"01[016789]\d{7,8}")
 
 class Contact(BaseModel):
     phone: str
@@ -36,7 +36,7 @@ class Contact(BaseModel):
         if not isinstance(value, str):
             raise ValueError("전화번호는 문자열이어야 합니다")
 
-        normalized = re.sub(r"[-\\s]", "", value)
+        normalized = re.sub(r"[-\s]", "", value)
         if not PHONE_RE.fullmatch(normalized):
             raise ValueError("전화번호 형식이 올바르지 않습니다")
 
@@ -61,7 +61,7 @@ from typing import Any
 
 from pydantic import BaseModel, field_validator
 
-PHONE_RE = re.compile(r"01[016789]\\d{7,8}")
+PHONE_RE = re.compile(r"01[016789]\d{7,8}")
 
 class Contact(BaseModel):
     phone: str
@@ -72,7 +72,7 @@ class Contact(BaseModel):
         if not isinstance(value, str):
             raise ValueError("전화번호는 문자열이어야 합니다")
 
-        normalized = re.sub(r"[-\\s]", "", value)
+        normalized = re.sub(r"[-\s]", "", value)
         if not PHONE_RE.fullmatch(normalized):
             raise ValueError("전화번호 형식이 올바르지 않습니다")
 
