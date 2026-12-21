@@ -45,13 +45,14 @@ export default async function Gallery() {
       <AwardStrip
         title={isEn ? "Awards" : "수상 내역"}
         items={isEn ? AWARD_ITEMS_EN : AWARD_ITEMS}
-        speed={0.4}   // 조금 더 느리게
+        speed={1.0}   // 약 60px/s로 빠르게 이동
       />
 
       {/* 자격증·수료증 스트립 */}
       <AwardStrip
         title={isEn ? "Certificates & Training" : "자격증 및 수료증"}
         items={isEn ? CERT_ITEMS_EN : CERT_ITEMS}
+        speed={1.0}
       />
     </Flex>
   );

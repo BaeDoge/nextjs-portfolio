@@ -48,6 +48,27 @@ It came down to about 20 lines.
 
 I cut 35 extensions down to 9, using "whether I actually used it in the last two weeks" as the criterion.
 
+## Separate User Settings from Workspace Settings
+
+Putting every option in the user-level `settings.json` applies the same rules to every project. Settings that are needed only in one repository are better placed in that project's `.vscode/settings.json`.
+
+| Scope | Location | Examples |
+| --- | --- | --- |
+| Personal editing habits | User Settings | Minimap, whitespace rendering, auto-save |
+| Shared repository conventions | Workspace Settings | Formatter, project-specific exclusions, language settings |
+| Secrets or personal paths | Do not store directly in settings files | Tokens, private directory paths |
+
+Before adding a setting, I check which scope it belongs to. When committing workspace settings, I also consider whether the rule will get in the way of another team member's environment.
+
+My review sequence is:
+
+1. Check whether the missing setting causes a real problem.
+2. Decide whether it belongs to one project or every working environment.
+3. Use it for one or two weeks, then remove options that do not prove useful.
+4. For extensions, start by removing overlapping tools or ones I have not used recently.
+
+Keeping only the options that survive this review makes it easier to explain why each setting is still there when I revisit the file.
+
 ## Conclusion
 
 Settings tend to accumulate over time, and if they aren't cleaned up periodically, they become hard to make sense of. I plan to keep reviewing them regularly.

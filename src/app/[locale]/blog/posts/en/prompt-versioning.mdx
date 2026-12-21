@@ -45,6 +45,38 @@ log = {
 
 I fixed a set of 30 frequently asked questions and added a step of comparing answers against the previous version whenever the prompt changes.
 
+## Keep Rollback and Comparison Results Together
+
+Saving versions alone does not make it easy to switch the live prompt safely. It helps to keep old versions unchanged, create a new row for each edit, and update only which version is active.
+
+For example, the active version can be changed in one transaction when rolling back:
+
+```sql
+START TRANSACTION;
+
+UPDATE prompts
+SET is_active = FALSE
+WHERE name = 'customer_faq';
+
+UPDATE prompts
+SET is_active = TRUE
+WHERE name = 'customer_faq'
+  AND version = 11;
+
+COMMIT;
+```
+
+In production, the prompt version is not the only useful piece of context. These fields help explain differences in generated responses:
+
+| Field | Why keep it |
+| --- | --- |
+| Prompt name / version | Identify the instruction used for the answer |
+| Model ID | Separate prompt changes from model changes |
+| Question-set version | Confirm that the same questions were compared |
+| Evaluation result and review note | Track quality differences before and after |
+
+The fixed set of 30 questions provides a quick comparison baseline. A single score is not enough, though. It is also useful to inspect each answer for missing information or unsupported statements. Keeping the editor and reason for each change makes later rollbacks easier to understand.
+
 ## Conclusion
 
 Managing prompt history in the DB made it possible to pinpoint when a problem started and to roll back. Anything that affects behavior needs the same level of version control as code, even when it isn't code.
