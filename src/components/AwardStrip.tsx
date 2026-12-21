@@ -18,7 +18,7 @@ interface AwardStripProps {
 export default function AwardStrip({
   title,
   items,
-  speed = 0.5,
+  speed = 1.0,
   imageRatio = "3/4",
 }: AwardStripProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
