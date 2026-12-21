@@ -20,20 +20,26 @@ Each area implemented its own validation, so the rule was being maintained in se
 I consolidated the validation logic into a single place.
 
 ```python
-from pydantic import BaseModel, field_validator
 import re
+from typing import Any
 
-PHONE_RE = re.compile(r"^01[016789]-?\d{3,4}-?\d{4}$")
+from pydantic import BaseModel, field_validator
+
+PHONE_RE = re.compile(r"01[016789]\\d{7,8}")
 
 class Contact(BaseModel):
     phone: str
 
-    @field_validator("phone")
+    @field_validator("phone", mode="before")
     @classmethod
-    def check_phone(cls, v: str) -> str:
-        normalized = v.replace("-", "")
-        if not PHONE_RE.match(v):
+    def normalize_phone(cls, value: Any) -> str:
+        if not isinstance(value, str):
+            raise ValueError("Phone number must be a string")
+
+        normalized = re.sub(r"[-\\s]", "", value)
+        if not PHONE_RE.fullmatch(normalized):
             raise ValueError("Invalid phone number format")
+
         return normalized
 ```
 
@@ -42,6 +48,66 @@ I changed the API and the batch job to reference the same model. The frontend ne
 ## Side benefit
 
 Applying normalization together with validation made the data format stored in the DB consistent.
+
+## Normalization and Tests
+
+Keeping validation and normalization together gives the API and batch job the same rule. Since input may arrive with or without hyphens, it is useful to normalize separators first and validate the normalized value afterward.
+
+The earlier example passed the original `v` to the regular expression instead of the normalized value. This version validates the value it actually returns:
+
+```python
+import re
+from typing import Any
+
+from pydantic import BaseModel, field_validator
+
+PHONE_RE = re.compile(r"01[016789]\\d{7,8}")
+
+class Contact(BaseModel):
+    phone: str
+
+    @field_validator("phone", mode="before")
+    @classmethod
+    def normalize_phone(cls, value: Any) -> str:
+        if not isinstance(value, str):
+            raise ValueError("Phone number must be a string")
+
+        normalized = re.sub(r"[-\\s]", "", value)
+        if not PHONE_RE.fullmatch(normalized):
+            raise ValueError("Invalid phone number format")
+
+        return normalized
+```
+
+| Input | Result |
+| --- | --- |
+| `010-1234-5678` | Hyphens removed before storage |
+| `01012345678` | Validated and stored as digits |
+| `010-12-5678` | Rejected due to an invalid length |
+| `02-1234-5678` | Rejected because it is not a mobile number |
+
+When a validation rule changes, tests should cover valid values as well as invalid lengths and separator combinations. Reusing the same model in the API and batch job also reduces the chance that the same input produces different results.
+
+```python
+import pytest
+from pydantic import ValidationError
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("010-1234-5678", "01012345678"),
+        ("01012345678", "01012345678"),
+    ],
+)
+def test_phone_is_normalized(raw, expected):
+    assert Contact(phone=raw).phone == expected
+
+
+@pytest.mark.parametrize("raw", ["010-12-5678", "02-1234-5678", ""])
+def test_invalid_phone_is_rejected(raw):
+    with pytest.raises(ValidationError):
+        Contact(phone=raw)
+```
 
 ## Conclusion
 
