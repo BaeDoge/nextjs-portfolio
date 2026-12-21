@@ -62,7 +62,7 @@ export default function ContactChallenge() {
       maxWidth: 480,
     }}>
       <p style={{ fontSize: 16, fontWeight: 500, color: "var(--neutral-on-background-strong)", marginBottom: 4 }}>
-        Contact Me !
+        {isEn ? "Let’s connect" : "연락하기"}
       </p>
       <p style={{ fontSize: 13, color: "var(--neutral-on-background-weak)", marginBottom: "1.25rem" }}>
         {/* 어떤 질문도 환영이에요. */}

@@ -49,7 +49,7 @@ import { CONTACT_EMAIL } from "./contact";
 
 const korean = IBM_Plex_Sans_KR({
   variable: "--font-korean",
-  subsets: ["latin"],
+  subsets: ["latin", "korean"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });

@@ -11,23 +11,37 @@ import { getLocale } from "next-intl/server";
 import KnowledgeMap from "@/components/KnowledgeMapClient";
 import { GITHUB_USERNAME, LANGUAGE_COLORS, getRepos } from "@/utils/github";
 
-function formatMonth(iso: string, isEn: boolean) {
-  const d = new Date(iso);
+const REPO_DESCRIPTIONS: Record<string, { ko: string; en: string }> = {
+  "python-knowledge-store": { ko: "FastAPI와 SQLite FTS5 기반 로컬 지식 저장소 및 검색 API", en: "Local knowledge base and search API powered by FastAPI and SQLite FTS5." },
+  "python-image-generator": { ko: "로컬 GPU 이미지 생성, 결과 검수와 캐러셀 조립을 연결한 콘텐츠 파이프라인", en: "Local GPU image generation pipeline with output validation and carousel composition." },
+  "python-ai-news-crawler": { ko: "RSS와 GitHub 자료 수집, 선택적 LLM 분석 및 구조화 보고서 생성", en: "RSS and GitHub collection with optional LLM analysis and structured reports." },
+  "python-issue-crawler": { ko: "GitHub 이슈 수집, 격리된 실행 검증, LLM 리뷰와 다중 저장소 발행 자동화", en: "GitHub issue collection, isolated execution checks, LLM review and multi-repository publishing." },
+  "python-buyma-management": { ko: "상품 가격 비교, 규칙 기반 변경 제안과 검토 후 일괄 처리 도구", en: "Product price comparison and rule-based batch changes with pre-execution review." },
+  "nextjs-hotel-platform": { ko: "숙소 탐색, 다중 출처 평점과 한국어 리뷰 인사이트를 제공하는 웹 플랫폼", en: "Accommodation discovery with multi-source ratings and Korean-language review insights." },
+  "nextjs-tech-blog": { ko: "알고리즘, 개발 문제 해결과 기술 연구를 정리하는 학습 블로그", en: "A technical learning blog covering algorithms, troubleshooting and engineering research." },
+};
+
+function formatPushedDate(iso: string, isEn: boolean) {
+  const date = new Date(iso);
   return isEn
-    ? d.toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "Asia/Seoul" })
-    : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}`;
+    ? date.toLocaleDateString("en-US", { month: "short", day: "2-digit", timeZone: "Asia/Seoul" })
+    : date.toLocaleDateString("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Seoul" }).replaceAll("-", ".");
+}
+
+function getRepoDescription(repo: { name: string; description: string | null }, isEn: boolean) {
+  const curated = REPO_DESCRIPTIONS[repo.name];
+  if (curated) return isEn ? curated.en : curated.ko;
+  const description = repo.description?.trim();
+  if (description && description.toLowerCase() !== repo.name.toLowerCase()) return description;
+  return isEn ? "Description not provided" : "저장소 설명 미등록";
 }
 
 export default async function HighlightPanel() {
   const { repos } = await getRepos();
-  // 개인 포트폴리오에 소개하지 않기로 한 저장소는 공개 저장소 목록에서도 제외합니다.
-  const excludedRepositories = new Set([
-    "OmniRoute",
-    "python-buyma-management",
-    "nextjs-hotel-platform",
-  ]);
+  // Keep the local routing utility out of the public portfolio list.
+  // Public BUYMA and Stay-at repositories remain visible.
   const originalRepos = repos.filter(
-    (repo) => !repo.fork && !excludedRepositories.has(repo.name),
+    (repo) => !repo.fork && repo.name !== "OmniRoute",
   );
   const isEn = (await getLocale()) === "en";
 
@@ -104,10 +118,10 @@ export default async function HighlightPanel() {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8, marginTop: 2 }}>
                 <span style={{ fontSize: 11, color: "var(--neutral-on-background-weak)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  {repo.description ?? ""}
+                  {getRepoDescription(repo, isEn)}
                 </span>
                 <span style={{ fontSize: 10, color: "var(--neutral-on-background-weak)", flexShrink: 0 }}>
-                  {formatMonth(repo.pushed_at, isEn)}
+                  {formatPushedDate(repo.pushed_at, isEn)}
                 </span>
               </div>
             </a>
