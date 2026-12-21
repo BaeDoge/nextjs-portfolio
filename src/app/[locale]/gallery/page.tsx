@@ -45,7 +45,7 @@ export default async function Gallery() {
       <AwardStrip
         title={isEn ? "Awards" : "수상 내역"}
         items={isEn ? AWARD_ITEMS_EN : AWARD_ITEMS}
-        speed={1.0}   // 약 60px/s로 빠르게 이동
+        speed={0.8}   // 약 60px/s로 빠르게 이동
       />
 
       {/* 자격증·수료증 스트립 */}
