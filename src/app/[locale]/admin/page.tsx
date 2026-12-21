@@ -1,5 +1,4 @@
-// 간단한 비밀번호 보호 관리자 페이지
-// 접근: /admin?key=YOUR_ADMIN_KEY
+// 관리자 페이지는 PAGE_ACCESS_PASSWORD로 인증한 서명 쿠키가 있어야 접근할 수 있습니다.
 
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
