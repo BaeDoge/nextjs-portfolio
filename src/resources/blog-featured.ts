@@ -4,6 +4,5 @@
  */
 export const FEATURED_POST_SLUGS: string[] = [
   "how-this-portfolio-works",
-  "ai-agent-automation",
-  "from-ml-to-genai",
+  "college-life",
 ];
