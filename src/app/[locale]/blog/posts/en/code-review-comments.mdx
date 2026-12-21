@@ -51,6 +51,31 @@ I added labels to separate the priority of comments.
 
 After adding labels, unnecessary arguments over minor remarks decreased.
 
+## What I Check Before Leaving a Review Comment
+
+When I suspect a performance issue such as N+1 queries, I first check whether the queries are actually repeated. Looking only at ORM code can be misleading. The data size, relationship being accessed, and number of executed queries make the comment easier to verify.
+
+In Django ORM, the appropriate loading method depends on the relationship:
+
+| Relationship | Common method | Example |
+| --- | --- | --- |
+| ForeignKey / OneToOne | `select_related()` | Loading a customer for an order |
+| Reverse relation / ManyToMany | `prefetch_related()` | Loading multiple items for an order |
+
+It is better to load only the relationships that cause repeated queries instead of suggesting that every relation be fetched up front.
+
+This is the structure I use when the issue needs a concrete explanation:
+
+```text
+[must] Location: a related field is accessed inside a loop.
+Impact: additional queries may run repeatedly as the list grows.
+Evidence: checked the current row count and query log.
+Suggestion: consider select_related for a single relation or
+            prefetch_related for a collection.
+```
+
+I treat this as a reminder to include the important details, not as a template to paste into every review.
+
 ## Conclusion
 
 Writing the problem, the impact, and a direction for the fix together raised how often comments were applied. For changes that need structural discussion, I talk directly instead of leaving comments.
