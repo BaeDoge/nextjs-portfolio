@@ -391,3 +391,40 @@ samp {
 .mdx-callout-box * {
   color: #253142 !important;
 }
+
+
+/* Site-wide typography: Pretendard for body copy, Wanted Sans for headings
+   and controls. Once UI components use the matching font-* role classes. */
+:root {
+  --font-primary: var(--font-body);
+}
+
+html,
+body {
+  font-family: var(--font-body), var(--font-korean), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+}
+
+button,
+input,
+select,
+textarea,
+label,
+legend {
+  font-family: var(--font-label), var(--font-body), sans-serif;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-code), var(--font-korean), monospace;
+}
