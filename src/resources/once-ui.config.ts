@@ -58,6 +58,7 @@ const heading = localFont({
   variable: "--font-heading",
   weight: "400 1000",
   display: "swap",
+  fallback: ["var(--font-korean)", "system-ui", "sans-serif"],
 });
 
 const body = localFont({
@@ -72,12 +73,14 @@ const label = localFont({
   variable: "--font-label",
   weight: "400 1000",
   display: "swap",
+  fallback: ["var(--font-korean)", "system-ui", "sans-serif"],
 });
 
 const code = Geist_Mono({
   variable: "--font-code",
   subsets: ["latin"],
   display: "swap",
+  fallback: ["var(--font-korean)", "monospace"],
 });
 
 const fonts: FontsConfig = {
