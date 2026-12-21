@@ -20,20 +20,26 @@ tag: "Troubleshooting"
 검증 로직을 단일 위치로 통합했습니다.
 
 ```python
-from pydantic import BaseModel, field_validator
 import re
+from typing import Any
 
-PHONE_RE = re.compile(r"^01[016789]-?\d{3,4}-?\d{4}$")
+from pydantic import BaseModel, field_validator
+
+PHONE_RE = re.compile(r"01[016789]\\d{7,8}")
 
 class Contact(BaseModel):
     phone: str
 
-    @field_validator("phone")
+    @field_validator("phone", mode="before")
     @classmethod
-    def check_phone(cls, v: str) -> str:
-        normalized = v.replace("-", "")
-        if not PHONE_RE.match(v):
+    def normalize_phone(cls, value: Any) -> str:
+        if not isinstance(value, str):
+            raise ValueError("전화번호는 문자열이어야 합니다")
+
+        normalized = re.sub(r"[-\\s]", "", value)
+        if not PHONE_RE.fullmatch(normalized):
             raise ValueError("전화번호 형식이 올바르지 않습니다")
+
         return normalized
 ```
 
@@ -42,6 +48,66 @@ API와 배치는 동일한 모델을 참조하도록 변경했습니다. 프론�
 ## 부가 효과
 
 검증과 함께 정규화 처리를 적용한 결과, DB에 저장되는 데이터 형식이 통일되었습니다.
+
+## 입력값 정규화와 테스트
+
+검증과 정규화를 한 곳에서 처리하면 API와 배치가 같은 규칙을 사용하게 됩니다. 하이픈이 있거나 공백이 섞인 값이 들어올 수 있으므로, 먼저 구분자를 정리한 뒤 정규화한 값을 검증하는 순서가 필요합니다.
+
+기존 예시에서는 정규화한 `normalized`가 아니라 원본 `v`를 정규식에 전달하고 있었습니다. 검증 대상과 반환값이 같도록 다음처럼 수정할 수 있습니다.
+
+```python
+import re
+from typing import Any
+
+from pydantic import BaseModel, field_validator
+
+PHONE_RE = re.compile(r"01[016789]\\d{7,8}")
+
+class Contact(BaseModel):
+    phone: str
+
+    @field_validator("phone", mode="before")
+    @classmethod
+    def normalize_phone(cls, value: Any) -> str:
+        if not isinstance(value, str):
+            raise ValueError("전화번호는 문자열이어야 합니다")
+
+        normalized = re.sub(r"[-\\s]", "", value)
+        if not PHONE_RE.fullmatch(normalized):
+            raise ValueError("전화번호 형식이 올바르지 않습니다")
+
+        return normalized
+```
+
+| 입력 | 처리 결과 |
+| --- | --- |
+| `010-1234-5678` | 하이픈 제거 후 저장 |
+| `01012345678` | 숫자 형식 확인 후 저장 |
+| `010-12-5678` | 자릿수 불일치로 거부 |
+| `02-1234-5678` | 휴대전화 번호 규칙과 달라 거부 |
+
+규칙을 바꿀 때는 정상 입력뿐 아니라 잘못된 자릿수와 구분자 조합도 테스트에 포함해야 합니다. API와 배치가 같은 모델을 사용하면 같은 입력에 서로 다른 결과가 나오는 문제를 줄일 수 있습니다.
+
+```python
+import pytest
+from pydantic import ValidationError
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("010-1234-5678", "01012345678"),
+        ("01012345678", "01012345678"),
+    ],
+)
+def test_phone_is_normalized(raw, expected):
+    assert Contact(phone=raw).phone == expected
+
+
+@pytest.mark.parametrize("raw", ["010-12-5678", "02-1234-5678", ""])
+def test_invalid_phone_is_rejected(raw):
+    with pytest.raises(ValidationError):
+        Contact(phone=raw)
+```
 
 ## 결론
 
