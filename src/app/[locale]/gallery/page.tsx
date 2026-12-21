@@ -71,10 +71,17 @@ const AWARD_ITEMS = [
   { src: "/awards/slogan.jpg",            label: "청소년 안전문화 콘텐츠 공모전" },
 ];
 const CERT_ITEMS = [
-  { src: "/certificates/ai-employment.jpg",    label: "AI 취업교육" },
-  { src: "/certificates/qisens-intern.jpg",    label: "Qisens AI 인턴 수행확인서" },
-  { src: "/certificates/gyungsan01.jpg",    label: "경산청년정책단 1기" },
-  { src: "/certificates/gyungsan02.jpg",    label: "경산청년정책단 2기" },
+  { src: "/certificates/ai-employment.jpg", label: "AI 취업교육" },
+  { src: "/certificates/qisens-intern.jpg", label: "Qisens AI 인턴 수행확인서" },
+  { src: "/certificates/gyungsan01.jpg", label: "경산청년정책단 1기" },
+  { src: "/certificates/gyungsan02.jpg", label: "경산청년정책단 2기" },
+  { src: "/certificates/insure01.jpg", label: "제3보험 대리점시험 합격증" },
+  { src: "/certificates/insure02.jpg", label: "손해보험 신규등록교육 수료 (40시간)" },
+  { src: "/certificates/insure03.jpg", label: "손해보험 대리점시험 합격증" },
+  { src: "/certificates/insure04.jpg", label: "생명보험 대리점시험 합격증" },
+  { src: "/certificates/insure05.jpg", label: "생명보험·제3보험 신규등록교육 수료 (45시간)" },
+  { src: "/certificates/pccp.jpg", label: "PCCP Lv.3 Python" },
+  { src: "/certificates/pcce.jpg", label: "PCCE Master Python" },
 ];
 // ── 영어 라벨 ──────────────────────────────────────────────
 const AWARD_ITEMS_EN = [
@@ -91,8 +98,15 @@ const AWARD_ITEMS_EN = [
 ];
 
 const CERT_ITEMS_EN = [
-  { src: "/certificates/ai-employment.jpg",   label: "AI Career Training" },
-  { src: "/certificates/qisens-intern.jpg",   label: "Qisens AI Internship Certificate" },
-  { src: "/certificates/gyungsan01.jpg",      label: "Gyeongsan Youth Policy Group, 1st Cohort" },
-  { src: "/certificates/gyungsan02.jpg",      label: "Gyeongsan Youth Policy Group, 2nd Cohort" },
+  { src: "/certificates/ai-employment.jpg", label: "AI Career Training" },
+  { src: "/certificates/qisens-intern.jpg", label: "Qisens AI Internship Certificate" },
+  { src: "/certificates/gyungsan01.jpg", label: "Gyeongsan Youth Policy Group, 1st Cohort" },
+  { src: "/certificates/gyungsan02.jpg", label: "Gyeongsan Youth Policy Group, 2nd Cohort" },
+  { src: "/certificates/insure01.jpg", label: "Third-Party Insurance Agency Exam Pass" },
+  { src: "/certificates/insure02.jpg", label: "Non-Life Insurance Registration Training (40 Hours)" },
+  { src: "/certificates/insure03.jpg", label: "Non-Life Insurance Agency Exam Pass" },
+  { src: "/certificates/insure04.jpg", label: "Life Insurance Agency Exam Pass" },
+  { src: "/certificates/insure05.jpg", label: "Life & Third-Party Insurance Registration Training (45 Hours)" },
+  { src: "/certificates/pccp.jpg", label: "PCCP Level 3 — Python 3" },
+  { src: "/certificates/pcce.jpg", label: "PCCE Master — Python 3" },
 ];
