@@ -37,60 +37,62 @@ const protectedRoutes: ProtectedRoutesConfig = {
   "/admin": true,
 };
 
-// Import and set font for each variant
+// Use the local fonts stored in public/font so the main UI typography does
+// not depend on downloading Google Fonts during the build.
 //
-// Geist는 latin subset만 있어서 한글이 전부 시스템 기본 폰트로 떨어집니다.
-// 그래서 한글은 Pretendard 계열의 웹폰트인 IBM Plex Sans KR을 쓰고,
-// 영문/숫자는 Geist를 우선 적용합니다. (fallback 배열 순서로 자동 처리)
-import { Geist } from "next/font/google";
+// Wanted Sans is used for headings and labels. Pretendard is used for body
+// copy and as the Korean fallback. Both are variable WOFF2 files.
+import localFont from "next/font/local";
 import { Geist_Mono } from "next/font/google";
-import { IBM_Plex_Sans_KR } from "next/font/google";
 import { CONTACT_EMAIL } from "./contact";
 
-const korean = IBM_Plex_Sans_KR({
+const pretendardSrc =
+  "../../public/font/Pretendard/web/variable/woff2/PretendardVariable.woff2";
+const wantedSansSrc =
+  "../../public/font/WantedSans/webfonts/variable/complete/woff2/WantedSansVariable.woff2";
+
+const korean = localFont({
+  src: pretendardSrc,
   variable: "--font-korean",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "45 920",
   display: "swap",
 });
 
-const heading = Geist({
+const heading = localFont({
+  src: wantedSansSrc,
   variable: "--font-heading",
-  subsets: ["latin"],
+  weight: "400 1000",
   display: "swap",
-  fallback: ["var(--font-korean)", "system-ui", "sans-serif"],
 });
 
-const body = Geist({
+const body = localFont({
+  src: pretendardSrc,
   variable: "--font-body",
-  subsets: ["latin"],
+  weight: "45 920",
   display: "swap",
-  fallback: ["var(--font-korean)", "system-ui", "sans-serif"],
 });
 
-const label = Geist({
+const label = localFont({
+  src: wantedSansSrc,
   variable: "--font-label",
-  subsets: ["latin"],
+  weight: "400 1000",
   display: "swap",
-  fallback: ["var(--font-korean)", "system-ui", "sans-serif"],
 });
 
 const code = Geist_Mono({
   variable: "--font-code",
   subsets: ["latin"],
   display: "swap",
-  fallback: ["var(--font-korean)", "monospace"],
 });
 
 const fonts: FontsConfig = {
-  heading: heading,
-  body: body,
-  label: label,
-  code: code,
+  heading,
+  body,
+  label,
+  code,
 };
 
-// 한글 폰트는 fallback 체인으로만 쓰이지만, CSS 변수(--font-korean)가
-// <html>에 실려야 동작하므로 layout.tsx에서 className으로 붙여줍니다.
+// Attach the Korean Pretendard fallback variable to the document in layout.tsx.
 export { korean };
 
 // default customization applied to the HTML in the main layout.tsx
