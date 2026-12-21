@@ -13,8 +13,8 @@ export const PAGE_DESCRIPTIONS = {
     en: "Technical notes from my work and studies.",
   },
   gallery: {
-    ko: "업무, 공모전, 연구, 활동 사진을 모았습니다.",
-    en: "Photos from work, competitions, research, and activities.",
+    ko: "업무와 연구 활동 사진, 수상 내역, 자격증 및 경력 증빙을 모았습니다.",
+    en: "Photos, awards, certifications, and experience records from work and research.",
   },
 } as const;
 
