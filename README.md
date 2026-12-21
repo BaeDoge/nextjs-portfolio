@@ -2,7 +2,7 @@
 
 # Seung Ho Bae — Personal Portfolio
 
-Personal portfolio of **Seung Ho Bae**, an Financial AI Platform Engineer at KB Kookmin Bank. The site presents my professional experience, selected engineering projects, technical writing, and independent side projects.
+Personal portfolio of **Seung Ho Bae**, a Financial AI Platform Engineer at KB Kookmin Bank. The site presents my professional experience, selected engineering projects, technical writing, and independent side projects.
 
 - **Live site:** https://baeseungho.vercel.app
 - **GitHub:** https://github.com/BaeDoge
@@ -105,8 +105,8 @@ The assistant depends on external services and their credentials. Its responses 
 
 **Requirements:** Node.js 24.x and npm.
 
-    git clone https://github.com/BaeDoge/nextjs-portpolio.git
-    cd nextjs-portpolio
+    git clone https://github.com/BaeDoge/nextjs-portfolio.git
+    cd nextjs-portfolio
     npm ci
 
 Create a local environment file:
@@ -150,8 +150,8 @@ Never commit .env.local or production credentials. In particular, keep SUPABASE_
 
 Project pages are written as MDX files:
 
-- Korean: src/app/[locale]/work/projects/<slug>.mdx
-- English: src/app/[locale]/work/projects/en/<slug>.mdx
+- Korean: src/app/[locale]/work/projects/*.mdx
+- English: src/app/[locale]/work/projects/en/*.mdx
 
 Use the same filename in both locations so the locale switcher can find the translated page. Frontmatter supports title, publishedAt, summary, images, tag, and link. The Work page separates professional projects, team and individual competitions, and independent personal projects.
 
@@ -171,4 +171,4 @@ The MDX renderer supports reusable components such as Feedback, Table, Accordion
 
 ## Licence
 
-See LICENSE for the repository's current licence and attribution conditions. The site is based on the Once UI / Magic Portfolio project; review the applicable licence before reusing or redistributing any part of the code.
+The repository's own LICENSE states CC BY-NC 4.0 for the material covered by that file. This site was built from the Once UI / Magic Portfolio project, and upstream template files, third-party packages, fonts, and visual assets may retain their own licence terms. The repository's LICENSE does not replace or override those terms. Review the upstream project and each asset's licence before reuse or redistribution.
