@@ -19,8 +19,10 @@ AttributeError: module 'tensorflow' has no attribute 'Session'
 
 ## 원인
 
-TensorFlow 2.0은 기본 실행 방식을 **이글 실행(Eager Execution)**으로 변경하며 정적 그래프 기반의 세션 관리 방식을 공식적으로 제거했습니다. 이에 따라 `tf.Session()`은 모듈에서 완전히 제외되었습니다. 기존 코드가 세션을 명시적으로 초기화하고 연산을 실행하는 구조라면 호환성 오류가 발생합니다.
-<Callout type="warning" title="주요 변경 사항">TensorFlow 2.0부터는 tf.Session() 대신 이글 실행 모드가 기본이며, 명시적 세션 관리가 필요하지 않습니다.</Callout>
+TensorFlow 2.x는 기본 실행 방식을 **Eager Execution(즉시 실행)**으로 변경했습니다. 따라서 TensorFlow 1.x에서 사용하던 최상위 `tf.Session()` API는 기본 `tensorflow` 모듈에서 제공되지 않아 `AttributeError`가 발생합니다.
+
+세션 기반 호환 API가 모두 사라진 것은 아닙니다. 레거시 코드를 유지해야 한다면 `tf.compat.v1.Session()`과 호환 동작 설정을 사용할 수 있지만, 새 코드라면 2.x 실행 모델에 맞춰 수정하는 편이 좋습니다.
+
 
 ## 해결 방법
 
@@ -54,15 +56,20 @@ print(sess.run([node1, node2]))
 
 ## 추가 참고사항
 
-현재 설치된 TensorFlow 버전을 확인하려면 `tf.__version__`을 실행하면 됩니다.
+설치된 버전은 `tf.__version__`으로 확인할 수 있습니다.
+
 ```python
 import tensorflow as tf
 print(tf.__version__)
 ```
-환경에 따라 `pip install tensorflow`로 설치된 패키지의 기본 버전이 2.x일 수 있으므로, 레거시 코드를 실행하기 전에 버전 매칭을 반드시 확인해야 합니다. 세션 관련 오류가 발생하면 **이글 실행 기반의 API 변경 사항**을 먼저 검토하는 것이 효율적입니다.
+
+환경에 따라 설치된 패키지의 기본 버전이 2.x일 수 있습니다. 레거시 코드를 실행하기 전에는 TensorFlow 버전과 세션 API 사용 여부를 함께 확인하세요.
+
 
 ## 출처
 
+- TensorFlow 공식 문서: [텐서플로 1 코드를 텐서플로 2로 바꾸기](https://www.tensorflow.org/guide/migrate?hl=ko) — TF1 호환 모드와 TF2 마이그레이션 안내
+- TensorFlow API: [tf.compat.v1.disable_v2_behavior](https://www.tensorflow.org/api_docs/python/tf/compat/v1/disable_v2_behavior) — 호환 동작을 활성화할 때의 주의사항
 - StackOverflow: [TensorFlow 2.0 - AttributeError: module 'tensorflow' has no attribute 'Session'](https://stackoverflow.com/questions/55142951/tensorflow-2-0-attributeerror-module-tensorflow-has-no-attribute-session) — 작성자: Atul Kamble(질문), MPękalski(답변) (CC BY-SA)
 - Tistory: [파이썬 텐서플로우 에러해결 :: AttributeError: module 'tensorflow' has no attribute 'Session' / RuntimeError: The Session graph is empty.  Add operations to the graph before calling run().](https://kongnamool.tistory.com/20) — 작성자: 콩나물들의 개발새발
 - Tistory: [파이썬 텐서플로우 에러해결 :: AttributeError: module 'tensorflow' has no attribute 'Session' / RuntimeError: The Session graph is empty. Add operations to the graph before calling run().](https://s-y-130.tistory.com/18) — 작성자: About SY

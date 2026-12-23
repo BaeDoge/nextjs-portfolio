@@ -198,6 +198,42 @@ export function Callout({
   );
 }
 
+export function Spoiler({
+  title = "Hint",
+  children,
+}: {
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <details
+      style={{
+        margin: "14px 0",
+        border: "1px solid var(--neutral-border-medium)",
+        borderRadius: 10,
+        background: "var(--neutral-alpha-weak)",
+        overflow: "hidden",
+      }}
+    >
+      <summary
+        style={{
+          cursor: "pointer",
+          padding: "12px 15px",
+          fontSize: 13,
+          fontWeight: 700,
+          color: "var(--neutral-on-background-strong)",
+          listStylePosition: "inside",
+        }}
+      >
+        {title}
+      </summary>
+      <div style={{ padding: "2px 15px 14px", lineHeight: 1.75 }}>
+        {children}
+      </div>
+    </details>
+  );
+}
+
 export function Steps({ children }: { children: ReactNode }) {
   return (
     <ol
